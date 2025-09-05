@@ -1,0 +1,1037 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<localizationDictionary culture="en">
+    <texts>
+        <text name="SelfRep"
+              value="SelfRep" />
+        <text name="HomePage"
+              value="Home page" />
+        <text name="About"
+              value="About" />
+        <text name="WelcomeMessage"
+              value="Welcome to SelfRep!" />
+        <text name="FormIsNotValidMessage"
+              value="Form is not valid. Please check and fix errors." />
+        <text name="TenantNameCanNotBeEmpty"
+              value="Tenant name can not be empty" />
+        <text name="InvalidUserNameOrPassword"
+              value="Invalid user name or password" />
+        <text name="ThereIsNoTenantDefinedWithName{0}"
+              value="There is no tenant defined with name {0}" />
+        <text name="TenantIsNotActive"
+              value="Tenant {0} is not active." />
+        <text name="UserDeleteWarningMessage"
+              value="Are you sure you want to delete this user ?" />
+        <text name="RoleDeleteWarningMessage"
+              value="Are you sure you want to delete this role ?" />
+        <text name="StatementDeleteWarningMessage"
+              value="Are you sure you want to delete this statement ?" />
+        <text name="SuccessfullyDeleted"
+              value="Successfully deleted" />
+        <text name="UserIsNotActiveAndCanNotLogin"
+              value="User {0} is not active and can not log in." />
+        <text name="UserEmailIsNotConfirmedAndCanNotLogin">Your email address is not confirmed. You can not login.</text>
+        <text name="UserLockedOutMessage">The user account has been locked out. Please try again later.</text>
+        <text name="PleaseEnterLoginInformation"
+              value="Please enter login information" />
+        <text name="TenancyName"
+              value="Tenancy name" />
+        <text name="NoRecordsFound">No records found</text>
+
+        <!--Required-->
+        <text name="TenancyNameRequired"
+              value="Tenancy Name is required" />
+        <text name="MinLength"
+              value="Min Length 2" />
+        <text name="NameRequired"
+              value="Name is required" />
+        <text name="SurnameRequired"
+              value="Surname is required" />
+        <text name="dueDateValid"
+              value="Due Date is required" />
+        <text name="ValidEmailAdress"
+              value="Please enter a valid email address - Ex. pat@example.com" />
+        <text name="UserNameOrEmail"
+              value="User name or email" />
+        <text name="EmailRequired"
+              value="Email Adress is required" />
+        <text name="UserNameRequired"
+              value="User Name is required" />
+        <text name="PasswordRequired"
+              value="Password is required" />
+        <text name="DisplayNameRequired">Display Name is required</text>
+
+        <text name="Password"
+              value="Password" />
+        <text name="ResetPassword"
+              value="Reset Password" />
+        <text name="UpdatePassword"
+              value="Update Password" />
+        <text name="UpdateData"
+      value="Update Data" />
+        <text name="RememberMe"
+              value="Remember me" />
+        <text name="LogIn"
+              value="Log in" />
+        <text name="LoginFailed"
+              value="Login failed!" />
+        <text name="NameSurname"
+              value="Name surname" />
+        <text name="UserName"
+              value="User name" />
+        <text name="Name"
+              value="Name" />
+        <text name="Surname"
+              value="Surname" />
+        <text name="EmailAddress"
+              value="Email address" />
+        <text name="Tenants"
+              value="Tenants" />
+        <text name="TenantDetails" value="Tenant Details" />
+        <text name="SavedSuccessfully"
+              value="Saved successfully" />
+        <text name="CreateNewTenant"
+              value="Create new tenant" />
+        <text name="TenancyNamePlaceholder"
+              value="Unique name. It cannot contain spaces" />
+        <text name="NameTenantPlaceholder"
+              value="An arbitrary, human-readable, long name of the tenant" />
+        <text name="AdminEmailAddress"
+              value="Admin email address" />
+        <text name="AdminPassword"
+              value="Admin password" />
+        <text name="Save" value="Save" />
+        <text name="SaveAndNew" value="Save and new" />
+        <text name="Cancel"
+              value="Cancel" />
+        <text name="TenantName_Regex_Description"
+              value="Tenant name must be at least 2 chars, starts with a letter and continue with letter, number, dash or underscore." />
+        <text name="DefaultPasswordIs"
+              value="Default password is {0}" />
+        <text name="CanBeEmptyToLoginAsHost"
+              value="Can be empty to login as host." />
+        <text name="Register"
+              value="Register" />
+        <text name="OrLoginWith"
+              value="Or login with" />
+        <text name="WaitingForActivationMessage"
+              value="Your account is waiting to be activated by system admin." />
+        <text name="TenantSelection"
+              value="Tenant Selection" />
+        <text name="TenantSelection_Detail"
+              value="Please select one of the following tenants." />
+        <text name="Logout"
+              value="Logout" />
+        <text name="RegisterFormUserNameInvalidMessage">Please don't enter an email address for username.</text>
+        <text name="DatabaseConnectionString"
+              value="Database connection string" />
+        <text name="Users"
+              value="Users" />
+        <text name="IsActive"
+              value="Is active" />
+        <text name="FullName"
+              value="Full name" />
+        <text name="CreateNewUser"
+              value="Create new user" />
+        <text name="Yes"
+              value="Yes" />
+        <text name="No"
+              value="No" />
+        <text name="Optional"
+              value="Optional" />
+        <text name="LeaveEmptyToSwitchToHost">Leave empty to switch to the host</text>
+        <text name="CurrentTenant">Current tenant</text>
+        <text name="NotSelected">Not selected</text>
+        <text name="Change">Change</text>
+        <text name="ChangeTenant">Change tenant</text>
+        <text name="MultiLevelMenu">Multi Level Menu</text>
+        <text name="Back">Back</text>
+        <text name="SuccessfullyRegistered">Successfully registered</text>
+        <text name="WaitingForEmailActivation">Your email address should be activated</text>
+        <text name="Roles">Roles</text>
+        <text name="DisplayName">Display Name</text>
+        <text name="Edit">Edit</text>
+        <text name="Delete">Delete</text>
+        <text name="CreateNewRole">Create new role</text>
+        <text name="RoleName">Role Name</text>
+        <text name="RoleDetails">Role Details</text>
+        <text name="RolePermissions">Role Permissions</text>
+        <text name="CouldNotCompleteLoginOperation">Could not complete login operation. Please try again later.</text>
+        <text name="CouldNotValidateExternalUser">Could not validate external user</text>
+        <text name="EditRole">Edit role:</text>
+        <text name="EditTenant">Edit tenant</text>
+        <text name="TenantDeleteWarningMessage">Are you sure you want to delete this Tenant ?</text>
+        <text name="EditUser">Edit user</text>
+        <text name="TenantIdIsNotActive{0}">TenantId {0} is not active</text>
+        <text name="UnknownTenantId{0}">Unknown tenantId {0}</text>
+        <text name="ThisFieldIsRequired">This field is required</text>
+        <text name="PleaseWait">Please wait...</text>
+        <text name="Administration">Administration</text>
+        <text name="ClearAll">Clear all</text>
+        <text name="ClearOthers">Clear others</text>
+        <text name="LabelOptions">Label options</text>
+        <text name="Permissions">Permissions</text>
+        <text name="RoleDescription">Role description</text>
+        <text name="Refresh">Refresh</text>
+        <text name="Create">Create</text>
+        <text name="UserDetails">User details</text>
+        <text name="UserRoles">User roles</text>
+        <text name="ConfirmPassword">Confirm password</text>
+        <text name="Version">Version</text>
+        <text name="On">On</text>
+        <text name="Off">Off</text>
+        <text name="AreYouSure">Are you sure?</text>
+        <text name="AreYouSureWantToDelete">Are you sure want to delete {0}?</text>
+        <text name="StartTyping">Start Typing</text>
+        <text name="Skins">Skins</text>
+        <text name="Settings">Settings</text>
+        <text name="AccountSettings">Account Settings</text>
+        <text name="Filter">Filter</text>
+        <text name="CurrentPassword">Current Password</text>
+        <text name="NewPassword">New Password</text>
+        <text name="ConfirmNewPassword">Confirm New Password</text>
+        <text name="ChangeImage">Select another image</text>
+        <text name="UploadImage">Upload Image</text>
+        <text name="UpdateUserImage">Update Image</text>
+        <text name="UserImageSize">The file must be an image and the size must be less than 1 Mb</text>
+        <text name="Todo">To-do List</text>
+        <text name="IsCompleted">Is Complete</text>
+        <text name="TaskName">Task Name</text>
+        <text name="Priority">Priority</text>
+        <text name="DueDate">Due Date</text>
+        <text name="EditTask">Edit Task</text>
+        <text name="TaskDetails">Task Details</text>
+        <text name="ReminderDate">Reminder Date</text>
+        <text name="TaskDeleteWarningMessage"
+              value="Are you sure you want to delete this task ?" />
+        <text name="CreateNewTask">Create New Task</text>
+        <text name="MarkTaskAsComplete">Mark Task As Complete</text>
+        <text name="MarkTaskAsCompleteWarningMessage">Are you sure you want to mark this task as complete?</text>
+        <text name="Tasks">Tasks</text>
+        <text name="ToDoList">To-Do List</text>
+        <text name="SendingAccountVerification">Sending account verfication email to {0}</text>
+        <text name="SentAccountVerification">An email to verify account has been sent to {0}</text>
+        <text name="PasswordRequirements">Passwords must be at least 8 characters, contain a lowercase, uppercase,
+            number, and at least one non alphanumeric character
+        </text>
+        <text name="PaswordsDontMatch">Passwords do not match</text>
+        <text name="UserAccountActivation">User Account Activation</text>
+        <text name="ActivatedUser">User {0} is active</text>
+        <text name="DeactivatedUser">User {0} is deactive</text>
+        <text name="ChangeApplicationSettings">Application Settings</text>
+        <text name="SearchWithThreeDot">Search...</text>
+        <text name="UsersActivation">Users Activation</text>
+        <text name="ResendConfirmationEmail">Send Confirmation Email</text>
+        <text name="ForgotPassword">Forgot password?</text>
+        <text name="AllowFormEdit">Allow Form Edit</text>
+
+        <text name="App">APP</text>
+        <text name="Main">MAIN</text>
+        <text name="Management">MANAGEMENT</text>
+
+        <!--Payment-->
+        <text name="Payment">Payment</text>
+        <text name="CustomerInformation">Customer Information</text>
+        <text name="PaymentManagement">Payment Management</text>
+        <text name="PaymentHistory">Payment History</text>
+        <text name="CardInfo">Card Info</text>
+        <text name="CompleteOrder">Complete Order</text>
+        <text name="SelectCountry">Select country</text>
+        <text name="SelectYourProduct">Select your product</text>
+        <text name="SearchCustomers">Search customers</text>
+        <text name="SearchTransactions">Search transactions</text>
+
+        <!--Dashboard-->
+        <text name="AI_BI">Business intelligence - AI</text>
+
+        <text name="Finance">Finance</text>
+        <text name="InformationTechnology">Information Technology</text>
+        <text name="Marketing">Marketing</text>
+
+        <text name="Cost_per_click">Cost per-click</text>
+        <text name="Cost_per_lead">Cost per-lead</text>
+        <text name="Performance">Performance</text>
+        <text name="Hiring">Hiring</text>
+        <text name="Human_Resources">Human Resources</text>
+        <text name="It_Management_score_card">IT Management Score Card</text>
+        <text name="Landing_page_conversion_rates">Landing page conversion rates</text>
+        <text name="Profit_and_loss_financial">Profit and loss financial</text>
+        <text name="ProfitAndLoss">Profit and loss </text>
+        <text name="Purchasing">Purchasing</text>
+        <text name="Sales">Sales</text>
+        <text name="Total_tickets_vs_open_tickets">Total tickets vs open tickets</text>
+        <text name="Chash_Flow_Statement_KPIs">Cash Flow Statement KPI</text>
+        <text name="Performance_KPI">Financial performance KPI</text>
+        <text name="Financial_Balance">Finance Balance Sheet</text>
+        <text name="Profit_and_loss_grid">Profit and loss grid</text>
+
+        <!--Billing-->
+        <text name="Billing">Billing Address</text>
+        <text name="BillingName">Name</text>
+        <text name="BillingStreet">Street Address Line 1</text>
+        <text name="BillingStreet2">Street Address Line 2</text>
+        <text name="BillingCity">City</text>
+        <text name="BillingProvince">Province</text>
+        <text name="BillingCountry">Country</text>
+        <text name="BillingPostal">Postal Code</text>
+        <text name="BillingEmail">Email</text>
+        <text name="BillingPhoneNumber">Phone Number</text>
+        <text name="BillingRequiredMessage">If any billing information is provided then are required the fields Name, Country, Province and Phone Number.</text>
+        <text name="BillingRequiredTitle">Missing billing information</text>
+
+        <text name="CardName">Full Name</text>
+        <text name="CardNumber">Credit Card Number</text>
+        <text name="LastFour">Card last four digits</text>
+        <text name="CreatedDate">Created Date</text>
+        <text name="Approved">Approved</text>
+        <text name="Amount">Amount</text>
+        <text name="TransactionId">Transaction Id</text>
+        <text name="OrderNumber">Order Number</text>
+        <text name="CardType">Card Type</text>
+        <text name="BaseCardType">Base Card Type</text>
+        <text name="CardSecurityCode">Security Code</text>
+        <text name="CardExpirationMonth">Expiration Month</text>
+        <text name="CardExpirationYear">Expiration Year</text>
+        <text name="DeclineCardErrorMessage">The card you enter has been Decline</text>
+
+        <text name="ResetPasswordError">There has been an error resetting your password. Please,try again</text>
+        <text name="PasswordRequiresNonAlphanumeric">Passwords must have at least one non alphanumeric character.</text>
+        <text name="ResetPasswordSuccess">Password was successfully modified</text>
+        <text name="InvalidTokenforReset">Invalid token. Please, go to Forgot Password and re-send an email to your account</text>
+        <!--Generic-->
+        <text name="FeatureNotImplemented">Feature not implemented</text>
+        <text name="BusinessAI">Business AI</text>
+        <text name="AppName">App Name</text>
+        <text name="LicenceType">Licence Type</text>
+        <text name="LicenceExpiration">Licence Expiration</text>
+        <text name="CoreLogo">Logo</text>
+
+        <!--Email subject / title-->
+        <text name="WelcometoSelfRep">Welcome to SelfRep</text>
+        <text name="YourVerificationCode">Your {0} verification code</text>
+        <text name="VerificationCode">Verification code</text>
+        <text name="AccountVerification">Account Verification</text>
+        <text name="PasswordRecovery">Password Recovery</text>
+        <!--Email introduction-->
+        <text name="YourUserNameIs">Your user name is: {0}</text>
+        <!--Email body message-->
+        <text name="PleaseFollowingVerifyLink">Please use the following link to verify your account.</text>
+        <text name="PleaseFollowingRecoveryLink">Please use the following link to process your password recovery.</text>
+        <text name="PleaseFollowingVerifyCode">Please use the following code to confirm your identity.</text>
+        <!--Email action-->
+        <text name="ClickHere">Click here!</text>
+        <!--Email process-->
+        <text name="EmailSentSuccessfully">Email sent successfully</text>
+        <text name="EmailDoesntExist">There is no user with this email</text>
+        <text name="TimeoutException">Timeout exception</text>
+        <text name="EmailSentFailed">Unexpected error sending your email. Please, try again</text>
+        <text name="EmaiLNotVerified">Your email address was not verified</text>
+        <text name="ConfirmEmailResultErrors">Unexpected error trying to verify your account. Please, try again</text>
+        <text name="ConfirmEmailResultSucceeded">Your account has been verified!</text>
+        <text name="ConfirmEmailResultVerificationFailed">Account verification failed. Please use the link provided in the email sent to your email address</text>
+        <text name="AlreadyConfirmedEmail">Your email address has been verified!</text>
+        <text name="UserHasEmail">User is confirmed, or an email is in your mail</text>
+        <!--Birthdaty Email-->
+        <text name="NotifyBirthday_EmailTitle">Notify Employee(s) Birthday</text>
+        <text name="NotifyBirthday_EmailIntroText">These are the next birthday dates of the Employees:</text>
+        <!--Invite Email-->
+        <text name="SendInvite">Send Invite</text>
+        <text name="ConfirmSendInvite">Confirm the sending of {0} invitations?</text>
+        <text name="InvitationToUser">SelfRep is inviting you to join the new portal.</text>
+
+        <!--Login-->
+        <text name="UnexpectedAuthenticateResult">Unexpected authenticateResult!</text>
+        <text name="InvalidCode">Invalid code</text>
+        <text name="NotUsingTwoFactorAuthException">Sorry, seems like you don't use two factor authentication</text>
+        <text name="NoPendingCodeException">Sorry, seems like you don't have security codes pending for confirmation</text>
+
+        <!--Messages-->
+        <text name="SuperAdmin">Super Admin</text>
+        <text name="ViewChangeSuperAdminRole">View|Edit Super Admin Role</text>
+        <text name="GlobalSettings">Global Settings</text>
+        <text name="UsersCantChangeSuperAdminRoles">Super Admin Role only can be changed by Super Admin Users</text>
+
+        <text name="Modules">Modules</text>
+        <text name="Themes">Themes</text>
+        <text name="GeneralSettings">Aplication Settings</text>
+        <text name="AddUser">Add User</text>
+        <text name="AddTask">Add task</text>
+        <text name="AddRole">Add role</text>
+        <text name="Search">Search</text>
+        <text name="SearchTasks">Search tasks</text>
+        <text name="SearchUsers">Search users</text>
+        <text name="SearchRoles">Search roles</text>
+
+        <text name="Authentication">Authentication</text>
+        <text name="EnableOrDisabledTwoFactor">Enable/Disable Two-Factor authentication</text>
+        <text name="EnableOrDisabledSocialMedia">Enable/Disable Social-Media authentication</text>
+        <text name="EnabledTwoFactorMsg">Enabled two-factor authentication</text>
+        <text name="DisabledTwoFactorMsg">Disabled two-factor authentication</text>1
+
+        <!--Cost per click-->
+        <text name="Clicks">Clicks</text>
+        <text name="ClicksThroughtRate">Clicks Throught Rate</text>
+        <text name="CostPerClick">Cost Per Click</text>
+        <text name="Adquisitions">Adquisitions</text>
+        <text name="CostPerAdquisitions">Cost Per Adquisitions</text>
+        <text name="CPCByChannel">CPC by Channel</text>
+        <text name="ClicksByChannel">Clicks by Channel</text>
+        <text name="PaidSearch">Paid Search</text>
+        <text name="OrganicSearch">Organic Search</text>
+        <text name="Referral">Referral</text>
+
+        <!--Cost by lead-->
+        <text name="CostByLead">Cost by Lead</text>
+        <text name="toTarget">to Target</text>
+        <text name="vsLastMonth">vs Last Month</text>
+        <text name="ThisMonth">This Month</text>
+        <text name="CostPerLead">Cost per Lead</text>
+        <text name="NetIncomePerLead">Net income per Lead</text>
+
+        <!--Landing Page Conversion Rates-->
+        <text name="LandingPageSite">Page</text>
+        <text name="Sessions">Sessions</text>
+        <text name="ConversionRate">Conversion Rate</text>
+
+        <!--Performance KPI-->
+        <text name="YearToDateGrossProfitMargin">YEAR-TO-DATE GROSS PROFIT MARGIN</text>
+        <text name="SalesGrowth">SALES GROWTH</text>
+        <text name="BurnRate">BURN RATE</text>
+        <text name="OperatingCashFlow">OPERATING CASHFLOW</text>
+        <text name="WorkingCapital">WORKING CAPITAL</text>
+        <text name="PerformanceKPITitle">Financial Performance KPI</text>
+        <text name="PreviousYear">PREVIOUS YEAR</text>
+        <text name="GrossProfitMargin1">MONTH-TO-DATE GROSS PROFIT MARGIN</text>
+
+        <!--CashFlow Statement-->
+        <text name="Operations">OPERATIONS</text>
+        <text name="FinancingActivities">FINANCING ACTIVITIES</text>
+        <text name="InvestingActivities">INVESTING ACTIVITIES</text>
+        <text name="NetIncreaseCash">NET INCREASE IN CASH</text>
+
+        <!-- Financial Balance -->
+        <text name="AssetCASH">CASH</text>
+        <text name="AssetAccountReceivable">Accounts Receivable</text>
+        <text name="AssetInventory">Inventory</text>
+        <text name="AssetPrepaidExpenses">Prepaid Expenses</text>
+        <text name="AssetShortTeamInvestment">Short-Team Investments</text>
+        <text name="AssetLongTermInvestment">Long-Term Investments</text>
+        <text name="AssetPropertyPlan">Property, plan And Equipment</text>
+        <text name="AssetPropertyPlan1200">Property, plan And Equipment 1,200</text>
+        <text name="AssetCurrentStatus">Current Assets</text>
+        <text name="AssetTotalCurrent">Total Current Assets</text>
+        <text name="FixedAssetTotal">Total Assets</text>
+        <text name="Stage">Stage</text>
+        <text name="FixedAssets">Fixed (Long-Term) Assets</text>
+
+        <!--Profit and loss financial-->
+        <text name="BusinessAIFinance">Business AI Finance</text>
+        <text name="GrossProfitMargin">GROSS PROFIT MARGIN</text>
+        <text name="OpexRatio">OPEX RATIO</text>
+        <text name="OperatingProfitMargin">OP. PROFIT MARGIN</text>
+        <text name="NetProfitMargin">NET PROFIT MARGIN</text>
+        <text name="IncomeStatement">INCOME STATEMENT</text>
+        <text name="MonthToMonth">Month to Month</text>
+        <text name="Revenue">Revenue</text>
+        <text name="RevenueGrid">REVENUE</text>
+        <text name="Cogs">COGS</text>
+        <text name="GrossProfit">GROSS PROFIT</text>
+        <text name="OPEX">OPEX</text>
+        <text name="FinancialOperations">Operations</text>
+        <text name="OtherIncome">Other Income</text>
+        <text name="OtherExpenses">Other Expenses</text>
+        <text name="OtherIncomeGrid"> OTHER INCOME</text>
+        <text name="OtherExpensesGrid">OTHER EXPENSES</text>
+        <text name="OperatingProfitEBIT">OP. PROFIT (EBIT)</text>
+        <text name="InterestAndTax">Interest and Tax</text>
+        <text name="InterestAndTaxGrid">INTEREST AND TAX</text>
+        <text name="NetProfit">NET PROFIT</text>
+        <text name="EBITTarget">EBIT Target</text>
+        <text name="EarningsBeforeInterestTaxes">Earnings before Interest and Taxes</text>
+        <text name="StatementExists">There is already a statement with the specified month and year</text>
+        <text name="Month">MONTH</text>
+        <text name="OtherIncomeMinusExpenses">OTHER INCOME - EXPENSES</text>
+        <text name="PLYear">YEAR</text>
+        <text name="Period">Period</text>
+        <text name="YTD">YTD</text>
+        <text name="ShowQuarters">Show Quarters</text>
+        <text name="OperationsGrid">OPERATIONS</text>
+        <text name="SalesGrid">SALES</text>
+        <text name="MarketingGrid">MARKETING</text>
+        <text name="ActionsGrid">ACTIONS</text>
+        <text name="LastEdition">Last Edition</text>
+
+        <!--Hiring-->
+        <text name="RecruitmentConversionRate">Recruitment Conversion Rate</text>
+        <text name="AvgCostOfHiringBySeniorityLevel">Avg Cost Of Hiring By Seniority Level</text>
+        <text name="RecruitingFunnel">Recruiting Funnel</text>
+        <text name="Applications">Applications</text>
+        <text name="Interviews">Interviews</text>
+        <text name="Assets">Assets</text>
+        <text name="Hires">Hires</text>
+        <text name="MidLevel">Mid Level</text>
+
+        <!--It Management Score Card-->
+        <text name="Server">Server</text>
+        <text name="LastDown">Last down {0} days ago</text>
+        <text name="LastUp">Last up {0} days ago</text>
+        <text name="UptimeAndDowntimeServer">Uptime and Downtime Server {0}</text>
+        <text name="UpTime">Uptime</text>
+        <text name="DownTime">Downtime</text>
+        <text name="ITSupportEmployeeEnduser">IT Support Employee per Thousand Enduser over time</text>
+        <text name="CountAndPercentageUnresolvedTickets">Count and Percentage of unresolved Tickets</text>
+        <text name="DowntimeIssues">Downtime Issues</text>
+        <text name="Issue">Issue</text>
+        <text name="Occurrence">Occurrence</text>
+        <text name="AvgDowntime">Avg Downtime</text>
+        <text name="AvgRepairTime">Avg Repair Time</text>
+        <text name="CMSIssue">CMS Issue</text>
+        <text name="DNSIssues">DNS Issues</text>
+        <text name="HardwareFailure">Hardware Failure</text>
+        <text name="Hostprovider">Host provider</text>
+        <text name="UnsolvedTickets">Unsolved tickets</text>
+        <text name="SolvedTickets">Solved tickets</text>
+        <text name="SolvedUnsolved">Solved/Unsolved</text>
+        <text name="Percentage">Percentage</text>
+
+        <!--Performance-->
+        <text name="SampleDashboard">SAMPLE DASHBOARD</text>
+        <text name="NewTasks">NEW TASKS</text>
+        <text name="NewTickets">NEW TICKETS</text>
+        <text name="NewComments">NEW COMMENTS</text>
+        <text name="NewVisitors">NEW VISITORS</text>
+        <text name="CPUUsage">CPU USAGE</text>
+        <text name="RealTime">REAL TIME</text>
+        <text name="Today">TODAY</text>
+        <text name="Yesterday">YESTERDAY</text>
+        <text name="LastWeek">LAST WEEK</text>
+        <text name="LastMonth">LAST MONTH</text>
+        <text name="LastYear">LAST YEAR</text>
+        <text name="LatestSocialTrends">LATEST SOCIAL TRENDS</text>
+        <text name="AnsweredTickets">ANSWERED TICKETS</text>
+        <text name="TaskInfos">TASK INFOS</text>
+        <text name="BrowserUsage">BROWSER USAGE</text>
+        <text name="All">ALL</text>
+
+        <!--Purchasing-->
+        <text name="SupplierComplianceStats">SUPPLIER COMPLIANCE STATS</text>
+        <text name="Suppliers">SUPPLIERS</text>
+        <text name="Contracted">CONTRACTED</text>
+        <text name="UnListed">UNLISTED</text>
+        <text name="GoldPartner">Gold Partner</text>
+        <text name="SilverPartner">Silver Partner</text>
+        <text name="BronzePartner">Bronze Partner</text>
+        <text name="TotalSpending">Total Spending</text>
+        <text name="Savings">Savings</text>
+        <text name="ForegoneSavings">Foregone Savings</text>
+        <text name="TopSuppliersByPartnerStatus">Top Suppliers by Partner Status</text>
+        <text name="YourTrend">Your Trend</text>
+        <text name="RateOfContractComplianceBySupplierCategory">RATE OF CONTRACT COMPLIANCE BY SUPPLIER CATEGORY</text>
+        <text name="CategoryAndTopSupplier">Category and Top Supplier</text>
+        <text name="Supplier">Supplier</text>
+        <text name="ShareOfManageSupplierByCategory">Share of manage supplier by category</text>
+        <text name="AvgProcurementCycleTimeInDays">AVG. PROCUREMENT CYCLE TIME (IN DAYS)</text>
+        <text name="SuppliersPercent">% of SUPPLIERS</text>
+        <text name="Category">Category</text>
+        <text name="OrderPlacement">Order Placement</text>
+        <text name="Confirmation">Confirmation</text>
+        <text name="Delivery">Delivery</text>
+        <text name="Invoicing">Invoicing</text>
+        <text name="AvgProcurementCycleSupplierClassification">AVG. PROCUREMENT CYCLE (SUPPLIER CLASSIFICATION)</text>
+        <text name="NrOfSuppliers">Nr of Suppliers</text>
+        <text name="Short">Short</text>
+        <text name="Medium">Medium</text>
+        <text name="Long">Long</text>
+
+        <!--InterestAndTaxesPercent-->
+        <text name="InterestAndTaxes">Interest And Taxes</text>
+        <text name="EnterPercent">Enter %</text>
+
+        <!--Reports-->
+        <text name="ProfitAndLossFinancialReportTitle">PROFIT AND LOSS FINANCIAL REPORT</text>
+
+        <!--About Module-->
+        <text name="AboutHeader">What is ISU Core?</text>
+        <text name="AboutBody">
+            ISU Core is the foundation to build your custom software application.
+            A solution that allows us to advance your project without needing to build it from scratch.
+            ISU Core is the main structure to your modern software application.
+        </text>
+        <text name="AboutSaveTimeMoney">SAVES TIME &amp; MONEY</text>
+        <text name="AboutSaveTimeMoney_Descrciption">With the ISU Core you will save time and money with our all in one platform for building your custom application.</text>
+        <text name="AboutEasyToMantain">EASY TO MAINTAIN</text>
+        <text name="AboutEasyToMantain_Descrciption">One of ISU Core’s main functions is to ensure simple and thorough maintenance that is stress free.</text>
+        <text name="AboutSeamlessExpansion">SEAMLESS EXPANSION</text>
+        <text name="AboutSeamlessExpansion_Descrciption">The ISU Core is specifically for creating consistent and harmonious advancement to your application.</text>
+
+        <!--Settings-->
+        <text name="CropImage">Crop Image</text>
+        <text name="ChangeLogo">Change Logo</text>
+        <text name="CurrentLogo">Current Logo</text>
+        <text name="SelectImage">Select New Image</text>
+        <text name="EnableOrDisabledTentant">Enable/Disable Tenants</text>
+        <text name="EnableOrDisabledChangeLogoImage">Enable/Disable Change Logo by Tenant</text>
+
+        <!--VerifyWithPassword-->
+        <text name="PleaseSetYourPassword">Please set your password:</text>
+
+        <!--Reports-->
+        <text name="Reports">Reports</text>
+        <text name="GetTasksWithChangeRequest">Change request tasks</text>
+        <text name="ReportSubject">Subject</text>
+        <text name="ReportTotalTaskTime">Total task time</text>
+        <text name="ReportCreatedDate">Created date</text>
+        <text name="ReportExport">Export</text>
+        <text name="ReportFilterClient">Client</text>
+        <text name="ReportFilterProject">Project</text>
+        <text name="ReportFilterStartDate">Start date</text>
+        <text name="ReportFilterEndDate">End date</text>
+        <text name="ReportFilterDateRange">Start date - End date</text>
+        <text name="ReportNoRecordsFound">No records found</text>
+        <text name="ReportActualCostByProject">Actual cost by project</text>
+        <text name="ReportFieldProject">Project</text>
+        <text name="ReportFieldRole">Role</text>
+        <text name="ReportFieldHours">Hours</text>
+        <text name="ReportFieldHoursDay">Hours x Day</text>
+        <text name="ReportFieldCost">Cost</text>
+        <text name="ReportsAdmin">Admin Reports</text>
+        <text name="ReportFieldName">Name</text>
+        <text name="ReportFieldYear">Year</text>
+        <text name="ReportFieldVacations">Vacations</text>
+        <text name="ReportFieldSick">Sick</text>
+        <text name="ReportEmployeeVacationsAndSick">Vacations and sick time by employee</text>
+        <text name="ReportSummaryVacationsAndSick">Vacations and sick time summary</text>
+        <text name="ReportFilterEmployee">Employee</text>
+        <text name="ReportExportSuccessfully">Export successfully</text>
+        <text name="ReportEmployeeAvailableVacations">Available vacations by employee</text>
+        <text name="ReportTotalChangeRequestTaskTime">Total change request task time</text>
+        <text name="ReportChangeRequest">CHANGE RQ</text>
+        <text name="ReportTotalhours">Total hrs:</text>
+        <text name="ReportHumanResourcesByProject">Human resources by project</text>
+        <text name="ReportTimeOffDetailedByUser">TimeOff detailed by user</text>
+        <text name="ReportFieldUserName">User</text>
+        <text name="ReportFieldDate">Date</text>
+        <text name="ReportFieldTimeOffStatus">TimeOff status</text>
+        <text name="ReportFieldTimeOffType">TimeOff type</text>
+        <text name="ReportFieldHoursPerDay">Hours x day</text>
+        <text name="ReportFilterAll">All</text>
+        <text name="ReportOfProjects">Projects</text>
+        <text name="ReportOfTimeOff">TimeOff</text>
+        <text name="ReportMonthsJanuary">January</text>
+        <text name="ReportMonthsFebruary">February</text>
+        <text name="ReportMonthsMarch">March</text>
+        <text name="ReportMonthsApril">April</text>
+        <text name="ReportMonthsMay">May</text>
+        <text name="ReportMonthsJune">June</text>
+        <text name="ReportMonthsJuly">July</text>
+        <text name="ReportMonthsAugust">August</text>
+        <text name="ReportMonthsSeptember">September</text>
+        <text name="ReportMonthsOctober">October</text>
+        <text name="ReportMonthsNovember">November</text>
+        <text name="ReportMonthsDecember">December</text>
+        <text name="ReportTurnoverRate">Turnover rate</text>
+        <text name="ReportHiring">Hiring</text>
+        <text name="ReportContractTermination">Contract termination</text>
+        <text name="ReportCurrentEmployee">Current employee</text>
+        <text name="ReportPersonalTurnoverRate">Personal turnover rate</text>
+        <text name="ReportAbsenteeismRateByDev">Absenteeism by employee</text>
+        <text name="ReportAbsenteeismFieldName">Name</text>
+        <text name="ReportAbsenteeismFieldYear">Year</text>
+        <text name="ReportAbsenteeismFieldLaboralDays">Laboral days</text>
+        <text name="ReportAbsenteeismFieldAbsenteeismDays">Absenteeism days</text>
+        <text name="ReportAbsenteeismFieldRate">Absenteeism Rate</text>
+        <text name="ReportAbsenteeismFieldVacations">Vacation days</text>
+        <text name="ReportAbsenteeismFieldHolidays">Holidays</text>
+        <text name="ReportAbsenteeismFieldSick">Sick days</text>
+        <text name="ReportAbsenteeismFieldGift">Gift days</text>
+        <text name="ReportAbsenteeismFieldUnpaid">Unpaid days</text>
+        <text name="ReportsProjects">Reports of projects</text>
+        <text name="ReportsTimeOffs">Reports of timeOff</text>
+        <text name="ReportsHumanResources">Reports of human resources</text>
+        <text name="ReportsTotalYear">Year Total</text>
+        <text name="ReportsAverage">Average</text>
+
+        <!--BackgroundWorker-->
+        <text name="HangfireDashboard">Hangfire Dashboard</text>
+        <text name="BackgroundJobs">BackgroundJobs</text>
+        <text name="ApiClient">ApiClient</text>
+        <text name="RecurrentJobs">Recurrent Jobs</text>
+        <text name="NotifyBirthdayTime">From Monday to Friday, notify birthday time. (format: HH:MM, 24hrs, UTC)</text>
+        <text name="NotifyToBirthday">Notify birthdays to the following roles: (comma separated)</text>
+
+        <!--Import-->
+        <text name="Import">Import</text>
+        <text name="ImportEmployees">Import employees</text>
+        <text name="ImportOperationType">Operation type</text>
+        <text name="ImportISUnifiedCode">ISUnified code</text>
+        <text name="ImportFirstName">First name</text>
+        <text name="ImportLastName">Last Name</text>
+        <text name="ImportEmail">Email</text>
+        <text name="ImportSuccessfully">Import successfully</text>
+        <text name="ImportAddress">Address</text>
+        <text name="ImportPhoneNumber">Phone Number</text>
+        <text name="ImportDescription">Description</text>
+        <text name="ImportClientISUnifiedCode">Client ISUnified code</text>
+        <text name="ImportClients">Import clients</text>
+        <text name="ImportProjects">Import projects</text>
+        <text name="ImportName">Name</text>
+        <text name="ProjectName">Project name</text>
+        <text name="EmployeeName">Employee name</text>
+        <text name="ProjectRoleName">Project role name</text>
+        <text name="ImportEmployeesToProjects">Import employees to projects</text>
+        <text name="ImportInactiveEmployees">Import inactive employees</text>
+        <text name="ImportAutoImport">Auto-Import</text>
+        <text name="AutoImportMon">Mon</text>
+        <text name="AutoImportTue">Tue</text>
+        <text name="AutoImportWed">Wed</text>
+        <text name="AutoImportThu">Thu</text>
+        <text name="AutoImportFri">Fri</text>
+        <text name="AutoImportSat">Sat</text>
+        <text name="AutoImportSun">Sun</text>
+        <text name="AutoImportWeekdays">Weekdays</text>
+        <text name="AutoImportHours">UTC Time of day</text>
+        <text name="AutoImportLastImport">Last import was on:</text>
+        <text name="AutoImportActive">Enable auto-sync</text>
+        <text name="AutoImportAction">Save changes</text>
+
+        <!--EmployeeForm-->
+        <text name="Employee">Employee</text>
+        <text name="SelectEmployee">Select Employee</text>
+        <text name="CreateNewEmployee">Create New Employee</text>
+        <text name="EditEmployee">Edit Employee - {0}</text>
+        <text name="PersonalInformation">Personal Info</text>
+        <text name="ContactInformation">Contact Info</text>
+        <text name="EmployeeInformation">Employee Info</text>
+        <text name="AddressInformation">Address Info</text>
+        <text name="Employees">Employees</text>
+        <text name="EmployeeDeleteWarningMessage">Are you sure you want to delete this employee?</text>
+
+        <!--Contact-->
+        <text name="PersonalEmailAddress">Personal Email Address</text>
+        <text name="SocialMedia">Social Media</text>
+        <text name="ContactType">Contact Type</text>
+        <text name="Phone">Phone</text>
+        <text name="Fax">Fax</text>
+        <text name="Comments">Comments</text>
+
+        <!--Employee-->
+        <text name="EmployeesManager">Employees Manager</text>
+        <text name="EmployeesDetail">Employees Detail</text>
+        <text name="ISUnifiedCode">ISUnifiedCode</text>
+        <text name="WorkEmailAddress">Work Email Address</text>
+        <text name="Position">Position</text>
+        <text name="VacationsAvailableDays">Vacations Available Days</text>
+        <text name="CurrentProjects">Current Projects</text>
+        <text name="PreviousProjects">Previous Projects</text>
+        <text name="Birthdate">Birthdate</text>
+        <text name="MaritalStatus">Marital Status</text>
+        <text name="Childrens">Childrens</text>
+        <text name="CovidVaccines">Covid Vaccines</text>
+        <text name="HiredDate">Hired Date</text>
+        <text name="WorkingHoursPerDay">Working Hours Per Day</text>
+        <text name="CostPerHour">Cost Per Hour</text>
+        
+        <!--Address-->
+        <text name="Address">Address</text>
+        <text name="Address2">Address2</text>
+        <text name="Province">Province</text>
+        <text name="Country">Country</text>
+        <text name="City">City</text>
+        <text name="Geolocation">Geolocation</text>
+        <text name="PostalCode">Postal Code</text>
+        <text name="TimeZone">Time Zone</text>
+
+        <!--Payment-->
+        <text name="Cash">Cash</text>
+        <text name="Cheque">Cheque</text>
+        <text name="BankTransfers">Bank Transfer</text>
+        <text name="CreatePayment">Add Payment</text>
+        <text name="PaymentDate">Payment Date</text>
+        <text name="PaymentDetail">Add Extras</text>
+        <text name="PaymentMethod">Payment Method</text>
+        <text name="Payments">Payments</text>
+        <text name="CostxHour">Cost per Hour</text>
+        <text name="Bonus">Bonus</text>
+        <text name="Internet">Internet</text>
+        <text name="Fee">Fee</text>
+        <text name="Other">Others</text>
+        <text name="OtherDescription">Others Description</text>
+        <text name="TotalWorkxHour">Total de Trabajo por Hora</text>
+        <text name="BankingInfo">Banking Info</text>
+        <text name="EditPayment">Edit Payment</text>
+        <text name="CreateNewPayment">Create New Payment</text>
+        <text name="PaymentInformation">Payment Information</text>
+        <text name="PaymentDeleteWarningMessage">"Are you sure you want to delete this payment ?"</text>
+        <text name="MustSelectEmployee">Please Select an Employee</text>
+
+        <text name="FilterStartDate">Start Date</text>
+        <text name="FilterEndDate">End Date</text>
+
+        <!--Actions-->
+        <text name="Actions">Actions</text>
+        <text name="CreateAction">Add Action</text>
+        <text name="ActionDate">Action Date</text>
+        <text name="ContractTermination">Contract Termination</text>
+        <text name="InternalPromotion">Internal Promotion</text>
+        <text name="NewSchedule">New Schedule</text>
+        <text name="NewContractType">New Contract Type</text>
+        <text name="VacationsDays">Vacations Available Days</text>
+        <text name="SalaryIncrease">Salary Increase</text>
+        <text name="ActionDescription">Action Description</text>
+        <text name="Salary">Salary</text>
+        <text name="Currency">Currency</text>
+        <text name="CAD">CAD</text>
+        <text name="USD">USD</text>
+        <text name="WorkingHoursxDay">Working Hours per Day</text>
+        <text name="ActionType">Action Type</text>
+        <text name="EditAction">Edit Action</text>
+        <text name="CreateNewAction">Create New Action</text>
+        <text name="ActionInformation">Action Information</text>
+        <text name="ActionDeleteWarningMessage">"Are you sure you want to delete this action ?"</text>
+
+        <!--HumanResources-->
+        <text name="HumanResources">Human Resources</text>
+        <text name="HumanResourceInformation">Human Resource Info</text>
+        <text name="CreateNewHumanResource">Create New Human Resource</text>
+        <text name="EditHumanResource">Edit Human Resource</text>
+        <text name="ProjectEmployees">Project Employees</text>
+        <text name="EmployeeProjectDeleteWarningMessage">Are you sure you want to delete this project employee ?</text>
+        <text name="HoursChangeRequest">Hours Change Request</text>
+        <text name="HumanResourceReportHoursDay">Hours x Day</text>
+
+        <!--TechnicalResources-->
+        <text name="TechnicalResources">Technical Resources</text>
+        <text name="Resources">Resources</text>
+        <text name="ResourcesInformation">Resources Info</text>
+        <text name="ResourceInformation">Resource Info</text>
+        <text name="CreateNewResource">Create New Resource</text>
+        <text name="EditResource">Edit Resource</text>
+        <text name="HourChangeRequestCost">Hours Change Request Cost</text>
+        <text name="HoursEstimated">Hours Estimated</text>
+        <text name="TotalConsumedHours">Total consumed hours</text>
+        <text name="HourCost">Cost x Hour</text>
+
+        <!--Projects-->
+        <text name="EditProject">Edit Project - {0}</text>
+        <text name="CreateNewProject">Create New Project</text>
+        <text name="ProjectInformation">Project Info</text>
+        <text name="StartDate">Start Date</text>
+        <text name="EndDate">End Date</text>
+        <text name="ProjectDeleteWarningMessage">Are you sure you want to delete this project ?</text>
+        <text name="EstimatedCost">Estimated Cost</text>
+        <text name="ActualCost">Actual Cost</text>
+        <text name="ChangeRequestCost">Change Request Cost</text>
+        <text name="LastCalculatedCostDate">Last Calculated Cost Date</text>
+        <text name="DataSouce">Data Souce</text>
+        <text name="ConnectionString">Connection String</text>
+        <text name="Projects">Projects</text>
+        <text name="CalculateEstimatedCost">Estimate cost</text>
+
+
+        <!--Skills-->
+        <text name="SkillsManager">Skills Manager</text>
+        <text name="Subcategory">Subcategory</text>
+        <text name="Skills">Skills</text>
+        <text name="Skill">Skill</text>
+        <text name="SkillAnalysis">Skills Analysis</text>
+        <text name="Description">Description</text>
+        <text name="EditSkills">Edit Skills</text>
+        <text name="CreateNewSkils">Create New Skils</text>
+        <text name="SkillsSubcategory">Skills Subcategory</text>
+        <text name="SkillsCategory">Skills Category</text>
+        <text name="SkillTitle">Skill Title</text>
+        <text name="SkillDetail">Skill Detail</text>
+        <text name="SubcategoryTitle">Subcategory Title</text>
+        <text name="EditSkillSubcategory">Edit Skill Subcategory</text>
+        <text name="CreateNewSkillSubcategory">Create New Skill Subcategory</text>
+        <text name="SkillSubcategoryDetail">Skill Subcategory Detail</text>
+        <text name="SkillSubcategoryDeleteWarningMessage">Are you sure you want to delete this Subcategory ?</text>
+        <text name="CategoryTitle">Category Title</text>
+        <text name="SkillCategoryManager">Skill Category Manager</text>
+        <text name="SkillCategoryDeleteWarningMessage">Are you sure you want to delete this Category ?</text>
+        <text name="SkillCategory">Skill Category</text>
+        <text name="EditSkillCategory">Edit Skill Category</text>
+        <text name="CreateNewSkillCategory">Create New Skill Category</text>
+        <text name="SkillCategoryDetail">Skill Category Detail</text>
+        <text name="SkillDeleteWarningMessage">Are you sure you want to delete this Skill ?</text>
+        <text name="ImproveSkill">Improve Skill</text>
+        <text name="SkillLevel0">You may know what the abbreviation means, but you do not know anything further.</text>
+        <text name="SkillLevel1">Theoretical knowledge - you have read materials, but have no practical experience.</text>
+        <text name="SkillLevel2">Theoretical knowledge and some practical experience - self-practice or small project.</text>
+        <text name="SkillLevel3">One or two projects at a minimum, in which the technology has been applied extensively.</text>
+        <text name="SkillLevel4">Strong experience in the field - you can teach other team members in the field.</text>
+        <text name="SkillLevel5">Very strong experience in the field - Guru, Master or God (one of these is enough).</text>
+        <text name="LevelA1">Beginner: I have a basic ability to understand and exchange information on familiar topics
+            in a very simple way.
+        </text>
+        <text name="LevelA2">Elementary: I can understand simple information in texts and audio/video which focus on
+            familiar topics.
+        </text>
+        <text name="LevelB1">Internediate: I can understand simple texts on familiar topics and I am beginning to be
+            able to express my self clearly.
+        </text>
+        <text name="LevelB2">Upper-Intermediate: I can understand the main ideas in texts and videos on a range of
+            topics. I can express my ideas clearly.
+        </text>
+        <text name="LevelC1">Advanced: I understand a wide range of language in a variety of contexts, including
+            unfamiliar topics, and can communicate my ideas well.
+        </text>
+        <text name="LevelC2">
+            Proficiency: I can understand virtually all types of texts. I Can express myself spontaneously, very
+            fluently and precisely, differentiating finer shades of meaning even in more complex situations.
+        </text>
+        <text name="SkillsWizard">Skills Wizard</text>
+        <text name="SkillsAnalysis">Skills Analysis</text>
+        <text name="SubitemsDeleteWarning">This element has related subitems.</text>
+        <text name="SkillSubItemDeleteWarning">This Skill has related employees.</text>
+        <text name="SaveOrder">Save Order</text>
+        <text name="OrderSavedSuccessfully">Order Saved successfully</text>
+        
+        <!-- Profile-->
+        <text name="Profile">Profile</text>
+        <text name="CreateNewProfile">Create New Profile</text>
+        <text name="AddProfile">Add new Profile</text>
+        <text name="ProfileDetails">Profile Details</text>
+        <text name="ProfileDeleteWarningMessage">Are you sure you want to delete this Profile?</text>
+        <text name="FirstnameRequired">Firstname is required</text>
+        <text name="LastnameRequired">Lastname is required</text>
+        <text name="AddressRequired">Address is required</text>
+        <text name="PhoneRequired">Phone number is required</text>
+        <text name="MobileRequired">Mobile number is required</text>
+
+        <!--Documents-->
+        <text name="Documents">Documents</text>
+        <text name="AddDocument">Add Document</text>
+        <text name="SearchDocument">Search Document</text>
+        <text name="AddNewDocument">Add a new Document</text>
+        <text name="DocumentDetails">Document Details</text>
+        <text name="DocumentName">Document Name</text>
+        <text name="DocumentCode">Document Code</text>
+        <text name="Released">Released</text>
+        <text name="Region">Region</text>
+        <text name="UploadDocument">Upload Document</text>
+
+        <text name="DocumentNameRequired">Document Name Required</text>
+        <text name="DocumentReleasedRequired">Document Released Date Required</text>
+        <text name="DocumentCodeRequired">Document Code Required</text>
+        <text name="DocumentRegionRequired">Document Region Required</text>
+        <text name="DocumentDeleteWarningMessage">Are you sure you want to delete this Document?</text>
+        <text name="DocumentErrorUploading">Error Uploading the Document</text>
+        <text name="DocumentAllowed">Only Documents are allowed</text>
+        <text name="DocumentGenerationReadyMessage">Please check your answers from the beginning to the end, and make sure there are no mistakes. 
+             Once you confirm this message you will have access to the documents but you will not be able to access them again to modify your answers.</text>    
+        <text name="FormsConfirmed">Data confirmed successfully</text>
+
+        <!-- Stripe Payments-->
+        <text name="PaymentProfiles">Payment Profiles</text>
+        <text name="PaymentProfilesName">Name</text>
+        <text name="PaymentProfilesCardBrand">Brand</text>
+        <text name="PaymentProfilesCardLast4">Card number</text>
+        <text name="PaymentProfilesCardCountry">Country</text>
+        <text name="PaymentProfilesEdit">Edit Payment Profile</text>
+        <text name="PaymentProfilesCreate">Create Payment Profile</text>
+        <text name="PaymentProfile">Payment Profile</text>
+        <text name="PaymentProfileDeleteWarningMessage">Are you sure you want to delete this payment profile?</text>
+        <text name="PaymentProfilesCardNumber">Card number</text>
+        <text name="PaymentProfilesExpirationYear">Expiration Year</text>
+        <text name="PaymentProfilesExpirationMonth">Expiration Month</text>
+        <text name="PaymentProfilesCvc">Cvc</text>
+
+        <!-- Stripe Payments Subscription-->
+        <text name="PaymentSubscription">Subscription</text>
+        <text name="PaymentSubscriptionSelect">Select the Subscription Plan</text>
+        <text name="PaymentFreePlan">Unsubscribed Plan</text>
+        <text name="PaymentPlanDescription">Description of example</text>
+        <text name="PaymentFree">Unsubscribed</text>
+        <text name="PaymentOneTimePlan">One-Time Plan</text>
+        <text name="PaymentMonthlyPlan">Monthly Plan</text>
+        <text name="PaymentYearlyPlan">Yearly Plan</text>
+        <text name="PaymentSubscriptionNext">Next</text>
+        <text name="PaymentSubscriptionCardDetails">Card Details</text>
+        <text name="PaymentSubscriptionBack">Back</text>
+        <text name="PaymentSubscriptionConfirm">Confirm</text>
+        <text name="PaymentSubscriptionSuccess">Subscription Success</text>
+        <text name="PaymentSubscriptionError">Subscription Error</text>
+        <text name="PaymentSubscriptionAMonth">A month</text>
+        <text name="PaymentSubscriptionTotalToPay">Total to pay</text>
+        <text name="PaymentSubscriptionList">Subscriptions</text>
+        <text name="PaymentSubscriptionBeginDate">Begin Date</text>
+        <text name="PaymentSubscriptionEndDate">End Date</text>
+        <text name="PaymentSubscriptionType">Type</text>
+        <text name="PaymentSubscriptionReceiptEmail">Email</text>
+        <text name="PaymentSubscriptionAmount">Amount</text>
+        <text name="PaymentSubscriptionPaymentId">Payment Id</text>
+        <text name="ExportPaymentSubscriptionExport">Export</text>
+        <text name="PaymentSubscriptionLogs">Subscriptions Logs</text>
+        <text name="PaymentSubscriptionCancelSubscription">Cancel Subscription</text>
+        <text name="PaymentSubscriptionCancelSubscriptionSuccess">Subscription cancelled</text>
+        <text name="PaymentSubscriptionCancelSubscriptionError">Cancel Subscription failed</text>
+        <text name="SubscriptionWarningMessage">You have limited access to this document. Get a subscription to get full access. Click Yes to redirect to Subscription Page or Cancel to continue downloading the document </text>
+        <text name="PaymentSubscriptionPaid">Paid</text>
+        
+        <!-- Stripe Payments Register-->
+        <text name="PaymentRegisterConfirm">Confirm</text>
+        <text name="PaymentRegisterSuccess">Register Success</text>
+        <text name="PaymentRegisterError">Register Error</text>
+        <text name="PaymentRegisterDescription">Description for register</text>
+        <text name="PaymentRegister">Register</text>
+        <text name="IsRequired">is required</text>
+        <text name="MaximunLengthIs">maximun length is</text>
+        <text name="MinimunLengthIs">minimun length is</text>
+        <text name="NotCharacter">No characters allowed, please specify a number</text>
+        
+        <!-- SupportVideo -->
+        <text name="AddVideo">Add Video</text>
+        <text name="AddNewVideo">Add new Video</text>
+        <text name="SearchVideo">Search Video</text>
+        <text name="VideoNameRequired">Video Name Required</text>
+        <text name="VideoDeleteWarningMessage">Are you sure you want to delete this Video?</text>
+        <text name="VideoErrorUploading">Error Uploading the Video</text>
+        <text name="VideoAllowed">Only Videos are allowed</text>
+
+        <!-- Courts -->
+        <text name="ManagementJudicialCourts">Management of the Judicial Courts</text>
+        <text name="JudicialCourts">Judicial Courts</text>
+        <text name="ManagementJudicialCourtsName">Name</text>
+        <text name="ManagementJudicialCourtsState">State/Province</text>
+        <text name="ManagementJudicialCourtsAddress">Address</text>
+        <text name="ManagementJudicialCourtsRegistry">Registry</text>
+        <text name="ManagementJudicialCourtsFacsimile">Facsimile</text>     
+        <text name="ManagementJudicialCourtsDeleteWarningMessage"
+              value="Are you sure you want to delete this court ?" />
+        <text name="JudicialCourtsCreate">Create Judicial Court</text>
+        <text name="JudicialCourtsEdit">Edit Judicial Court</text>
+        <text name="ManagementJudicialCourtsCountry">Country</text>
+        <text name="FieldRequired">{0} is required</text>
+        <text name="ManagementJudicialCourtsEmail">Email</text>
+        <text name="ManagementJudicialCourtsInfo">Details</text>
+        <text name="JudicialCourtsEditMoreInfo">Judicial Court Details</text>
+        <text name="InvalidEmail">{0} is invalid email</text>
+
+        <text name="SubscriptionSuccess">Subscription Success</text>
+        <text name="SearchCoupon">Search</text>
+        <text name="TimesRedeemed">Times Redeemed</text>
+
+        <text name="IsLandingPageVideo">Is a landing page video</text>
+        <text name="IsLandingPageVideoShort">In LP</text>
+        <text name="UploadedDate">Uploaded Date</text>
+
+        <text name="Lawyers">Professional directory</text>
+        <text name="LawyerName">Name</text>
+        <text name="LawyerFirmName">Firm name</text>
+        <text name="LawyerAddress">Address</text>
+        <text name="LawyerPhoneNumber">Phone number</text>
+        <text name="LawyerEmailAddress">Email address</text>
+        <text name="LawyerWebsite">Website</text>
+        <text name="LawyersAdd">Add Professional</text>
+        <text name="LawyersSearch">Search Professional</text>
+        <text name="LawyersEdit">Edit</text>
+        <text name="LawyersDelete">Delete</text>
+        <text name="ManagementLawyers">Professional Referrals Management</text>
+        <text name="LawyerDeleteWarningMessage">Are you sure you want to delete this Professional?</text>
+        <text name="LawyersState">State</text>
+        <text name="LawyersCountry">Country</text>
+        <text name="MenuLawyers">Professional Referrals</text> 
+        <text name="LawyersProfession">Profession</text>
+
+    </texts>
+</localizationDictionary>

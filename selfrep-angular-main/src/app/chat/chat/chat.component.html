@@ -1,0 +1,132 @@
+<div class="row chat-container">
+  <mat-grid-list cols="2" rowHeight="2:1">
+    <mat-grid-tile>1</mat-grid-tile>
+    <mat-grid-tile>2</mat-grid-tile>
+    <mat-grid-tile>3</mat-grid-tile>
+    <mat-grid-tile>4</mat-grid-tile>
+  </mat-grid-list>
+
+  <div
+    class="col-6 col-md-4 pt-4 border-right"
+    [ngStyle]="{ display: !isAdmin ? 'none;' : '' }"
+  >
+    <!-- (ngModelChange)="selectDestination($event)"  -->
+    <h3>Contacts</h3>
+    <ng-container *ngIf="userList.length > 0">
+    <mat-selection-list
+      [multiple]="false"
+      [scrollTop]="true"
+      class="matList"
+      #destination
+      name="destination"
+      id="destination"
+      [(ngModel)]="selectedDestination"
+      (ngModelChange)="selectDestination($event)"
+    >
+      <mat-list-option
+        *ngFor="let item of userList"
+        [value]="item.connectionId"
+        class="contact-list-item"
+      >
+        <div
+         [ngClass]="{'focusUser': focusUser == item.userId}"
+          [ngStyle]="{
+            'font-weight': findInUserList(item.userId) > 0 ? '500;' : '200'
+          }"
+        >
+          <span *ngIf="item.online">
+            <mat-icon
+              style="float: left; margin-top: -4px; margin-right: 5px"
+              matListItemIcon
+              [ngStyle]="{ color: item.online ? 'orange;' : 'gray' }"
+              >person</mat-icon
+            >
+            <div style="position: relative; display: inline-flex">
+              <span>{{ item.name }}</span>
+              <span
+                *ngIf="findInUserList(item.userId) > 0"
+                class="newMessageBadge"
+                >{{ findInUserList(item.userId) }}</span
+              >
+            </div>
+          </span>
+        </div>
+      </mat-list-option>
+    </mat-selection-list>
+    </ng-container>
+  </div>
+  <div
+    [ngClass]="{
+      'col-sm-6 col-md-8 border-left': isAdmin,
+      'col-sm-12 col-md-12': !isAdmin
+    }"
+    class="pt-4"
+  >
+    <!-- <h3>Messages with {{ selectedDestination}}</h3> -->
+    <h3 class="message">Messages</h3>
+    <mat-selection-list [multiple]="false" class="matList" #List>
+      <ng-container *ngFor="let item of receivedMessages">
+        <mat-list-item *ngIf="item.userId == selectedUserId || item.userId == userId" class="listItem">
+          <div
+            class="message-item"
+          >
+            <mat-icon
+              matListItemIcon
+              style="margin-right: 10px"
+              [ngStyle]="{ display: userId == item.userId ? 'none;' : '' }"
+              >mail</mat-icon
+            >
+            <div
+              matListItemLine
+              [ngClass]="{
+                userMessage: userId !== item.userId,
+                adminMessage: userId == item.userId
+              }"
+              [ngStyle]="{
+                'text-align': userId == item.userId ? 'right;' : ''
+              }"
+            >
+              <span
+                [ngStyle]="{ display: userId == item.userId ? 'none;' : '' }"
+                >{{ item.userName }}
+                <small style="font-size: 9px">{{
+                  item.dateTime | date : "dd MMM yyyy hh:mm a"
+                }}</small></span
+              ><br />
+              <span style="color: royalblue">{{ item.message }}</span> <br />
+            </div>
+          </div>
+        </mat-list-item>
+      </ng-container>
+    </mat-selection-list>
+
+    <div class="row position-relative">
+      <mat-error *ngIf="!userSelected" class="error"
+        >Please select a user from the list</mat-error
+      >
+      <mat-error *ngIf="emptyMessage" class="error"
+        >Please enter a message</mat-error
+      >
+      <div class="button-container">
+        <input
+          matInput
+          class="form-control"
+          type="text"
+          [(ngModel)]="message"
+          placeholder="enter message"       
+          (focus)="resetCounter()"  
+          (keypress)="handleKeyboardEvent($event)"
+        />
+        <button
+          mat-raised-button
+          value="Send"
+          type="button"
+          (click)="sendMessage()"
+        >
+          <mat-icon class="icon"> send </mat-icon>
+          Send
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

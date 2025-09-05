@@ -1,0 +1,70 @@
+<div style="overflow: hidden; width: 100%;">
+    <div mat-dialog-title style="text-align: center;">
+        <h4>{{ "CREATE YOUR ACCOUNT" }}</h4>
+      </div>
+      <div mat-dialog-content class="custom-mat-dialog-content" style="overflow-y: scroll;overflow-x: hidden;">
+          <p class="small text-center" style="margin-bottom: 30px;">{{ "Fill in your account information." }}</p>
+          <form novalidate
+                    #registerForm="ngForm">
+                  <mat-form-field appearance="outline">
+                      <mat-label>{{'Name' | localize}}</mat-label>
+                      <input matInput
+                             name="Name"
+                             [(ngModel)]="model.name"
+                             required
+                             maxlength="32"/>
+                      <mat-icon matSuffix style="color: #928676;">account_circle</mat-icon>
+                  </mat-form-field>
+                  <mat-form-field appearance="outline">
+                      <mat-label>{{'Surname' | localize}}</mat-label>
+                      <input matInput
+                             name="Surname"
+                             [(ngModel)]="model.surname"
+                             required
+                             maxlength="32"/>
+                      <mat-icon matSuffix style="color: #928676;">account_circle</mat-icon>
+                  </mat-form-field>
+                  <mat-form-field appearance="outline">
+                      <mat-label>{{'EmailAddress' | localize}}</mat-label>
+                      <input matInput
+                             type="email"
+                             name="EmailAddress"
+                             [(ngModel)]="model.emailAddress"
+                             required
+                             maxlength="255"
+                             pattern="^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{1,})+$"/>
+                      <mat-icon matSuffix style="color: #928676;">account_circle</mat-icon>
+                  </mat-form-field>
+                  <mat-form-field appearance="outline">
+                      <mat-label>{{'UserName' | localize}}</mat-label>
+                      <input matInput
+                             name="UserName"
+                             [(ngModel)]="model.userName"
+                             required
+                             pattern="[a-zA-Z][a-zA-Z0-9-_]{3,32}"
+                             maxlength="32"/> 
+                      <mat-icon matSuffix style="color: #928676;">account_circle</mat-icon>
+                  </mat-form-field>
+                  <mat-form-field appearance="outline" class="mb-0">
+                      <mat-label>{{'Password' | localize}}</mat-label>
+                      <input matInput
+                             name="Password"
+                             [(ngModel)]="model.password"
+                             [type]="showPassword ? 'text' : 'password'"
+                             required
+                             maxlength="32"/>
+                      <mat-icon matSuffix style="color: #928676;" class="clickable-item" (click)="showPassword = !showPassword">{{showPassword ? 'visibility' : 'visibility_off'}}</mat-icon>
+                  </mat-form-field>
+              </form>
+      
+              <mat-checkbox class="example-margin" [checked]="agreement" (change)="update($event.checked)">
+                  <span style="overflow-wrap: break-word; white-space: wrap;">I have read and agree to the <a href="javascript:void(0);" (click)="openEndUserDialog()">End-User Agreement</a></span>
+              </mat-checkbox>
+              
+              <button mat-flat-button class="w-100 mt-4 custom-color-register"
+                      (click)="save(registerForm)"
+                      [disabled]="!registerForm.form.valid || saving || !agreement">
+                  {{ "Submit" | localize }}
+              </button>
+      </div>      
+</div>

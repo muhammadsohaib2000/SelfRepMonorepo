@@ -1,0 +1,121 @@
+<mat-stepper [linear]="isLinear" #stepper>
+    <mat-step>
+        <ng-template matStepLabel>Plan</ng-template>
+        <div class="mt-3">
+          <div class="row">
+            <div class="col-12 image-container">
+              <img class="responsive-image" [src]="signUpImage" alt="">
+              <img class="responsive-image" [src]="subscriptionUserImage" alt="">
+            </div>
+          </div>         
+
+          <button mat-flat-button color="primary" matStepperNext>Next</button>
+        </div>      
+    </mat-step>
+    <mat-step [optional]="false">
+        <ng-template matStepLabel>Register</ng-template>
+       
+                <form novalidate
+                      #registerForm="ngForm">
+                    <mat-form-field appearance="outline">
+                        <mat-label>{{'Name' | localize}}</mat-label>
+                        <input matInput
+                               name="Name"
+                               [(ngModel)]="model.name"
+                               required
+                               maxlength="32"/>
+                    </mat-form-field>
+                    <mat-form-field appearance="outline">
+                        <mat-label>{{'Surname' | localize}}</mat-label>
+                        <input matInput
+                               name="Surname"
+                               [(ngModel)]="model.surname"
+                               required
+                               maxlength="32"/>
+                    </mat-form-field>
+                    <mat-form-field appearance="outline">
+                        <mat-label>{{'EmailAddress' | localize}}</mat-label>
+                        <input matInput
+                               type="email"
+                               name="EmailAddress"
+                               [(ngModel)]="model.emailAddress"
+                               required
+                               maxlength="255"
+                               pattern="^\w+([\.-]?\w+)*\+?\w*@\w+([\.-]?\w+)*(\.\w{1,})+$"/>
+                    </mat-form-field>
+                    <mat-divider class="my-4"></mat-divider>
+                    <mat-form-field appearance="outline">
+                        <mat-label>{{'UserName' | localize}}</mat-label>
+                        <input matInput
+                               name="UserName"
+                               [(ngModel)]="model.userName"
+                               required
+                               pattern="[a-zA-Z][a-zA-Z0-9-_]{3,32}"
+                               maxlength="32"/>
+                        <mat-icon matSuffix>person</mat-icon>
+                    </mat-form-field>
+                    <mat-form-field appearance="outline" class="mb-0">
+                        <mat-label>{{'Password' | localize}}</mat-label>
+                        <input matInput
+                               name="Password"
+                               [(ngModel)]="model.password"
+                               [type]="showPassword ? 'text' : 'password'"
+                               required
+                               maxlength="32"/>
+                        <mat-icon matSuffix class="clickable-item" (click)="showPassword = !showPassword">{{showPassword ? 'visibility' : 'visibility_off'}}</mat-icon>
+                    </mat-form-field>
+                </form>
+        
+                <mat-checkbox class="example-margin" [checked]="agreement" (change)="update($event.checked)">
+                    <span style="overflow-wrap: break-word; white-space: wrap;">I have read and agree to the <a href="javascript:void(0);" (click)="openEndUserDialog()">End-User Agreement</a></span>
+                </mat-checkbox>
+        
+                <div class="button-container mt-3">
+                    <button mat-flat-button color="primary" class="mr-2" matStepperPrevious>Back</button>
+                    <button mat-flat-button color="primary" matStepperNext [disabled]="!registerForm.form.valid || saving || !agreement">Next</button>
+                </div>
+    </mat-step>
+    <mat-step>
+      <ng-template matStepLabel>Payment</ng-template>
+      
+      <div>        
+        <div class="stripe-form-field">
+            <mat-label>Card number</mat-label>
+            <div id="card-number" class="stripe-element"></div>
+          </div>
+          <div class="stripe-form-row">
+            <div class="stripe-form-field">
+              <mat-label>Expiry date</mat-label>
+              <div id="card-expiry" class="stripe-element"></div>
+            </div>
+            <div class="stripe-form-field">
+              <mat-label>CVC</mat-label>
+              <div id="card-cvc" class="stripe-element"></div>
+            </div>
+          </div>
+          <div class="stripe-form-row">
+            <div class="stripe-form-field">
+              <mat-label>Promotion code</mat-label>
+              <input id="coupon" class="stripe-element" type="text" placeholder="Enter promotion code" (input)="onCouponInput($event)"/>
+            </div>
+          </div>
+          <div class="stripe-form-row">
+            <div class="stripe-form-field">
+              <mat-label>Total to paid</mat-label>
+              <input class="stripe-element" type="text" [value]="getFormattedTotalAmount()" readonly/>
+            </div>
+          </div>
+      </div>
+
+      <button mat-flat-button class="w-100 mt-4"
+            color="primary"
+            (click)="onSubmit(registerForm)"
+            [disabled]="!registerForm.form.valid || saving || !agreement || !isFormValid">
+        {{ "Submit" | localize }}
+        </button>
+      <div class="mt-3">
+        <button mat-flat-button color="primary" matStepperPrevious  [disabled]="saving">Back</button>
+        <!--<button mat-button (click)="stepper.reset()">Reset</button>-->
+      </div>
+    </mat-step>
+</mat-stepper>

@@ -1,0 +1,57 @@
+<div>    
+    <app-lp-navbar [isLoggedIn]="isLoggedIn"></app-lp-navbar>
+
+    <section id="home">
+       <!--  <h1>Welcome to My Website</h1>
+        <p>When you don’t need to pay thousands of dollars to hire a lawyer to fill out your family court forms.</p>
+		<p>MySelfRep.com is a comprehensive automated platform that will aid you in filling out and filing your family court forms.</p>
+		<p>Our service will help you fill out your forms the way the courts like them filled out to make sure you don’t ruin your case before you get started. Just like a lawyer helps you.</p>
+		<p>Save time and money by taking care of your family law paperwork on your own and without a lawyer.</p>  -->
+        <app-lp-showcase (action)="reactToAction($event)"></app-lp-showcase>
+    </section>   
+
+    <section>
+        <app-lp-problem (action)="reactToAction($event)"></app-lp-problem>
+    </section>
+
+    <section>
+        <app-lp-pricing (action)="reactToAction($event)"></app-lp-pricing>
+    </section>
+
+    <section>
+        <app-lp-steps (action)="reactToAction($event)"></app-lp-steps>
+    </section>
+
+    <section>
+        <app-lp-contact (action)="reactToAction($event)"></app-lp-contact>
+    </section>
+
+    <!-- <section id="support">
+        <app-lp-support-videos (action)="reactToAction($event)"></app-lp-support-videos>
+    </section> -->
+
+    <!-- <div class="navbar-margin">
+        <a name="welcome"></a>
+        <app-lp-showcase (action)="reactToAction($event)"></app-lp-showcase>
+        <div class="row mx-0 justify-content-center white-back">
+            <div class="col-12 col-md-9">                
+                <app-lp-problem (action)="reactToAction($event)"></app-lp-problem>
+                <hr>
+                <a name="pricing"></a>
+                <app-lp-pricing (action)="reactToAction($event)"></app-lp-pricing>
+                <hr>
+                <a name="steps"></a>
+                <app-lp-steps (action)="reactToAction($event)"></app-lp-steps>
+                <hr>
+                 <app-lp-options (action)="reactToAction($event)"></app-lp-options>
+                <hr> 
+                <a name="contact"></a>
+                <app-lp-contact (action)="reactToAction($event)"></app-lp-contact>
+                <hr>
+                <a name="support"></a>
+                <app-lp-support-videos (action)="reactToAction($event)"></app-lp-support-videos>
+            </div>
+        </div>
+    </div> -->
+    <app-lp-footer (action)="reactToAction($event)"></app-lp-footer>
+</div>

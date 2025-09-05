@@ -1,0 +1,620 @@
+<div class="row no-gutters">
+    <div class="col-12">
+        <form [formGroup]="form" *ngIf="form">
+            <mat-card class="shadow" [busy]="!form">
+                <mat-card-content>
+                    <div class="h5 mb-0">
+                        Statement - Parenting
+                    </div>
+                    <div [ngStyle]="{'min-height: 300px !important' : !form}" class="d-block">
+                        <div class="row mx-0 justify-content-start">
+                            <div class="my-2 ml-3">
+                                <mat-label class="d-inline-block mb-2">Choose one</mat-label>
+                                <br>
+                                <mat-radio-group (change)="onGuardianChange($event)" [value]="personIncareValue" [disabled]="mode == 'readonly'">
+                                    <br>
+                                    <mat-radio-button value="parentOrGuardian"><span class="wrapped">I am a guardian of the child(ren).</span></mat-radio-button>
+                                    <br>
+                                    <mat-radio-button value="iamApplyingToGuardian"><span class="wrapped">I am applying to be a guardian of the child(ren).</span></mat-radio-button>
+                                    <br>
+                                    <mat-radio-button value="personInCare"><span class="wrapped">I am a person who has care and control of the child(ren).</span></mat-radio-button>
+                                    <br>
+                                    <mat-radio-button value="iamTheChild"><span class="wrapped">I am the child (one of the children).</span></mat-radio-button>
+                                    <br>
+                                </mat-radio-group>
+                            </div>
+                            <div class="col-12" *ngIf="iamTheChildFlag == true">
+                                <div class="col-6 mx-0 px-0">
+                                    <label>What is your child birth date?</label>
+                                    <mat-form-field appearance="outline" (click)="childBirthdate.open()">
+                                        <input matInput tabindex="4" 
+                                        [matDatepicker]="childBirthdate" 
+                                        readonly 
+                                        formControlName="childBirthdate">
+                                        <mat-hint>YYYY/MM/DD</mat-hint>
+                                        <mat-datepicker-toggle matSuffix
+                                                               [for]="childBirthdate"></mat-datepicker-toggle>
+                                        <mat-datepicker #childBirthdate startView="multi-year"></mat-datepicker>
+                                    </mat-form-field>
+                                </div>
+                            </div>
+                            <div class="clearfix">&nbsp;</div>
+                            <div class="container">
+                                <div class="box">
+                                    <label >My relationship with the children is:</label>
+                                    <mat-form-field appearance="outline">
+                                        <input tabindex="3" matInput formControlName="childRelationship">
+                                        <mat-hint>(father, aunt, etc.)</mat-hint>
+                                    </mat-form-field>
+                                </div>
+                                <div class="clearfix">&nbsp;</div>
+                                <div class="box">
+                                    <label >
+                                        I attach a copy of the Parenting Order dated
+                                    </label>
+                                    <mat-form-field appearance="outline" (click)="supportOrderDate.open()">
+                                        <mat-label *ngIf="mode == 'readonly'">YYYY/MM/DD</mat-label>
+                                        <input matInput tabindex="4" 
+                                        [matDatepicker]="supportOrderDate" 
+                                        readonly 
+                                        formControlName="supportOrderDate">
+                                        <mat-hint>that I want to change. If the Parenting Order has had other changes made to it, I attach copies of
+                                            those changes also.</mat-hint>
+                                        <mat-datepicker-toggle matSuffix
+                                                               [for]="supportOrderDate"></mat-datepicker-toggle>
+                                        <mat-datepicker #supportOrderDate startView="multi-year"></mat-datepicker>
+                                    </mat-form-field>
+                                </div>
+                            </div>
+                            <div class="clearfix">&nbsp;</div>
+                            <div class="container">
+                                <div class="box">
+                                    <label >I want the parenting time to be shared between the Respondent(s) and me as
+                                        follows:</label>
+                                    <mat-form-field appearance="outline">
+                                        <input tabindex="3" matInput formControlName="parentingTime">
+                                    </mat-form-field>
+                                </div>
+                                <div class="clearfix">&nbsp;</div>
+                                <div class="box">
+                                    <label >I am willing to have the following conditions placed on my parenting time:</label>
+                                    <mat-form-field appearance="outline">
+                                        <input tabindex="3" matInput formControlName="conditionsToParentTime">
+                                    </mat-form-field>
+                                </div>
+                            </div>
+                            <div class="clearfix">&nbsp;</div>
+                            <div class="container">
+                                <div class="box">
+                                    <label >I want conditions on the Respondent's parenting time as follows:</label>
+                                    <mat-form-field appearance="outline">
+                                        <input tabindex="3" matInput formControlName="conditionsToRespondentTime">
+                                    </mat-form-field>
+                                </div>
+                                <div class="clearfix">&nbsp;</div>
+                                <div class="box">
+                                    <label>My requests are in the child(ren)'s best interests because:</label>
+                                    <mat-form-field appearance="outline">
+                                        <input tabindex="3" matInput formControlName="childrenBestInterest">
+                                    </mat-form-field>
+                                </div>
+                            </div>
+                            <div class="clearfix">&nbsp;</div>
+                            <div class="container">
+                                <div class="box">
+                                    <mat-checkbox style="margin-top: 8px" formControlName="financialChanged" (change)="onCheckChanged($event)"
+                                        name="financialChanged">
+                                        <span class="wrapped">My financial position has changed.</span> 
+                                    </mat-checkbox>
+                                </div>
+                                <div class="clearfix">&nbsp;</div>
+                                <div class="box">
+                                    <label>Details:</label>
+                                    <mat-form-field appearance="outline">
+                                        <input tabindex="3" matInput formControlName="financialChanges">
+                                    </mat-form-field>
+                                </div>                            
+                            </div>
+                            <div class="clearfix">&nbsp;</div>
+                            <div class="container">
+                                <div class="box">
+                                    <mat-checkbox style="margin-top: 8px" formControlName="respondentFinancialChanged"
+                                        (change)="onCheckChanged($event)" name="respondentFinancialChanged">
+                                        <span class="wrapped">I believe the Respondent's financial position has changed.</span>
+                                    </mat-checkbox>
+                                </div>
+                                <div class="clearfix">&nbsp;</div>
+                                <div class="box">
+                                    <label>Details:</label>
+                                    <mat-form-field appearance="outline">
+                                        <input tabindex="3" matInput formControlName="respondentFinancialChanges">
+                                    </mat-form-field>
+                                </div>
+                            </div>
+                            <div class="clearfix">&nbsp;</div>
+                            <div class="container">
+                                <div class="box">
+                                    <mat-checkbox style="margin-top: 8px" formControlName="childrenLiveAsFollow" (change)="onCheckChanged($event)"
+                                        name="childrenLiveAsFollow">
+                                        <span class="wrapped">The child(ren) live with the Respondent as follows:</span>
+                                    </mat-checkbox>
+                                </div>
+                                <div class="clearfix">&nbsp;</div>
+                                <div class="box">
+                                    <label>Details:</label>
+                                    <mat-form-field appearance="outline">
+                                        <input tabindex="3" matInput formControlName="childrenLiveDetails">
+                                    </mat-form-field>
+                                </div>
+                            </div>
+                            <div class="clearfix">&nbsp;</div>
+                            <div class="container">
+                                <div class="box">
+                                    <mat-checkbox style="margin-top: 8px" formControlName="otherChanges" (change)="onCheckChanged($event)"
+                                        name="otherChanges">
+                                        Other changes: (specify)
+                                    </mat-checkbox>
+                                </div>
+                                <div class="clearfix">&nbsp;</div>
+                                <div class="box">
+                                    <label>Details:</label>
+                                    <mat-form-field appearance="outline">
+                                        <input tabindex="3" matInput formControlName="otherDetails">
+                                    </mat-form-field>
+                                </div>
+                            </div>
+                            <div class="clearfix">&nbsp;</div>
+                            <div class="col-12">
+                                <mat-checkbox style="margin-top: 8px" formControlName="specialExpenseChanged" (change)="onCheckChanged($event)" name="specialExpenseChanged">
+                                    <span class="wrapped">The special expenses for the child(ren) have changed and I attach a Special Expenses List and receipts.</span>
+                                </mat-checkbox>
+                            </div>
+                            <div class="clearfix">&nbsp;</div>
+                            <div class="col-12">
+                                <mat-form-field appearance="outline">
+                                    <input tabindex="3" matInput formControlName="specialExpenseChanges">
+                                </mat-form-field>
+                            </div>
+                            <div class="clearfix">&nbsp;</div>
+                            <div class="col-12">
+                                <mat-checkbox style="margin-top: 8px" formControlName="iWantFinancialFromRespondent">
+                                    <span class="wrapped">I want financial information from the Respondent. (attach written request for financial information)</span>
+                                </mat-checkbox>
+                            </div>
+                            <div class="clearfix">&nbsp;</div>
+                            <div class="col-12 mt-4">
+                                <label>I made a written request for financial information from the Respondent on:</label>
+                                <mat-form-field class="col-6" appearance="outline" (click)="financialRequestDate.open()">
+                                    <mat-label *ngIf="mode == 'readonly'">YYYY/MM/DD</mat-label>
+                                    <input matInput tabindex="4" 
+                                    [matDatepicker]="financialRequestDate" 
+                                    readonly 
+                                    formControlName="financialRequestDate">
+                                    <mat-datepicker-toggle matSuffix
+                                                           [for]="financialRequestDate"></mat-datepicker-toggle>
+                                    <mat-datepicker #financialRequestDate startView="multi-year"></mat-datepicker>
+                                </mat-form-field>
+                            </div>
+                            <div class="ml-3">
+                                <mat-radio-group (change)="onRespondentChange($event)" [value]="respondentValue" [disabled]="mode == 'readonly'">
+                                    <br>
+                                    <mat-radio-button value="respondentResponsed"><span class="wrapped">The Respondent has responded. I attach the documents from the Respondent.</span></mat-radio-button>
+                                    <br>
+                                    <mat-radio-button value="respondentNotResponsed"><span class="wrapped">The Respondent has not responded. I attach a copy of my written request given to the Respondent.</span></mat-radio-button>
+                                </mat-radio-group>
+                            </div>
+                            <div class="clearfix">&nbsp;</div>
+                            <div class="col-12 col-md-8 mt-4">
+                                <label>I believe the Respondent's annual income should be set at:</label>
+                                <mat-form-field appearance="outline">
+                                    <input min="0" tabindex="8" matInput type="number"
+                                        onkeydown="return ['Backspace','Tab','Delete','ArrowLeft','ArrowRight'].includes(event.code) ? true : !isNaN(Number(event.key)) && event.code!=='Space'"
+                                        formControlName="guessIncome">
+                                </mat-form-field>
+                            </div>
+                            <div class="clearfix">&nbsp;</div>
+                            <div class="col-12">
+                                <mat-checkbox style="margin-top: 8px" formControlName="iKnowFactsRespondent" (change)="onFactsChange($event)">
+                                    <span class="wrapped">I know the following facts about the Respondent's employment, training, health and ability to work:</span>
+                                </mat-checkbox>
+                            </div>
+                            <div class="col-12">
+                                <mat-form-field appearance="outline">
+                                    <input tabindex="3" matInput formControlName="factsDetails">
+                                </mat-form-field>
+                            </div>
+                            <div class="clearfix">&nbsp;</div>
+                            <div class="container">
+                                <div class="box align-items-center">
+                                    <label>As of</label>
+                                    <mat-form-field appearance="outline" (click)="unpaidDate.open()">
+                                        <mat-label *ngIf="mode == 'readonly'">YYYY/MM/DD</mat-label>
+                                        <input matInput tabindex="4" 
+                                        [matDatepicker]="unpaidDate" 
+                                        readonly 
+                                        formControlName="unpaidDate">
+                                        <mat-datepicker-toggle matSuffix
+                                                               [for]="unpaidDate"></mat-datepicker-toggle>
+                                        <mat-datepicker #unpaidDate startView="multi-year"></mat-datepicker>
+                                    </mat-form-field>
+                                </div>
+                                <div class="clearfix">&nbsp;</div>
+                                <div class="box">
+                                    <label>The amount of unpaid support arrears was:</label>
+                                    <mat-form-field appearance="outline">
+                                        <input min="0" tabindex="8" matInput type="number"
+                                            onkeydown="return ['Backspace','Tab','Delete','ArrowLeft','ArrowRight'].includes(event.code) ? true : !isNaN(Number(event.key)) && event.code!=='Space'"
+                                            formControlName="unpaidAmount">
+                                    </mat-form-field>
+                                </div>
+                            </div>
+                            <div class="ml-3">
+                                <label *ngIf="mode == 'edit'">(Choose one)</label>
+                                <mat-radio-group (change)="onCalculationChange($event)" [value]="calculationValue" [disabled]="mode == 'readonly'">
+                                    <br>
+                                    <mat-radio-button [value]="true">
+                                        <p class="m-0 wrapped">
+                                            I attach calculations showing how much I believe the Respondent should pay according to the child support guidelines. (attach calculations)
+                                        </p>
+                                    </mat-radio-button>
+                                    <br>
+                                    <mat-radio-button [value]="false">I did not attach calculations.</mat-radio-button>
+                                </mat-radio-group>
+                            </div>
+                            <div class="clearfix">&nbsp;</div>
+                            <div class="container">
+                                <div class="box d-flex align-items-center">
+                                    <label class="wrapped">The change to child support payments should start on</label>
+                                </div>
+                                <div class="box">
+                                    <label>Child Support Start</label>
+                                    <mat-form-field appearance="outline" (click)="childSupportStart.open()">
+                                        <mat-label *ngIf="mode == 'readonly'">Child Support Start</mat-label>
+                                        <input matInput tabindex="4" 
+                                        [matDatepicker]="childSupportStart" 
+                                        readonly 
+                                        formControlName="childSupportStart">
+                                        <mat-hint>YYYY/MM/DD</mat-hint>
+                                        <mat-datepicker-toggle matSuffix
+                                                               [for]="childSupportStart"></mat-datepicker-toggle>
+                                        <mat-datepicker #childSupportStart startView="multi-year"></mat-datepicker>
+                                    </mat-form-field>
+                                </div>
+                            </div>
+                            <div class="clearfix">&nbsp;</div>
+                            <div class="col-12">
+                                <label>I have the following other information in support of my application:</label>
+                                <mat-form-field appearance="outline">
+                                    <input tabindex="3" matInput formControlName="otherInformation">
+                                </mat-form-field>
+                            </div>
+                            <div class="clearfix">&nbsp;</div>
+                            <div class="container">
+                                <div class="box">
+                                    <mat-label class="wrapped" *ngIf="mode == 'edit'">(Complete only if there are arrears)</mat-label>
+                                </div>
+                            </div>
+                            <div class="clearfix">&nbsp;</div>
+                            <div class="container">
+                                <div class="box">
+                                    <mat-radio-group (change)="onArrearsChange($event)" [value]="arrearsValue" [disabled]="mode == 'readonly'">
+                                        <br>
+                                        <mat-radio-button value="doNotAskCourtReduceArrears"><span class="wrapped">I do not ask the Court to reduce the arrears.</span></mat-radio-button>
+                                        <br>
+                                        <div class="clearfix">&nbsp;</div>
+                                        <mat-radio-button value="askCourtReduceArrears"><span class="wrapped">I ask the Court to reduce the arrears to $ </span></mat-radio-button>
+                                        <div class="arrears-section">                                        
+                                            <mat-form-field appearance="legacy" >
+                                                <input min="0" tabindex="3" matInput type="number"
+                                                    onkeydown="return ['Backspace','Tab','Delete','ArrowLeft','ArrowRight'].includes(event.code) ? true : !isNaN(Number(event.key)) && event.code!=='Space'"
+                                                    formControlName="arrearsAmount">
+                                            </mat-form-field>                                            
+                                        </div>
+                                    </mat-radio-group>
+                                    <mat-label class="d-inline-block mb-2">because:</mat-label>
+                                    <mat-form-field appearance="outline">
+                                        <input tabindex="3" matInput formControlName="arrearsDetails">
+                                    </mat-form-field>
+                                </div>
+                            </div> 
+                            <div class="clearfix">&nbsp;</div>                               
+                            <div class="container">
+                                <div class="box">
+                                    <mat-label class="wrapped" *ngIf="mode == 'edit'">(Complete only if there are arrears)</mat-label>
+                                </div>
+                            </div>
+                            <div class="clearfix">&nbsp;</div>
+                            <div class="container">
+                                <div class="box">                                    
+                                        <p class="mb-2"><span>I propose paying the remaining arrears at a rate of </span></p>
+                                </div>
+                                <div class="box">
+                                    $
+                                    <div class="arrears-section">                                       
+                                        <mat-form-field appearance="legacy">
+                                            <input class="input-amount" tabindex="3" matInput formControlName="proposePayingArrearsRate" type="number">
+                                        </mat-form-field>                                        
+                                    </div>
+                                    <mat-label class="d-inline-block mb-2">per month.</mat-label>
+                                </div>
+                            </div>                            
+                        </div>
+                    </div>
+                </mat-card-content>
+            </mat-card>
+            <mat-card class="mb-3" [busy]="!expensesForm" [class.shadow]="mode == 'edit'">
+                <mat-card-content>
+                    <div class="h5 mb-0">
+                        Special Expense List
+                    </div>
+                    <hr>
+                    <div class="row mx-0 mb-3 no-gutters">
+                        <div class="col-12 col-md-4">
+                            <mat-card class="mr-0 mr-md-3 shadow">
+                                <mat-card-content>
+                                    <div>
+                                        <div class="font-weight-bold">
+                                            Expenses List
+                                        </div>
+                                        <hr>
+                                    </div>
+                                    <ng-container
+                                        *ngIf="childExpenses.length > 0; else emptyExpenses">
+                                        <div *ngFor="let expense of childExpenses; let i = index">
+                                            <app-item-child-expense [data]="expense" [mode]="mode" [isFirstTime]="isFirstTime"
+                                                (action)="captureIncomeSourceItemAction($event)"
+                                                [selected]="expenseSelected == i"></app-item-child-expense>
+                                        </div>
+                                    </ng-container>
+                                    <ng-template #emptyExpenses>
+                                        <div>
+                                            Nothing to show
+                                        </div>
+                                    </ng-template>
+            
+                                </mat-card-content>
+                            </mat-card>
+                        </div>
+                        <div class="col-12 col-md-8">
+                            <mat-card class="shadow" [busy]="!expensesForm">
+                                <mat-card-content>
+                                    <div [ngStyle]="{'min-height: 300px !important' : !expensesForm}" class="d-block">
+                                        <form [formGroup]="expensesForm" *ngIf="expensesForm">
+                                            <form [formGroup]="expensesForm">
+                                                <div class="row mx-0 justify-content-center">
+                                                    <div class="col-12">
+                                                        <mat-form-field>
+                                                            <mat-select formControlName="childrenId"
+                                                                        placeholder="Child"
+                                                                        >
+                                                                <mat-option *ngFor="let child of children" [value]="child.id">
+                                                                    {{ child.fullName }}
+                                                                </mat-option>
+                                                            </mat-select>
+                                                        </mat-form-field>
+                                                    </div>
+                                                </div>
+                                                <div class="container">
+                                                    <div class="box input-amount">
+                                                        <label>Amount charged by caregiver or day care</label>
+                                                        <mat-form-field appearance="outline">
+                                                            <input min="0" tabindex="8" matInput type="number"
+                                                                onkeydown="return ['Backspace','Tab','Delete','ArrowLeft','ArrowRight'].includes(event.code) ? true : !isNaN(Number(event.key)) && event.code!=='Space'"
+                                                                formControlName="caregiver">
+                                                        </mat-form-field>
+                                                    </div>
+                                                    <div class="box input-amount">
+                                                        <label>Parent's portion of day care costs<br>&nbsp;</label>
+                                                        <mat-form-field appearance="outline">
+                                                            <input min="0" tabindex="8" matInput type="number"
+                                                                onkeydown="return ['Backspace','Tab','Delete','ArrowLeft','ArrowRight'].includes(event.code) ? true : !isNaN(Number(event.key)) && event.code!=='Space'"
+                                                                formControlName="parentCare">
+                                                        </mat-form-field>
+                                                    </div>
+                                                </div>
+                                                <div class="container">
+                                                    <div class="box input-amount">
+                                                        <label>Medical and/or dental insurance premiums</label>
+                                                        <mat-form-field appearance="outline">
+                                                            <input min="0" tabindex="8" matInput type="number"
+                                                                onkeydown="return ['Backspace','Tab','Delete','ArrowLeft','ArrowRight'].includes(event.code) ? true : !isNaN(Number(event.key)) && event.code!=='Space'"
+                                                                formControlName="medicalInsurance">
+                                                        </mat-form-field>
+                                                    </div>
+                                                    <div class="box input-amount">
+                                                        <label>Extraordinary expenses for extracurricular activities</label>
+                                                        <mat-form-field appearance="outline">
+                                                            <input min="0" tabindex="8" matInput type="number"
+                                                                onkeydown="return ['Backspace','Tab','Delete','ArrowLeft','ArrowRight'].includes(event.code) ? true : !isNaN(Number(event.key)) && event.code!=='Space'"
+                                                                formControlName="extracurricular">
+                                                        </mat-form-field>
+                                                    </div>
+                                                </div>
+                                                <div class="container">
+                                                    <div class="box input-amount">
+                                                        <label>Extraordinary primary/secondary school expenses</label>
+                                                        <mat-form-field appearance="outline">
+                                                            <input min="0" tabindex="8" matInput type="number"
+                                                                onkeydown="return ['Backspace','Tab','Delete','ArrowLeft','ArrowRight'].includes(event.code) ? true : !isNaN(Number(event.key)) && event.code!=='Space'"
+                                                                formControlName="primarySchool">
+                                                        </mat-form-field>
+                                                    </div>
+                                                    <div class="box input-amount">
+                                                        <label>Expenses for post-secondary education</label>
+                                                        <mat-form-field appearance="outline">
+                                                            <input min="0" tabindex="8" matInput type="number"
+                                                                onkeydown="return ['Backspace','Tab','Delete','ArrowLeft','ArrowRight'].includes(event.code) ? true : !isNaN(Number(event.key)) && event.code!=='Space'"
+                                                                formControlName="postSecondarySchool">
+                                                        </mat-form-field>
+                                                    </div>
+                                                </div>
+                                                <div class="col-12">
+                                                    <label>Health-related expenses (exceeding insurance reimsbursement by at least $100 annually)</label>
+                                                    <mat-form-field appearance="outline">
+                                                        <input min="0" tabindex="8" matInput type="number"
+                                                            onkeydown="return ['Backspace','Tab','Delete','ArrowLeft','ArrowRight'].includes(event.code) ? true : !isNaN(Number(event.key)) && event.code!=='Space'"
+                                                            formControlName="health">
+                                                    </mat-form-field>
+                                                </div>                                                
+                                            </form>
+                                            <hr *ngIf="mode == 'edit' && isFirstTime">
+                                            <div *ngIf="mode == 'edit' && isFirstTime">
+                                                <button mat-flat-button color="primary" (click)="addExpense()">Add Expense</button>
+                                            </div>
+                                        </form>
+                                    </div>                                    
+                                </mat-card-content>
+                            </mat-card>
+                        </div>
+                    </div>
+                    <div class="col-12 mt-4">
+                        <label *ngIf="mode == 'edit'">Details of above expenses: (Include description of each health, school and extracurricular expense.)</label>
+                        <mat-form-field appearance="outline">                            
+                            <input tabindex="3" matInput formControlName="expensesDetail">
+                        </mat-form-field>
+                    </div>
+                </mat-card-content>
+            </mat-card>
+        </form>
+        <form [formGroup]="childDecisionForm" *ngIf="childDecisionForm">
+            <mat-card class="shadow" [busy]="!childDecisionForm" class="mt-4">
+                <mat-card-content>
+                    <div class="h5 mb-3">
+                        The following decisions about the child(ren) should be:
+                    </div>
+                    <div class="container text-center">
+                        <div class="box3col">1- Shared with Respondent.</div>
+                        <div class="box3col">2- Applicant's responsibility only.</div>
+                        <div class="box3col">3- Respondent's responsibility only.</div>
+                    </div>
+                    <div class="ml-4" *ngIf="mode == 'edit'">
+                        <span>(Check one box for each statement.)</span>
+                    </div>
+                    <div class="flex flex-column mt-3">
+                        <app-child-support-decision
+                            name="placeOfResidence"
+                            description="the child(ren)'s place of residence" 
+                            [value]="childDecisionForm.value.placeOfResidence + ''"
+                            [disabled]="mode === 'readonly'"
+                            (onSelected)="setDecision($event)">
+                        </app-child-support-decision>
+                    
+                        <app-child-support-decision 
+                            name="education"
+                            description="the child(ren)'s education"                         
+                            [value]="childDecisionForm.value.education + ''"
+                            [disabled]="mode === 'readonly'"
+                            (onSelected)="setDecision($event)">
+                        </app-child-support-decision>
+                    
+                        <app-child-support-decision
+                            name="extracurricular"
+                            description="the child(ren)'s extracurricular school activities" 
+                            [value]="childDecisionForm.value.extracurricular + ''"
+                            [disabled]="mode === 'readonly'"
+                            (onSelected)="setDecision($event)">
+                        </app-child-support-decision>
+                    
+                        <app-child-support-decision
+                            name="cultural"
+                            description="the child(ren)'s cultural upbringing" 
+                            [value]="childDecisionForm.value.cultural + ''"
+                            [disabled]="mode === 'readonly'"
+                            (onSelected)="setDecision($event)">
+                        </app-child-support-decision>
+                    
+                        <app-child-support-decision
+                            name="spiritual"
+                            description="the child(ren)'s spiritual upbringing" 
+                            [value]="childDecisionForm.value.spiritual + ''"
+                            [disabled]="mode === 'readonly'"
+                            (onSelected)="setDecision($event)">
+                        </app-child-support-decision>
+                    
+                        <app-child-support-decision
+                            name="associated"
+                            description="whom the child(ren) will associate with" 
+                            [value]="childDecisionForm.value.associated + ''"
+                            [disabled]="mode === 'readonly'"
+                            (onSelected)="setDecision($event)">
+                        </app-child-support-decision>
+                    
+                        <app-child-support-decision
+                            name="shouldWork"
+                            description="whether the child(ren) should work and, if so, the details of the work" 
+                            [value]="childDecisionForm.value.shouldWork + ''"
+                            [disabled]="mode === 'readonly'"
+                            (onSelected)="setDecision($event)">
+                        </app-child-support-decision>
+                    
+                        <app-child-support-decision
+                            name="healthRelated"
+                            description="give consent to health-related treatment for the child(ren)" 
+                            [value]="childDecisionForm.value.healthRelated + ''"
+                            [disabled]="mode === 'readonly'"
+                            (onSelected)="setDecision($event)">
+                        </app-child-support-decision>
+                    
+                        <app-child-support-decision
+                            name="consent"
+                            description="give consent of a parent or guardian where required" 
+                            [value]="childDecisionForm.value.consent + ''"
+                            [disabled]="mode === 'readonly'"
+                            (onSelected)="setDecision($event)">
+                        </app-child-support-decision>
+                    
+                        <app-child-support-decision
+                            name="answerToNotice"
+                            description="receive and respond to any notice to a parent or guardian" 
+                            [value]="childDecisionForm.value.answerToNotice + ''"
+                            [disabled]="mode === 'readonly'"
+                            (onSelected)="setDecision($event)">
+                        </app-child-support-decision>
+                    
+                        <app-child-support-decision
+                            name="legalProceeding"
+                            description="deal with any legal proceedings relating to the child(ren)" 
+                            [value]="childDecisionForm.value.legalProceeding + ''"
+                            [disabled]="mode === 'readonly'"
+                            (onSelected)="setDecision($event)">
+                        </app-child-support-decision>
+                    
+                        <app-child-support-decision
+                            name="temporaryPerson"
+                            description="appoint a person to act on behalf of the guardian in an emergency situation or when the guardian is temporarily absent" 
+                            [value]="childDecisionForm.value.temporaryPerson + ''"
+                            [disabled]="mode === 'readonly'"
+                            (onSelected)="setDecision($event)">
+                        </app-child-support-decision>
+                    
+                        <app-child-support-decision
+                            name="receiveAnyService"
+                            description="receive any health, educational and other information that may significantly affect the child(ren)" 
+                            [value]="childDecisionForm.value.receiveAnyService + ''"
+                            [disabled]="mode === 'readonly'"
+                            (onSelected)="setDecision($event)">
+                        </app-child-support-decision>
+                    
+                        <app-child-support-decision
+                            name="other"
+                            description="other:" 
+                            [value]="childDecisionForm.value.other + ''"
+                            [disabled]="mode === 'readonly'"
+                            (onSelected)="setDecision($event)">
+                        </app-child-support-decision>
+                    
+                        <div class="col-12 col-md-12">
+                            <mat-form-field appearance="outline">
+                                <input tabindex="3" matInput formControlName="otherDetails" [disabled]="mode === 'readonly'">
+                            </mat-form-field>
+                        </div>
+                    </div>                    
+                </mat-card-content>
+            </mat-card>
+        </form>
+    </div>
+</div>
+<ng-container *ngIf="mode == 'edit'">
+    <app-question-footer [btnPreviousVisible]="false" [isFirstTime]="isFirstTime" [lastStep]="true"
+        (action)="captureAction($event)"></app-question-footer>
+</ng-container>

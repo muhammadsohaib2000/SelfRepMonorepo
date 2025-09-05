@@ -1,0 +1,78 @@
+.theme-darkblue .navbar {
+    background-color: #02325a; }
+  
+  .theme-darkblue .navbar-brand {
+    color: #fff; }
+    .theme-darkblue .navbar-brand:hover {
+      color: #fff; }
+    .theme-darkblue .navbar-brand:active {
+      color: #fff; }
+    .theme-darkblue .navbar-brand:focus {
+      color: #fff; }
+  
+  .theme-darkblue .nav > li > a {
+    color: #fff; }
+    .theme-darkblue .nav > li > a:hover {
+      background-color: transparent; }
+    .theme-darkblue .nav > li > a:focus {
+      background-color: transparent; }
+  
+  .theme-darkblue .nav .open > a {
+    background-color: transparent; }
+    .theme-darkblue .nav .open > a:hover {
+      background-color: transparent; }
+    .theme-darkblue .nav .open > a:focus {
+      background-color: transparent; }
+  
+  .theme-darkblue .bars {
+    color: #fff; }
+
+    .theme-darkblue .sidebar .menu .list .group-list-header {
+        color: #5E7FA8;
+        padding: 0px 13px;
+        margin-bottom: 0px;
+        }
+        
+        .theme-darkblue .sidebar .menu .list .group-divider {
+        border-top: 2px outset #022140;
+        }
+  
+  .theme-darkblue .sidebar .menu .list li.active {
+    background-color: transparent; }
+    .theme-darkblue .sidebar .menu .list li.active > :first-child i, .theme-darkblue .sidebar .menu .list li.active > :first-child span {
+      color: #02325a; }
+
+    .theme-darkblue .sidebar .menu .list li a {
+        color: white; 
+    }
+    
+    .theme-darkblue .sidebar .menu .list li a span {
+        color: #CAE6E7; 
+        font-weight: 100;
+    }
+  
+  .theme-darkblue .sidebar .menu .list .toggled {
+    background-color: transparent; }
+  
+  .theme-darkblue .sidebar .menu .list .ml-menu {
+    background-color: transparent; }
+  
+  .theme-darkblue .sidebar .legal {
+    color: white;
+    background-color: #0b2a49; }
+    .theme-darkblue .sidebar .legal .copyright a {
+      color: #5C80A8 !important; }
+  
+.theme-darkblue .sidebar {
+    background-color: #0b2a49;
+}
+
+.theme-darkblue .user-info {
+    background-color: #0b2a49;
+    border-bottom: none;
+}
+    
+.theme-darkblue .home-back {
+    background-image: url('../../../assets/images/Cityscape.jpg');
+}
+          

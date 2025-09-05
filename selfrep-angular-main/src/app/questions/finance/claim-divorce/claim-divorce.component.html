@@ -1,0 +1,275 @@
+<div class="row mx-0 mb-3 no-gutters">
+    <div class="col-12">
+        <form [formGroup]="form" *ngIf="form">
+            <mat-card class="shadow" [busy]="!form">
+                <mat-card-content>
+                    <h3>REMEDY SOUGHT IN THE DIVORCE ACTION</h3>
+                    <p class="d-block mb-2">The Plaintiff makes the following claims: (Check all boxes that apply)</p>
+                    
+                    <div class="row">
+                        <div class="col-12 d-flex align-items-center">
+                            <mat-checkbox class="custom-checkbox w-100" formControlName="divorceJudgment" tabindex="17">
+                                <span class="checkbox-text">
+                                    Divorce judgment
+                                </span>
+                            </mat-checkbox>
+                        </div>
+                        <div class="col-12 d-flex align-items-center">
+                            <mat-checkbox class="custom-checkbox w-100" formControlName="parentingArrangement" tabindex="17">
+                                <span class="checkbox-text">
+                                    Parenting arrangements as proposed above
+                                </span>
+                            </mat-checkbox>
+                        </div>
+                        <div class="col-12 d-flex align-items-center">
+                            <mat-checkbox class="custom-checkbox w-100" formControlName="childSupport" tabindex="17">
+                                <span class="checkbox-text">
+                                    Child support as proposed above
+                                </span>
+                            </mat-checkbox>
+                        </div>
+                        <div class="col-12 d-flex align-items-center">
+                            <mat-checkbox class="custom-checkbox w-100" formControlName="retroactiveChildSupport" tabindex="17">
+                                <span class="checkbox-text">
+                                    Retroactive child support
+                                </span>
+                            </mat-checkbox>
+                        </div>
+                        <div class="col-12 d-flex align-items-center">
+                            <mat-checkbox class="custom-checkbox w-100" formControlName="supportDefendant" tabindex="17">
+                                <span class="checkbox-text">
+                                    Support for the Defendant
+                                </span>
+                            </mat-checkbox>
+                        </div>
+                        <div class="col-12 d-flex align-items-center">
+                            <mat-checkbox class="custom-checkbox w-100" formControlName="supportPlaintiff" tabindex="17">
+                                <span class="checkbox-text">
+                                    Support for the Plaintiff
+                                </span>
+                            </mat-checkbox>
+                        </div>
+                        <div class="col-12 d-flex align-items-center">
+                            <mat-checkbox class="custom-checkbox w-100" formControlName="retroactiveSpouseSupport" tabindex="17">
+                                <span class="checkbox-text">
+                                    Retroactive spousal support
+                                </span>
+                            </mat-checkbox>
+                        </div>
+                        <div class="col-12 d-flex align-items-center">
+                            <mat-checkbox class="custom-checkbox w-100" formControlName="restrainingOrder" tabindex="17">
+                                <span class="checkbox-text">
+                                    A restraining order
+                                </span>
+                            </mat-checkbox>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12 col-md-2">
+                            <mat-checkbox style="margin-top: 8px" formControlName="otherRelief" tabindex="17" class="d-block">
+                                <p>Other relief</p>
+                            </mat-checkbox>
+                        </div>
+                        <div class="col-sm-12 col-md-10">
+                            <mat-form-field appearance="outline" class="w-100">
+                                <textarea tabindex="3" matInput formControlName="otherReliefDetails" rows="3"></textarea>
+                                <mat-hint>(specify any other relief being sought)</mat-hint>
+                            </mat-form-field>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12 d-flex align-items-center">
+                            <mat-checkbox class="custom-checkbox w-100" formControlName="cost" tabindex="17">
+                                <span class="checkbox-text">
+                                    Costs
+                                </span>
+                            </mat-checkbox>
+                        </div>
+                    </div>
+                </mat-card-content>
+            </mat-card>
+            <div style="margin-top: 30px;"></div>
+        </form>
+        <form [formGroup]="formFamily" *ngIf="formFamily">
+            <mat-card class="shadow" [busy]="!formFamily">
+                <mat-card-content>
+                    <h3>REMEDY SOUGHT IN THE FAMILY PROPERTY ACTION</h3>
+                    <p class="d-block mb-2">The Plaintiff makes the following claims in the family property action: (check all boxes that apply)</p>
+                    
+                    <div class="row">
+                        <div class="col-12 d-flex align-items-center">
+                            <mat-checkbox class="custom-checkbox w-100" formControlName="orderEqualDistribution" tabindex="17">
+                                <span class="checkbox-text">
+                                    An order for the equal distribution of all of the property acquired by the Plaintiff and Defendant, either jointly or separately
+                                </span>
+                            </mat-checkbox>
+                        </div>
+                        <div class="col-12 d-flex align-items-center">
+                            <mat-checkbox class="custom-checkbox w-100" formControlName="orderUnequalDistribution" tabindex="17">
+                                <span class="checkbox-text">
+                                    An order for the unequal distribution of all of the property acquired by the Plaintiff and Defendant, as claimed above
+                                </span>
+                            </mat-checkbox>
+                        </div>
+                        <div class="col-12 d-flex align-items-center">
+                            <mat-checkbox class="custom-checkbox w-100" formControlName="orderDeclaringExempt" tabindex="17">
+                                <span class="checkbox-text">
+                                    An order declaring certain property exempt from distribution as claimed above
+                                </span>
+                            </mat-checkbox>
+                        </div>
+                        <div class="col-12 d-flex align-items-center">
+                            <mat-checkbox class="custom-checkbox w-100" formControlName="orderAllocation" tabindex="17">
+                                <span class="checkbox-text">
+                                    An order for the allocation of the following specific property to the parties:
+                                </span>
+                            </mat-checkbox>
+                        </div>
+                        <div class="col-12 d-flex align-items-center">
+                            <mat-checkbox class="custom-checkbox w-100" formControlName="familyExclusivePossession" tabindex="17">
+                                <span class="checkbox-text">
+                                    A family home exclusive possession order
+                                </span>
+                            </mat-checkbox>
+                        </div>
+                        <div class="col-12 d-flex align-items-center">
+                            <mat-checkbox class="custom-checkbox w-100" formControlName="exclusiveUseHousehold" tabindex="17">
+                                <span class="checkbox-text">
+                                    An order for the exclusive use of certain household goods
+                                </span>
+                            </mat-checkbox>
+                        </div>
+                        <div class="col-12 d-flex align-items-center">
+                            <mat-checkbox class="custom-checkbox w-100" formControlName="occupationRent" tabindex="17">
+                                <span class="checkbox-text">
+                                    Occupation rent
+                                </span>
+                            </mat-checkbox>
+                        </div>
+                        <div class="col-12 d-flex align-items-center">
+                            <mat-checkbox class="custom-checkbox w-100" formControlName="preservationOrder" tabindex="17">
+                                <span class="checkbox-text">
+                                    A preservation order
+                                </span>
+                            </mat-checkbox>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-sm-12 col-md-2">
+                            <mat-checkbox style="margin-top: 8px" formControlName="otherRelief" tabindex="17" class="d-block">
+                                <p>Other relief</p>
+                            </mat-checkbox>
+                        </div>
+                        <div class="col-sm-12 col-md-10">
+                            <mat-form-field appearance="outline" class="w-100">
+                                <textarea tabindex="3" matInput formControlName="otherReliefDetails" rows="3"></textarea>
+                                <mat-hint>(specify any other relief being sought)</mat-hint>
+                            </mat-form-field>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12 d-flex align-items-center">
+                            <mat-checkbox class="custom-checkbox w-100" formControlName="costThisAction" tabindex="17">
+                                <span class="checkbox-text">
+                                    Costs of this action
+                                </span>
+                            </mat-checkbox>
+                        </div>
+                    </div>
+                    
+                    <div class="col-12 m-0 p-0 mt-2">
+                        <mat-label class="d-block">The Plaintiff makes the following claims in the action for unjust enrichment: (list all remedies being sought)</mat-label>
+                        <mat-form-field appearance="outline" class="w-100">
+                            <textarea tabindex="20" matInput formControlName="claimsUnjustEnrichment" rows="3"></textarea>
+                        </mat-form-field>
+                    </div>
+                </mat-card-content>
+            </mat-card>
+            <div style="margin-top: 30px;"></div>
+        </form>
+        <form [formGroup]="formDefence" *ngIf="formDefence">
+            <mat-card class="shadow" [busy]="!formDefence">
+                <mat-card-content>
+                    <h3>In respect of the divorce action</h3>
+                    <div class="col-12 m-0 p-0 mt-2">
+                        <mat-label class="d-block">(a) I agree to the following relief sought by the Plaintiff/Plaintiff by Counterclaim</mat-label>
+                        <mat-form-field appearance="outline" class="w-100">
+                            <textarea tabindex="20" matInput formControlName="reliefSoughtClaims" rows="3"></textarea>
+                        </mat-form-field>
+                    </div>
+                    <div class="col-12 m-0 p-0 mt-2">
+                        <mat-label class="d-block">(b) I contest the following part or parts of the Statement of Claim or Counterclaim</mat-label>
+                        <mat-form-field appearance="outline" class="w-100">
+                            <textarea tabindex="20" matInput formControlName="contestStatementClaims" rows="3"></textarea>
+                        </mat-form-field>
+                    </div>
+                    <div class="col-12 m-0 p-0 mt-2">
+                        <mat-label class="d-block">(c) The reasons for contesting the Statement of Claim or Counterclaim are as follows:</mat-label>
+                        <mat-form-field appearance="outline" class="w-100">
+                            <textarea tabindex="20" matInput formControlName="reasonContestingClaims" rows="3"></textarea>
+                        </mat-form-field>
+                    </div>
+                    <!-- <mat-label class="d-block mb-2">(d) The details of any court proceedings for a civil or family restraining order or a protection order under the Protection
+                        Against Family Violence Act court proceedings, agreements or measures relating to child protection, or proceedings, undertakings or recognizances relating
+                        to any matter of a criminal nature involving the parties, and the details of any orders in effect relating to any of these matters, are as follows:
+                   </mat-label> -->
+                    <div class="col-12 m-0 p-0 mt-2">
+                        <mat-label class="d-block mb-2">(d) The details of any</mat-label>
+                        <div class="ml-2">
+                            <p class="p-0 m-0">(i) court proceedings for a civil or family restraining order or a protection order under the Protection Against Family Violence Act</p>
+                            <p class="p-0 m-0">(ii) court proceedings, agreements or measures relating to child protection, or</p>
+                            <p class="p-0 m-0">(iii) proceedings, undertakings or recognizances relating to any matter of a criminal nature involving the parties, and the details of any orders in effect relating to any of these matters, are as follows:</p>
+                        </div>
+                        <mat-form-field appearance="outline" class="w-100">
+                            <textarea tabindex="20" matInput formControlName="anyDetails" rows="3"></textarea>
+                        </mat-form-field>
+                    </div>
+                    <h3>In respect of the family action</h3>
+                    <div class="col-12 m-0 p-0 mt-2">
+                        <mat-label class="d-block">(a) I agree to the following relief sought by the Plaintiff/Plaintiff by Counterclaim</mat-label>
+                        <mat-form-field appearance="outline" class="w-100">
+                            <textarea tabindex="20" matInput formControlName="reliefSoughtProperties" rows="3"></textarea>
+                        </mat-form-field>
+                    </div>
+                    <div class="col-12 m-0 p-0 mt-2">
+                        <mat-label class="d-block">(b) I contest the following part or parts of the Statement of Claim or Counterclaim</mat-label>
+                        <mat-form-field appearance="outline" class="w-100">
+                            <textarea tabindex="20" matInput formControlName="contestStatementProperties" rows="3"></textarea>
+                        </mat-form-field>
+                    </div>
+                    <div class="col-12 m-0 p-0 mt-2">
+                        <mat-label class="d-block">(c) The reasons for contesting the Statement of Claim or Counterclaim are as follows:</mat-label>
+                        <mat-form-field appearance="outline" class="w-100">
+                            <textarea tabindex="20" matInput formControlName="reasonContestingProperties" rows="3"></textarea>
+                        </mat-form-field>
+                    </div>
+                    <h3>In respect of the action for unjust enrichment</h3>
+                    <div class="col-12 m-0 p-0 mt-2">
+                        <mat-label class="d-block">(a) I agree to the following relief sought by the Plaintiff/Plaintiff by Counterclaim</mat-label>
+                        <mat-form-field appearance="outline" class="w-100">
+                            <textarea tabindex="20" matInput formControlName="reliefSoughtUnjustEnrichment" rows="3"></textarea>
+                        </mat-form-field>
+                    </div>
+                    <div class="col-12 m-0 p-0 mt-2">
+                        <mat-label class="d-block">(b) I contest the following part or parts of the Statement of Claim or Counterclaim</mat-label>
+                        <mat-form-field appearance="outline" class="w-100">
+                            <textarea tabindex="20" matInput formControlName="contestStatementUnjustEnrichment" rows="3"></textarea>
+                        </mat-form-field>
+                    </div>
+                    <div class="col-12 m-0 p-0 mt-2">
+                        <mat-label class="d-block">(c) The reasons for contesting the Statement of Claim or Counterclaim are as follows</mat-label>
+                        <mat-form-field appearance="outline" class="w-100">
+                            <textarea tabindex="20" matInput formControlName="reasonContestingUnjustEnrichment" rows="3"></textarea>
+                        </mat-form-field>
+                    </div>
+                </mat-card-content>
+            </mat-card>
+            <div style="margin-top: 30px;"></div>
+        </form>
+    </div>
+</div>
+<ng-container *ngIf="mode == 'edit'">
+    <app-question-footer [btnPreviousVisible]="false" [isFirstTime]="isFirstTime" [lastStep]="true"
+        (action)="captureAction($event)"></app-question-footer>
+</ng-container>

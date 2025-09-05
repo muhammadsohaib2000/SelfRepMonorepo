@@ -1,0 +1,79 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <VersionPrefix>1.0.0.0</VersionPrefix>
+    <TargetFramework>net7.0</TargetFramework>
+    <AssetTargetFallback>$(AssetTargetFallback);portable-net45+win8+wp8+wpa81;</AssetTargetFallback>
+    <AssemblyName>SelfRep.Application</AssemblyName>
+    <PackageId>SelfRep.Application</PackageId>
+    <GenerateAssemblyConfigurationAttribute>false</GenerateAssemblyConfigurationAttribute>
+    <GenerateAssemblyCompanyAttribute>false</GenerateAssemblyCompanyAttribute>
+    <GenerateAssemblyProductAttribute>false</GenerateAssemblyProductAttribute>
+    <RootNamespace>SelfRep</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="BusinessAI\**" />
+    <Compile Remove="Business\Address\**" />
+    <Compile Remove="Business\Clients\**" />
+    <Compile Remove="Business\Contacts\**" />
+    <Compile Remove="Business\Databases\**" />
+    <Compile Remove="Business\Employees\**" />
+    <Compile Remove="Business\Projects\**" />
+    <Compile Remove="Business\Rrhh\**" />
+    <Compile Remove="Business\Skills\**" />
+    <Compile Remove="Clients\**" />
+    <Compile Remove="Imports\**" />
+    <Compile Remove="LicencingComponent\**" />
+    <Compile Remove="Payment\**" />
+    <Compile Remove="Reports\**" />
+    <Compile Remove="TodoList\**" />
+    <EmbeddedResource Remove="BusinessAI\**" />
+    <EmbeddedResource Remove="Business\Address\**" />
+    <EmbeddedResource Remove="Business\Clients\**" />
+    <EmbeddedResource Remove="Business\Contacts\**" />
+    <EmbeddedResource Remove="Business\Databases\**" />
+    <EmbeddedResource Remove="Business\Employees\**" />
+    <EmbeddedResource Remove="Business\Projects\**" />
+    <EmbeddedResource Remove="Business\Rrhh\**" />
+    <EmbeddedResource Remove="Business\Skills\**" />
+    <EmbeddedResource Remove="Clients\**" />
+    <EmbeddedResource Remove="Imports\**" />
+    <EmbeddedResource Remove="LicencingComponent\**" />
+    <EmbeddedResource Remove="Payment\**" />
+    <EmbeddedResource Remove="Reports\**" />
+    <EmbeddedResource Remove="TodoList\**" />
+    <None Remove="BusinessAI\**" />
+    <None Remove="Business\Address\**" />
+    <None Remove="Business\Clients\**" />
+    <None Remove="Business\Contacts\**" />
+    <None Remove="Business\Databases\**" />
+    <None Remove="Business\Employees\**" />
+    <None Remove="Business\Projects\**" />
+    <None Remove="Business\Rrhh\**" />
+    <None Remove="Business\Skills\**" />
+    <None Remove="Clients\**" />
+    <None Remove="Imports\**" />
+    <None Remove="LicencingComponent\**" />
+    <None Remove="Payment\**" />
+    <None Remove="Reports\**" />
+    <None Remove="TodoList\**" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Abp.HangFire.AspNetCore" Version="8.0.0" />
+    <PackageReference Include="AWSSDK.S3" Version="3.7.103.14" />
+    <PackageReference Include="Bambora.NA.SDK" Version="2.1.1" />
+    <PackageReference Include="DocumentFormat.OpenXml" Version="2.19.0" />
+    <PackageReference Include="FileHelpers" Version="3.5.2" />
+    <PackageReference Include="Hangfire.PostgreSql" Version="1.9.9" />
+    <PackageReference Include="IppDotNetSdkForQuickBooksApiV3" Version="14.6.3.2" />
+    <PackageReference Include="itext7.pdfhtml" Version="4.0.4" />
+    <PackageReference Include="OpenXmlPowerTools.NetCore" Version="1.1.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\SelfRep.ChatModule\SelfRep.ChatModule.csproj" />
+    <ProjectReference Include="..\SelfRep.Core\SelfRep.Core.csproj" />
+    <ProjectReference Include="..\SelfRep.Stripe.Connector\SelfRep.Stripe.Connector.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Message\Dto\" />
+  </ItemGroup>
+</Project>

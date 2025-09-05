@@ -1,0 +1,60 @@
+<div class="row mx-0 mt-3">
+    <div class="col-12 col-md-5 col-lg-4">
+        <div class="h5 mb-0">
+            Customers list
+        </div>
+        <hr>
+        <ng-container *ngIf="userList.length > 0">
+            <div>
+                <mat-form-field appearance="outline">
+                    <input type="text" matInput placeholder="Search..." [(ngModel)]="keyword"
+                           (ngModelChange)="applyFilter()">
+                    <mat-icon matSuffix>search</mat-icon>
+                </mat-form-field>
+            </div>
+            <ng-container *ngFor="let user of filteredUsers; let l = last; let i = index">
+                <div class="item-user py-2 px-3" [class.item-user-selected]="selectedUserIndex == i">
+                    <app-item-user [data]="user" (action)="selectUser($event)"></app-item-user>
+                </div>
+                <hr class="my-2" *ngIf="!l" style="opacity: .5">
+            </ng-container>
+        </ng-container>
+    </div>
+    <div class="col-12 col-md-7 col-lg-8">
+        <div class="d-flex align-items-center justify-content-between">
+            <div class="h5 mb-0">
+                Form details
+            </div>
+            <div *ngIf="selectedUser && formStatus">
+                <div class="text-primary d-flex align-items-center"
+                     *ngIf="formStatus == FormStatusInProgress">
+                    In progress
+                    <mat-icon class="ml-2">sync</mat-icon>
+                </div>
+                <div class="text-warning d-flex align-items-center"
+                     *ngIf="formStatus == FormStatusEmpty || formStatus == FormStatusError">
+                    Empty
+                    <mat-icon class="ml-2">warning</mat-icon>
+                </div>
+                <div class="text-success d-flex align-items-center"
+                     *ngIf="formStatus == FormStatusCompleted">
+                    Complete
+                    <mat-icon class="ml-2">check_circle</mat-icon>
+                </div>
+            </div>
+        </div>
+        <hr>
+        <ng-container *ngIf="formStatus == FormStatusInProgress || formStatus == FormStatusCompleted">
+            <app-form-details
+                    [suGeneralInfo]="suGeneralInfo"
+                    [suAddressInfo]="suAddressInfo"
+                    [suExSpouseInfo]="suExSpouseInfo"
+                    [suRespondentInfo]="suRespondentInfo"
+                    [suChildrenInfo]="suChildrenInfo"
+                    [suEmploymentInfo]="suEmploymentInfo"
+                    [suRespondentEmploymentInfo]="suRespondentEmploymentInfo"
+                    [suPreviousInfo]="suPreviousInfo"
+            ></app-form-details>
+        </ng-container>
+    </div>
+</div>

@@ -1,0 +1,290 @@
+<mat-card>
+    <div class="information-box px-3 py-2 mb-3 text-center font-weight-bold">
+        {{
+        data?.employmentStatus == EmpTypeEmployee
+            ? 'EMPLOYEE' : data?.employmentStatus == EmpTypeSelfEmployee
+                ? 'SELF EMPLOYEE' : data?.employmentStatus == EmpTypeNotEmployed
+                    ? 'NOT EMPLOYED' : 'RETIRED'
+        }}
+    </div>
+    <!-- EMPLOYEE -->
+    <ng-container *ngIf="data?.employmentStatus == EmpTypeEmployee">
+        <div class="row">
+            <div class="col-12 col-lg-6">
+                <div class="row mb-1">
+                    <div class="col-12 col-md-6 font-weight-bold">
+                        Employer's name:
+                    </div>
+                    <div class="col-12 col-md-6 text-right">
+                        {{data.employmentTypeEmployee?.employerName}}
+                    </div>
+                </div>
+                <div class="row mb-1">
+                    <div class="col-12 col-md-6 font-weight-bold">
+                        Employer's address:
+                    </div>
+                    <div class="col-12 col-md-6 text-right">
+                        {{data.employmentTypeEmployee?.employerAddress}}
+                    </div>
+                </div>
+                <div class="row mb-1">
+                    <div class="col-12 col-md-6 font-weight-bold">
+                        Job title:
+                    </div>
+                    <div class="col-12 col-md-6 text-right">
+                        {{data.employmentTypeEmployee.jobTitle}}
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-lg-6">
+                <div class="row mb-1">
+                    <div class="col-12 col-md-6 font-weight-bold">
+                        Income:
+                    </div>
+                    <div class="col-12 col-md-6 text-right">
+                        {{data.employmentTypeEmployee.income}}
+                    </div>
+                </div>
+                <div class="row mb-1">
+                    <div class="col-12 col-md-6 font-weight-bold">
+                        Payment frequency:
+                    </div>
+                    <div class="col-12 col-md-6 text-right">
+                        {{data.employmentTypeEmployee.paymentFrequency == PFWeekly
+                        ? 'Weekly' : data.employmentTypeEmployee.paymentFrequency == PFBiWeekly
+                            ? 'Bi-weekly' : 'Monthly'}}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </ng-container>
+
+    <!-- SELF EMPLOYEE -->
+    <ng-container *ngIf="data?.employmentStatus == EmpTypeSelfEmployee">
+        <div class="row">
+            <div class="col-12 col-lg-6">
+                <div class="row mb-1">
+                    <div class="col-12 col-md-6 font-weight-bold">
+                        Company name:
+                    </div>
+                    <div class="col-12 col-md-6 text-right">
+                        {{data.employmentTypeSelfEmployee?.companyName}}
+                    </div>
+                </div>
+                <div class="row mb-1">
+                    <div class="col-12 col-md-6 font-weight-bold">
+                        Other owners:
+                    </div>
+                    <div class="col-12 col-md-6 text-right">
+                        {{data.employmentTypeSelfEmployee?.multipleOwners ? 'Yes' : 'No'}}
+                    </div>
+                </div>
+                <ng-container *ngIf="data.employmentTypeSelfEmployee?.multipleOwners">
+                    <div class="row mb-3">
+                        <div class="col-12 col-md-6 font-weight-bold">
+                            Ownership %:
+                        </div>
+                        <div class="col-12 col-md-6 text-right">
+                            {{data.employmentTypeSelfEmployee?.ownershipPercent}}%
+                        </div>
+                    </div>
+                </ng-container>
+                    <div class="row mb-1">
+                        <div class="col-12 col-md-6 font-weight-bold">
+                            Income:
+                        </div>
+                        <div class="col-12 col-md-6 text-right">
+                            {{data.employmentTypeSelfEmployee?.income}}
+                        </div>
+                    </div>
+                    <div class="row mb-1">
+                        <div class="col-12 col-md-6 font-weight-bold">
+                            Payment frequency:
+                        </div>
+                        <div class="col-12 col-md-6 text-right">
+                            {{data.employmentTypeSelfEmployee?.paymentFrequency == PFWeekly
+                            ? 'Weekly' : data.employmentTypeSelfEmployee?.paymentFrequency == PFBiWeekly
+                                ? 'Bi-weekly' : 'Monthly'}}
+                        </div>
+                    </div>
+            </div>
+            <div class="col-12 col-lg-6">
+                <div class="row mb-1">
+                    <div class="col-12 col-md-6 font-weight-bold">
+                        Is partnership:
+                    </div>
+                    <div class="col-12 col-md-6 text-right">
+                        {{data.employmentTypeSelfEmployee.partnership ? 'Yes' : 'No'}}
+                    </div>
+                </div>
+                <div class="row mb-1 justify-content-between">
+                    <div class="col-12 col-md-auto font-weight-bold">
+                        Is sole proprietorship:
+                    </div>
+                    <div class="col-12 col-md-auto text-right">
+                        {{data.employmentTypeSelfEmployee.soleProprietorship ? 'Yes' : 'No'}}
+                    </div>
+                </div>
+                <div class="row mb-1">
+                    <div class="col-12 col-md-6 font-weight-bold">
+                        Is incorporation:
+                    </div>
+                    <div class="col-12 col-md-6 text-right">
+                        {{data.employmentTypeSelfEmployee.incorporation ? 'Yes' : 'No'}}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </ng-container>
+
+    <!-- NOT EMPLOYED -->
+    <ng-container *ngIf="data?.employmentStatus == EmpTypeNotEmployed">
+        <div class="row">
+            <div class="col-12 col-lg-6">
+                <div class="row mb-1">
+                    <div class="col-12 col-md-6 font-weight-bold">
+                        Unemployment insurance:
+                    </div>
+                    <div class="col-12 col-md-6 text-right">
+                        {{data.employmentTypeNotEmployed?.unemploymentInsurance ? 'Yes' : 'No'}}
+                    </div>
+                </div>
+                <ng-container *ngIf="data.employmentTypeNotEmployed?.unemploymentInsurance">
+                    <div class="row mb-1 mt-2">
+                        <div class="col-12 col-md-6 font-weight-bold">
+                            Income:
+                        </div>
+                        <div class="col-12 col-md-6 text-right">
+                            {{data.employmentTypeNotEmployed?.insuranceIncome}}
+                        </div>
+                    </div>
+                    <div class="row mb-1">
+                        <div class="col-12 col-md-6 font-weight-bold">
+                            Payment frequency:
+                        </div>
+                        <div class="col-12 col-md-6 text-right">
+                            {{data.employmentTypeNotEmployed?.insurancePaymentFrequency == PFWeekly
+                            ? 'Weekly' : data.employmentTypeNotEmployed?.insurancePaymentFrequency == PFBiWeekly
+                                ? 'Bi-weekly' : 'Monthly'}}
+                        </div>
+                    </div>
+                    <hr>
+                </ng-container>
+                <div class="row mb-1">
+                    <div class="col-12 col-md-6 font-weight-bold">
+                        Disability income:
+                    </div>
+                    <div class="col-12 col-md-6 text-right">
+                        {{data.employmentTypeNotEmployed?.disabilityIncome ? 'Yes' : 'No'}}
+                    </div>
+                </div>
+                <ng-container *ngIf="data.employmentTypeNotEmployed?.disabilityIncome">
+                    <div class="row mb-1 mt-2">
+                        <div class="col-12 col-md-6 font-weight-bold">
+                            Income:
+                        </div>
+                        <div class="col-12 col-md-6 text-right">
+                            {{data.employmentTypeNotEmployed?.disabilityIncomePayment}}
+                        </div>
+                    </div>
+                    <div class="row mb-1">
+                        <div class="col-12 col-md-6 font-weight-bold">
+                            Payment frequency:
+                        </div>
+                        <div class="col-12 col-md-6 text-right">
+                            {{data.employmentTypeNotEmployed?.disabilityPaymentFrequency == PFWeekly
+                            ? 'Weekly' : data.employmentTypeNotEmployed?.disabilityPaymentFrequency == PFBiWeekly
+                                ? 'Bi-weekly' : 'Monthly'}}
+                        </div>
+                    </div>
+                </ng-container>
+            </div>
+            <div class="col-12 col-lg-6">
+                <div class="row mb-1">
+                    <div class="col-12 col-md-6 font-weight-bold">
+                        Social assistance:
+                    </div>
+                    <div class="col-12 col-md-6 text-right">
+                        {{data.employmentTypeNotEmployed?.socialAssistance ? 'Yes' : 'No'}}
+                    </div>
+                </div>
+                <ng-container *ngIf="data.employmentTypeNotEmployed?.socialAssistance">
+                    <div class="row mb-1 mt-2">
+                        <div class="col-12 col-md-6 font-weight-bold">
+                            Income:
+                        </div>
+                        <div class="col-12 col-md-6 text-right">
+                            {{data.employmentTypeNotEmployed?.assistanceIncome}}
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-12 col-md-6 font-weight-bold">
+                            Payment frequency:
+                        </div>
+                        <div class="col-12 col-md-6 text-right">
+                            {{data.employmentTypeNotEmployed?.assistancePaymentFrequency == PFWeekly
+                            ? 'Weekly' : data.employmentTypeNotEmployed?.assistancePaymentFrequency == PFBiWeekly
+                                ? 'Bi-weekly' : 'Monthly'}}
+                        </div>
+                    </div>
+                    <hr>
+                </ng-container>
+                <div class="row mb-1">
+                    <div class="col-12 col-md-6 font-weight-bold">
+                        Trust beneficiary:
+                    </div>
+                    <div class="col-12 col-md-6 text-right">
+                        {{data.employmentTypeNotEmployed?.trustBeneficiary ? 'Yes' : 'No'}}
+                    </div>
+                </div>
+                <ng-container *ngIf="data.employmentTypeNotEmployed?.trustBeneficiary">
+                    <div class="row mb-1 mt-2">
+                        <div class="col-12 col-md-6 font-weight-bold">
+                            Income:
+                        </div>
+                        <div class="col-12 col-md-6 text-right">
+                            {{data.employmentTypeNotEmployed?.beneficiaryIncome}}
+                        </div>
+                    </div>
+                    <div class="row mb-1">
+                        <div class="col-12 col-md-6 font-weight-bold">
+                            Payment frequency:
+                        </div>
+                        <div class="col-12 col-md-6 text-right">
+                            {{data.employmentTypeNotEmployed?.beneficiaryPaymentFrequency == PFWeekly
+                            ? 'Weekly' : data.employmentTypeNotEmployed?.beneficiaryPaymentFrequency == PFBiWeekly
+                                ? 'Bi-weekly' : 'Monthly'}}
+                        </div>
+                    </div>
+                </ng-container>
+            </div>
+        </div>
+    </ng-container>
+
+    <!-- RETIRED -->
+    <ng-container *ngIf="data?.employmentStatus == EmpTypeRetired">
+        <div class="row">
+            <div class="col-12 col-lg-6">
+                <div class="row mb-1">
+                    <div class="col-12 col-md-6 font-weight-bold">
+                        Pension income:
+                    </div>
+                    <div class="col-12 col-md-6 text-right">
+                        {{data.employmentTypeRetired?.pensionIncome ? 'Yes' : 'No'}}
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-lg-6">
+                <div class="row mb-1">
+                    <div class="col-12 col-md-6 font-weight-bold">
+                        Other income:
+                    </div>
+                    <div class="col-12 col-md-6 text-right">
+                        {{data.employmentTypeRetired?.otherIncome ? 'Yes' : 'No'}}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </ng-container>
+
+</mat-card>

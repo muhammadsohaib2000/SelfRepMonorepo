@@ -1,0 +1,81 @@
+<div class="h5 mb-0">
+    What are your total Health costs?
+</div>
+<hr>
+<div class="row mx-0 mb-3 no-gutters">
+    <div *ngIf="mode == 'edit'" class="col-12">
+        <div class="information-box px-3 py-2 d-flex align-items-center">
+            <i class="fa fa-info-circle mr-2 text-primary"></i>
+            <div>
+                Add the Health expenses like Insurance, Dental, Medicine, Eyes, etc. and click <b>Next</b>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-md-4">
+        <mat-card class="mr-0 mr-md-3 shadow">
+            <mat-card-content>
+                <div>
+                    <div class="font-weight-bold">
+                        Health Expenses list
+                    </div>
+                    <hr>
+                </div>
+                <ng-container *ngIf="healthList.length > 0 && healthList[0].expense != '_'; else emptyTpl">
+                    <div *ngFor="let health of healthList; let i = index">
+                        <app-item-health [data]="health" [mode]="mode" [isFirstTime]="isFirstTime"
+                                            (action)="captureItemAction($event)" [selected]="elementSelected == i"></app-item-health>
+                    </div>
+                </ng-container>
+                <ng-template #emptyTpl>
+                    <div>
+                        Nothing to show
+                    </div>
+                </ng-template>
+
+            </mat-card-content>
+        </mat-card>
+    </div>
+    <div class="col-12 col-md-8">
+        <mat-card class="shadow" [busy]="!healthForm">
+            <mat-card-content>
+                <div [ngStyle]="{'min-height: 300px !important' : !healthForm}" class="d-block">
+                    <form [formGroup]="healthForm" *ngIf="healthForm">                        
+                        <div class="row mx-0">
+                            <div class="col-12 col-md-6">
+                                <label>Expense</label>
+                                <mat-form-field appearance="outline">
+                                    <input
+                                        matInput
+                                        formControlName="expense"
+                                        tabindex="6"                                        
+                                        [matAutocomplete]="healthExpensesOptionsAutocomplete"
+                                    />
+                                    <mat-autocomplete #healthExpensesOptionsAutocomplete="matAutocomplete">
+                                    <mat-option *ngFor="let option of healthExpensesOptions" [value]="option">
+                                        {{option}}
+                                    </mat-option>
+                                    </mat-autocomplete>
+                                </mat-form-field>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <label>Amount</label>
+                                <mat-form-field appearance="outline">
+                                    <input tabindex="7" matInput formControlName="value">
+                                </mat-form-field>
+                            </div>                           
+                            
+                        </div>
+                        <hr *ngIf="mode == 'edit' && isFirstTime">
+                        <div *ngIf="mode == 'edit' && isFirstTime">
+                            <button mat-flat-button color="primary" (click)="addExpense()">Add Health Expense</button>
+                        </div>
+                    </form>
+                </div>
+            </mat-card-content>           
+        </mat-card>
+    </div>
+</div>
+<ng-container *ngIf="mode == 'edit'">
+    <app-question-footer [btnPreviousVisible]="true" [isFirstTime]="isFirstTime"
+                         (action)="captureAction($event)"></app-question-footer>
+</ng-container>

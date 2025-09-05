@@ -1,0 +1,9 @@
+<mat-stepper #formStepper labelPosition="bottom" orientation="horizontal" class="bg-transparent">
+    <mat-step #GeneralStep [stepControl]="generalStepControl">
+        <ng-template matStepLabel>Child Support</ng-template>
+        <app-child-support [mode]="editMode" (action)="captureSubFormAction($event)">
+        </app-child-support>
+    </mat-step>
+</mat-stepper>
+<div>
+</div>

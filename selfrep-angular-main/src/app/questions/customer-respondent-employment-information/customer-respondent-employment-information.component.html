@@ -1,0 +1,563 @@
+<div class="h5 mb-0">
+    Respondent Employment information
+</div>
+<hr>
+<mat-card class="mb-3 shadow" [busy]="!employmentForm">
+    <mat-card-content>
+        <div [ngStyle]="{'min-height: 300px !important' : !employmentForm}" class="d-block">
+            <form [formGroup]="employmentForm" *ngIf="employmentForm">
+                <div class="row align-items-center justify-content-between">
+                    <div class="col-12 col-md-auto">
+                        What's their current employment status?
+                    </div>
+                    <div class="col-12 col-md-auto">
+                        <mat-form-field appearance="outline" class="pb-0">
+                            <mat-select formControlName="employmentStatus" class="pb-0"
+                                        (selectionChange)="activateForm($event.value)">
+                                <mat-option [value]="EmpTypeEmployee">
+                                    Employee
+                                </mat-option>
+                                <mat-option [value]="EmpTypeSelfEmployee">
+                                    Self-Employee
+                                </mat-option>
+                                <mat-option [value]="EmpTypeNotEmployed">
+                                    Not Employed
+                                </mat-option>
+                                <mat-option [value]="EmpTypeRetired">
+                                    Retired
+                                </mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                    </div>
+                </div>
+                <ng-container *ngIf="employmentStatus != undefined">
+                    <hr>
+                    <!-- EMPLOYEE FORM -->
+                    <ng-container *ngIf="employmentStatus == EmpTypeEmployee">
+                        <ng-container *ngIf="employeeForm">
+                            <form [formGroup]="employeeForm">
+                                <div class="row">
+                                    <div class="col-12 col-md-6 col-lg-4">
+                                        <label>Name of the employer</label>
+                                        <mat-form-field appearance="outline">
+                                            <input tabindex="1" matInput formControlName="employerName">
+                                        </mat-form-field>
+                                    </div>
+                                    <div class="col-12 col-md-6 col-lg-3">
+                                        <label>Job title</label>
+                                        <mat-form-field appearance="outline">
+                                            <input tabindex="2" matInput formControlName="jobTitle">
+                                        </mat-form-field>
+                                    </div>
+                                    <div class="col-12 col-md-6 col-lg-5">
+                                        <label>Address of employer</label>
+                                        <mat-form-field appearance="outline">
+                                            <input tabindex="3" matInput formControlName="employerAddress">
+                                        </mat-form-field>
+                                    </div>
+                                    <div class="col-12 col-md-6 col-lg-4">
+                                        <label>Income</label>
+                                        <mat-form-field appearance="outline">
+                                            <input tabindex="4" matInput type="number" class="text-right" formControlName="income" (keyup)="getEmployeeYearlyIncome()">
+                                            <mat-hint *ngIf="employeeYearlyIncome !== undefined" align="end">
+                                                ~{{employeeYearlyIncome | currency}}/year
+                                            </mat-hint>
+                                        </mat-form-field>
+                                    </div>
+                                    <div class="col-12 col-md-6 col-lg-3">
+                                        <label>Payment frequency</label>
+                                        <mat-form-field appearance="outline">
+                                            <mat-select formControlName="paymentFrequency" (selectionChange)="getEmployeeYearlyIncome()">
+                                                <mat-option [value]="PFWeekly">
+                                                    Weekly
+                                                </mat-option>
+                                                <mat-option [value]="PFBiWeekly">
+                                                    Bi-weekly
+                                                </mat-option>
+                                                <mat-option [value]="PFMonthly">
+                                                    Monthly
+                                                </mat-option>
+                                            </mat-select>
+                                        </mat-form-field>
+                                    </div>
+                                </div>
+                            </form>
+                        </ng-container>
+                    </ng-container>
+
+                    <!-- SELF-EMPLOYEE FORM -->
+                    <ng-container *ngIf="employmentStatus == EmpTypeSelfEmployee">
+                        <ng-container *ngIf="selfEmployeeForm">
+                            <form [formGroup]="selfEmployeeForm">
+                                <div>
+                                    <div class="row">
+                                        <div class="col-12 col-md-5 col-lg-6">
+                                            <label>Name of the company</label>
+                                            <mat-form-field appearance="outline">
+                                                <input tabindex="5" matInput formControlName="companyName">
+                                            </mat-form-field>
+                                        </div>
+                                        <div class="col-12 col-md-3 col-lg-4">
+                                            <label>Income</label>
+                                            <mat-form-field appearance="outline">
+                                                <input tabindex="6" matInput type="number" class="text-right"
+                                                       formControlName="income" (keyup)="getSelfEmployeeYearlyIncome()">
+                                                <mat-hint *ngIf="selfEmployeeYearlyIncome !== undefined" align="end">
+                                                    ~{{selfEmployeeYearlyIncome | currency}}/year
+                                                </mat-hint>
+                                            </mat-form-field>
+
+                                        </div>
+                                        <div class="col-12 col-md-2 col-lg-2">
+                                            <label>Payment frequency</label>
+                                            <mat-form-field appearance="outline">
+                                                <mat-select formControlName="paymentFrequency"
+                                                            (selectionChange)="getSelfEmployeeYearlyIncome()">
+                                                    <mat-option [value]="PFWeekly">
+                                                        Weekly
+                                                    </mat-option>
+                                                    <mat-option [value]="PFBiWeekly">
+                                                        Bi-weekly
+                                                    </mat-option>
+                                                    <mat-option [value]="PFMonthly">
+                                                        Monthly
+                                                    </mat-option>
+                                                </mat-select>
+                                            </mat-form-field>
+                                        </div>
+                                    </div>
+                                    <hr>
+                                    <div class="row">
+                                        <div class="col-6 col-md-4 col-lg-2">
+                                            <div>
+                                                <div>
+                                                    <label>Any other owners?</label>
+                                                </div>
+                                                <mat-button-toggle-group class="mt-1"
+                                                                         formControlName="multipleOwners"
+                                                                         (change)="toggleMultipleOwners($event.value)">
+                                                    <mat-button-toggle [value]="false" aria-label="No">
+                                                        No
+                                                    </mat-button-toggle>
+                                                    <mat-button-toggle [value]="true" aria-label="Yes">
+                                                        Yes
+                                                    </mat-button-toggle>
+                                                </mat-button-toggle-group>
+                                            </div>
+                                        </div>
+                                        <ng-container *ngIf="multipleOwners">
+                                            <div class="col-6 col-md-4 col-lg-3">
+                                                <div *ngIf="multipleOwners == true">
+                                                    <label>Percentage of ownership</label>
+                                                    <mat-form-field appearance="outline">
+                                                        <input matInput
+                                                               tabindex="7" 
+                                                               type="number"
+                                                               class="text-right"
+                                                               formControlName="ownershipPercent"
+                                                               onkeydown="return ['Backspace','Tab','Delete','ArrowLeft','ArrowRight'].includes(event.code) ? true : !isNaN(Number(event.key)) && event.code!=='Space'">
+                                                        <div matSuffix class="d-flex align-items-center">%</div>
+                                                    </mat-form-field>
+                                                </div>
+                                            </div>
+                                        </ng-container>
+                                        <ng-container *ngIf="multipleOwners == false">
+                                            <div class="col-6 col-md-4 col-lg-2">
+                                                <div>
+                                                    <div>
+                                                        <label>Sole proprietorship?</label>
+                                                    </div>
+                                                    <mat-button-toggle-group class="mt-1"
+                                                                             formControlName="soleProprietorship"
+                                                                             (change)="toggleSoleProp($event.value)">
+                                                        <mat-button-toggle [value]="false" aria-label="No">
+                                                            No
+                                                        </mat-button-toggle>
+                                                        <mat-button-toggle [value]="true" aria-label="Yes">
+                                                            Yes
+                                                        </mat-button-toggle>
+                                                    </mat-button-toggle-group>
+                                                </div>
+                                            </div>
+                                        </ng-container>
+                                        <ng-container *ngIf="multipleOwners == true">
+                                            <div class="col-6 col-md-4 col-lg-2">
+                                                <div>
+                                                    <div>
+                                                        <label>Is a partnership?</label>
+                                                    </div>
+                                                    <mat-button-toggle-group class="mt-1"
+                                                                             formControlName="partnership"
+                                                                             (change)="togglePartnership($event.value)">
+                                                        <mat-button-toggle [value]="false" aria-label="No">
+                                                            No
+                                                        </mat-button-toggle>
+                                                        <mat-button-toggle [value]="true" aria-label="Yes">
+                                                            Yes
+                                                        </mat-button-toggle>
+                                                    </mat-button-toggle-group>
+                                                </div>
+                                            </div>
+                                            <ng-container *ngIf="partnership == false">
+                                                <div class="col-6 col-md-4 col-lg-2">
+                                                    <div>
+                                                        <div>
+                                                            <label>Is an incorporation?</label>
+                                                        </div>
+                                                        <mat-button-toggle-group class="mt-1"
+                                                                                 formControlName="incorporation"
+                                                                                 (change)="toggleIncorporation($event.value)">
+                                                            <mat-button-toggle [value]="false" aria-label="No">
+                                                                No
+                                                            </mat-button-toggle>
+                                                            <mat-button-toggle [value]="true" aria-label="Yes">
+                                                                Yes
+                                                            </mat-button-toggle>
+                                                        </mat-button-toggle-group>
+                                                    </div>
+                                                </div>
+                                            </ng-container>
+                                        </ng-container>
+                                    </div>
+                                </div>
+                            </form>
+                        </ng-container>
+                    </ng-container>
+
+                    <!-- NOT EMPLOYED FORM -->
+                    <ng-container *ngIf="employmentStatus == EmpTypeNotEmployed">
+                        <ng-container *ngIf="notEmployedForm">
+                            <form [formGroup]="notEmployedForm">
+                                <div class="row">
+                                    <div class="col-12 col-md-6">
+                                        <ng-container>
+                                            <div>
+                                                <label>Unemployment insurance?</label>
+                                            </div>
+                                            <mat-button-toggle-group class="mt-1"
+                                                                     (change)="toggleInsurance($event.value)"
+                                                                     formControlName="unemploymentInsurance">
+                                                <mat-button-toggle [value]="false" aria-label="No">
+                                                    No
+                                                </mat-button-toggle>
+                                                <mat-button-toggle [value]="true" aria-label="Yes">
+                                                    Yes
+                                                </mat-button-toggle>
+                                            </mat-button-toggle-group>
+                                            <ng-container *ngIf="hasInsuranceIncome">
+                                                <div class="mt-3">
+                                                    <div class="row mx-0 no-gutters">
+                                                        <div class="col-12 col-md-6 col-lg-7">
+                                                            <label>Income</label>
+                                                            <mat-form-field appearance="outline" class="mr-2">
+                                                                <input tabindex="8" matInput type="number" class="text-right"
+                                                                       formControlName="insuranceIncome" (keyup)="getNotEmployeeUnemploymentInsuranceYearlyIncome()">
+                                                                       <mat-hint *ngIf="notEmployeeUnemploymentInsuranceYearlyIncome !== undefined" align="end">
+                                                                        ~{{notEmployeeUnemploymentInsuranceYearlyIncome | currency}}/year
+                                                                    </mat-hint>
+                                                            </mat-form-field>
+                                                        </div>
+                                                        <div class="col-12 col-md-6 col-lg-5">
+                                                            <label>Payment frequency11</label>
+                                                            <mat-form-field appearance="outline">
+                                                                <mat-select formControlName="insurancePaymentFrequency"
+                                                                (selectionChange)="getNotEmployeeUnemploymentInsuranceYearlyIncome()">
+                                                                    <mat-option [value]="PFWeekly">
+                                                                        Weekly
+                                                                    </mat-option>
+                                                                    <mat-option [value]="PFBiWeekly">
+                                                                        Bi-weekly
+                                                                    </mat-option>
+                                                                    <mat-option [value]="PFMonthly">
+                                                                        Monthly
+                                                                    </mat-option>
+                                                                </mat-select>
+                                                            </mat-form-field>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <hr *ngIf="isMobile">
+                                            </ng-container>
+                                        </ng-container>
+                                    </div>
+                                    <div class="col-12 col-md-6">
+                                        <ng-container>
+                                            <div>
+                                                <label>Social assistance?</label>
+                                            </div>
+                                            <mat-button-toggle-group class="mt-1" formControlName="socialAssistance"
+                                                                     (change)="toggleSocialAssistance($event.value)">
+                                                <mat-button-toggle [value]="false" aria-label="No">
+                                                    No
+                                                </mat-button-toggle>
+                                                <mat-button-toggle [value]="true" aria-label="Yes">
+                                                    Yes
+                                                </mat-button-toggle>
+                                            </mat-button-toggle-group>
+                                            <ng-container *ngIf="hasSocialAssistance">
+                                                <div class="mt-3">
+                                                    <div class="row mx-0 no-gutters">
+                                                        <div class="col-12 col-md-6 col-lg-7">
+                                                            <label>Income</label>
+                                                            <mat-form-field appearance="outline" class="mr-2">
+                                                                <input tabindex="9" matInput type="number" class="text-right"
+                                                                       formControlName="assistanceIncome"
+                                                                       (keyup)="getNotEmployeeSocialAssistanceYearlyIncome()">
+                                                                       <mat-hint *ngIf="notEmployeeSocialAssistanceYearlyIncome !== undefined" align="end">
+                                                                        ~{{notEmployeeSocialAssistanceYearlyIncome | currency}}/year
+                                                                    </mat-hint>
+                                                            </mat-form-field>
+                                                        </div>
+                                                        <div class="col-12 col-md-6 col-lg-5">
+                                                            <label>Payment frequency</label>
+                                                            <mat-form-field appearance="outline">
+                                                                <mat-select
+                                                                        formControlName="assistancePaymentFrequency"
+                                                                        (selectionChange)="getNotEmployeeSocialAssistanceYearlyIncome()">
+                                                                    <mat-option [value]="PFWeekly">
+                                                                        Weekly
+                                                                    </mat-option>
+                                                                    <mat-option [value]="PFBiWeekly">
+                                                                        Bi-weekly
+                                                                    </mat-option>
+                                                                    <mat-option [value]="PFMonthly">
+                                                                        Monthly
+                                                                    </mat-option>
+                                                                </mat-select>
+                                                            </mat-form-field>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <hr *ngIf="isMobile">
+                                            </ng-container>
+                                        </ng-container>
+                                    </div>
+                                    <div class="col-12 col-md-6">
+                                        <ng-container>
+                                            <div>
+                                                <label>Disability income?</label>
+                                            </div>
+                                            <mat-button-toggle-group class="mt-1" formControlName="disabilityIncome"
+                                                                     (change)="toggleDisability($event.value)">
+                                                <mat-button-toggle [value]="false" aria-label="No">
+                                                    No
+                                                </mat-button-toggle>
+                                                <mat-button-toggle [value]="true" aria-label="Yes">
+                                                    Yes
+                                                </mat-button-toggle>
+                                            </mat-button-toggle-group>
+                                            <ng-container *ngIf="hasDisabilityIncome">
+                                                <div class="mt-3">
+                                                    <div class="row mx-0 no-gutters">
+                                                        <div class="col-12 col-md-6 col-lg-7">
+                                                            <label>Income</label>
+                                                            <mat-form-field appearance="outline" class="mr-2">
+                                                                <input tabindex="10" matInput type="number" class="text-right"
+                                                                       formControlName="disabilityIncomePayment"
+                                                                       (keyup)="getNotEmployeeDisabilityIncomeYearlyIncome()">
+                                                                       <mat-hint *ngIf="notEmployeeDisabilityIncomeYearlyIncome !== undefined" align="end">
+                                                                        ~{{notEmployeeDisabilityIncomeYearlyIncome | currency}}/year
+                                                                    </mat-hint>
+                                                            </mat-form-field>
+                                                        </div>
+                                                        <div class="col-12 col-md-6 col-lg-5">
+                                                            <label>Payment frequency</label>
+                                                            <mat-form-field appearance="outline">
+                                                                <mat-select
+                                                                        formControlName="disabilityPaymentFrequency"
+                                                                        (selectionChange)="getNotEmployeeDisabilityIncomeYearlyIncome()">
+                                                                    <mat-option [value]="PFWeekly">
+                                                                        Weekly
+                                                                    </mat-option>
+                                                                    <mat-option [value]="PFBiWeekly">
+                                                                        Bi-weekly
+                                                                    </mat-option>
+                                                                    <mat-option [value]="PFMonthly">
+                                                                        Monthly
+                                                                    </mat-option>
+                                                                </mat-select>
+                                                            </mat-form-field>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <hr *ngIf="isMobile">
+                                            </ng-container>
+                                        </ng-container>
+                                    </div>
+                                    <div class="col-12 col-md-6">
+                                        <ng-container>
+                                            <div>
+                                                <label>Trust beneficiary?</label>
+                                            </div>
+                                            <mat-button-toggle-group class="mt-1" formControlName="trustBeneficiary"
+                                                                     (change)="toggleBeneficiary($event.value)">
+                                                <mat-button-toggle [value]="false" aria-label="No">
+                                                    No
+                                                </mat-button-toggle>
+                                                <mat-button-toggle [value]="true" aria-label="Yes">
+                                                    Yes
+                                                </mat-button-toggle>
+                                            </mat-button-toggle-group>
+                                            <ng-container *ngIf="hasTrustBeneficiary">
+                                                <div class="mt-3">
+                                                    <div class="row mx-0">
+                                                        <div class="col-12 col-md-6 col-lg-7">
+                                                            <label>Income</label>
+                                                            <mat-form-field appearance="outline" class="mr-2">
+                                                                <input tabindex="11" matInput type="number" class="text-right"
+                                                                       formControlName="beneficiaryIncome"
+                                                                       (keyup)="getNotEmployeeTrustBeneficiaryYearlyIncome()">
+                                                                       <mat-hint *ngIf="notEmployeeTrustBeneficiaryYearlyIncome !== undefined" align="end">
+                                                                        ~{{notEmployeeTrustBeneficiaryYearlyIncome | currency}}/year
+                                                                    </mat-hint>
+                                                            </mat-form-field>
+                                                        </div>
+                                                        <div class="col-12 col-md-6 col-lg-5">
+                                                            <label>Payment frequency</label>
+                                                            <mat-form-field appearance="outline">
+                                                                <mat-select
+                                                                        formControlName="beneficiaryPaymentFrequency"
+                                                                        (selectionChange)="getNotEmployeeTrustBeneficiaryYearlyIncome()">
+                                                                    <mat-option [value]="PFWeekly">
+                                                                        Weekly
+                                                                    </mat-option>
+                                                                    <mat-option [value]="PFBiWeekly">
+                                                                        Bi-weekly
+                                                                    </mat-option>
+                                                                    <mat-option [value]="PFMonthly">
+                                                                        Monthly
+                                                                    </mat-option>
+                                                                </mat-select>
+                                                            </mat-form-field>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </ng-container>
+                                        </ng-container>
+                                    </div>
+                                </div>
+                            </form>
+                        </ng-container>
+                    </ng-container>
+
+                    <!-- RETIRED FORM -->
+                    <ng-container *ngIf="employmentStatus == EmpTypeRetired">
+                        <ng-container *ngIf="retiredForm">
+                            <form [formGroup]="retiredForm">
+                                <div class="row">
+                                    <div class="col-12 col-md-6 col-lg-4">
+                                        <ng-container>
+                                            <div>
+                                                <label>Pension income?</label>
+                                            </div>
+                                            <mat-button-toggle-group class="mt-1" formControlName="pensionIncome"
+                                                                     (change)="togglePension($event.value)">
+                                                <mat-button-toggle [value]="false" aria-label="No">
+                                                    No
+                                                </mat-button-toggle>
+                                                <mat-button-toggle [value]="true" aria-label="Yes">
+                                                    Yes
+                                                </mat-button-toggle>
+                                            </mat-button-toggle-group>
+                                            <ng-container *ngIf="hasPensionIncome">
+                                                <div class="mt-3">
+                                                    <div class="row mx-0 no-gutters">
+                                                        <div class="col-12 col-md-6 col-lg-7">
+                                                            <label>Income</label>
+                                                            <mat-form-field appearance="outline" class="mr-2">
+                                                                <input tabindex="12" matInput type="number" class="text-right"
+                                                                       formControlName="pensionIncomePayment"
+                                                                       (keyup)="getRetiredPensionIncomeYearlyIncome()">
+                                                                       <mat-hint *ngIf="retiredPensionIncomeYearlyIncome !== undefined" align="end">
+                                                                        ~{{retiredPensionIncomeYearlyIncome | currency}}/year
+                                                                    </mat-hint>
+                                                            </mat-form-field>
+                                                        </div>
+                                                        <div class="col-12 col-md-6 col-lg-5">
+                                                            <label>Payment frequency</label>
+                                                            <mat-form-field appearance="outline">
+                                                                <mat-select
+                                                                        formControlName="pensionPaymentFrequency"
+                                                                        (selectionChange)="getRetiredPensionIncomeYearlyIncome()">
+                                                                    <mat-option [value]="PFWeekly">
+                                                                        Weekly
+                                                                    </mat-option>
+                                                                    <mat-option [value]="PFBiWeekly">
+                                                                        Bi-weekly
+                                                                    </mat-option>
+                                                                    <mat-option [value]="PFMonthly">
+                                                                        Monthly
+                                                                    </mat-option>
+                                                                </mat-select>
+                                                            </mat-form-field>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <hr *ngIf="isMobile">
+                                            </ng-container>
+                                        </ng-container>
+                                    </div>
+                                    <div class="col-12 col-md-6 col-lg-4">
+                                        <ng-container>
+                                            <div>
+                                                <label>Other income?</label>
+                                            </div>
+                                            <mat-button-toggle-group class="mt-1" formControlName="otherIncome"
+                                                                     (change)="toggleOther($event.value)">
+                                                <mat-button-toggle [value]="false" aria-label="No">
+                                                    No
+                                                </mat-button-toggle>
+                                                <mat-button-toggle [value]="true" aria-label="Yes">
+                                                    Yes
+                                                </mat-button-toggle>
+                                            </mat-button-toggle-group>
+                                            <ng-container *ngIf="hasOtherIncome">
+                                                <div class="mt-3">
+                                                    <div class="row mx-0 no-gutters">
+                                                        <div class="col-12 col-md-6 col-lg-7">
+                                                            <label>Income</label>
+                                                            <mat-form-field appearance="outline" class="mr-2">
+                                                                <input tabindex="13" matInput type="number" class="text-right"
+                                                                       formControlName="otherIncomePayment"
+                                                                       (keyup)="getRetiredOtherIncomeYearlyIncome()">
+                                                                       <mat-hint *ngIf="retiredOtherIncomeYearlyIncome !== undefined" align="end">
+                                                                        ~{{retiredOtherIncomeYearlyIncome | currency}}/year
+                                                                    </mat-hint>
+                                                            </mat-form-field>
+                                                        </div>
+                                                        <div class="col-12 col-md-6 col-lg-5">
+                                                            <label>Payment frequency</label>
+                                                            <mat-form-field appearance="outline">
+                                                                <mat-select
+                                                                        formControlName="otherPaymentFrequency"
+                                                                        (selectionChange)="getRetiredOtherIncomeYearlyIncome()">
+                                                                    <mat-option [value]="PFWeekly">
+                                                                        Weekly
+                                                                    </mat-option>
+                                                                    <mat-option [value]="PFBiWeekly">
+                                                                        Bi-weekly
+                                                                    </mat-option>
+                                                                    <mat-option [value]="PFMonthly">
+                                                                        Monthly
+                                                                    </mat-option>
+                                                                </mat-select>
+                                                            </mat-form-field>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </ng-container>
+                                        </ng-container>
+                                    </div>
+                                </div>
+                            </form>
+                        </ng-container>
+                    </ng-container>
+                </ng-container>
+            </form>
+        </div>
+    </mat-card-content>
+</mat-card>
+<ng-container *ngIf="mode == 'edit'">
+    <app-question-footer [btnPreviousVisible]="false" [isFirstTime]="isFirstTime"
+                         (action)="captureAction($event)"></app-question-footer>
+</ng-container>

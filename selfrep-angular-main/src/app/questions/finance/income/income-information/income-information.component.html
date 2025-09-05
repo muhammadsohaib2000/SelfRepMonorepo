@@ -1,0 +1,333 @@
+<div class="h5 mb-0">
+    Income Information
+</div>
+<hr>
+<mat-card class="mb-3" [busy]="!form" [class.shadow]="mode == 'edit'">
+    <mat-card-content>
+        <div [ngStyle]="{'min-height: 300px !important' : !form}" class="d-block">
+            <form [formGroup]="form" *ngIf="form">
+
+                <div class="row align-items-center justify-content-between">
+                    <div class="col-12 col-md-auto">
+                        What's your current employment status?
+                    </div>
+                    <div class="col-12 col-md-auto">
+                        <mat-form-field appearance="outline" class="pb-0">
+                            <mat-select #employmentStatus formControlName="employmentStatus" class="pb-0">
+                                <mat-option [value]="EmpTypeEmployee">
+                                    Employee
+                                </mat-option>
+                                <mat-option [value]="EmpTypeSelfEmployee">
+                                    Self-Employee
+                                </mat-option>
+                                <mat-option [value]="EmpTypeNotEmployed">
+                                    Not Employed
+                                </mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                    </div>
+                </div>
+                <hr>
+
+                <div class="row mx-0" *ngIf="employmentStatus.value == EmpTypeEmployee">
+                    <div class="col-12 col-md-4">
+                        <label>What is your employer name?</label>
+                        <mat-form-field appearance="outline">
+                            <input tabindex="1" matInput formControlName="employerName">
+                        </mat-form-field>
+                    </div>
+                    <div class="col-12 col-md-8">
+                        <label>What is your employer address?</label>
+                        <mat-form-field appearance="outline">
+                            <input tabindex="2" matInput formControlName="employerAddress">
+                        </mat-form-field>
+                    </div>
+                </div>
+
+                <div class="row mx-0" *ngIf="employmentStatus.value == EmpTypeSelfEmployee">
+                    <div class="col-12 col-md-4">
+                        <label>What is your company name?</label>
+                        <mat-form-field appearance="outline">
+                            <input tabindex="3" matInput formControlName="companyName">
+                        </mat-form-field>
+                    </div>
+                    <div class="col-12 col-md-8">
+                        <label>What is the company address?</label>
+                        <mat-form-field appearance="outline">
+                            <input tabindex="4" matInput formControlName="companyAddress">
+                        </mat-form-field>
+                    </div>
+                </div>
+
+                <div class="row mx-0" *ngIf="employmentStatus.value == EmpTypeNotEmployed">
+                    <div class="col-12 col-md-4">
+                        <label>Unemployed since</label>
+                        <mat-form-field appearance="outline" (click)="notEmployedSince.open()">
+                            <input tabindex="5" matInput [matDatepicker]="notEmployedSince" readonly [max]="todayDate"
+                                formControlName="notEmployedSince">
+                            <mat-hint>YYYY/MM/DD</mat-hint>
+                            <mat-datepicker-toggle matSuffix [for]="notEmployedSince"></mat-datepicker-toggle>
+                            <mat-datepicker #notEmployedSince startView="multi-year"></mat-datepicker>
+                        </mat-form-field>
+                    </div>
+                </div>
+                <hr>
+
+                <div class="row mx-0">
+                    <div class="col-12 col-md-4">
+                        <label>Last year, my gross income from all sources was</label>
+                        <mat-form-field appearance="outline">
+                            <input min="0" tabindex="6" matInput type="number"
+                                onkeydown="return ['Backspace','Tab','Delete','ArrowLeft','ArrowRight'].includes(event.code) ? true : !isNaN(Number(event.key)) && event.code!=='Space'"
+                                formControlName="grossIncome">
+                        </mat-form-field>
+                    </div>
+
+                    <div class="col-12 col-md-8">
+                        <div>
+                            <div>
+                                <label>I am an Indian within the meaning of the Indian Act (Canada) and I have chosen
+                                    not to file income
+                                    tax returns for the past three years</label>
+                            </div>
+                            <mat-button-toggle-group class="mt-1" formControlName="imIndian">
+                                <mat-button-toggle [value]="false" aria-label="No">
+                                    No
+                                </mat-button-toggle>
+                                <mat-button-toggle [value]="true" aria-label="Yes">
+                                    Yes
+                                </mat-button-toggle>
+                            </mat-button-toggle-group>
+                        </div>
+                    </div>
+
+                </div>
+            </form>
+
+        </div>
+    </mat-card-content>
+</mat-card>
+
+<mat-card class="mb-3" [busy]="!incomeSourceForm" [class.shadow]="mode == 'edit'">
+    <mat-card-content>
+        <div class="h5 mb-0">
+            Income Sources
+        </div>
+        <hr>
+        <div class="row mx-0 mb-3 no-gutters">
+            <div class="col-12 col-md-4">
+                <mat-card class="mr-0 mr-md-3 shadow">
+                    <mat-card-content>
+                        <div>
+                            <div class="font-weight-bold">
+                                Income source list
+                            </div>
+                            <hr>
+                        </div>
+                        <ng-container
+                            *ngIf="incomeSourceList.length > 0 && incomeSourceList[0].source != '_'; else emptyIncomeSource">
+                            <div *ngFor="let incomeSource of incomeSourceList; let i = index">
+                                <app-item-income-source [data]="incomeSource" [mode]="mode" [isFirstTime]="isFirstTime"
+                                    (action)="captureIncomeSourceItemAction($event)"
+                                    [selected]="incomeSourceSelected == i"></app-item-income-source>
+                            </div>
+                        </ng-container>
+                        <ng-template #emptyIncomeSource>
+                            <div>
+                                Nothing to show
+                            </div>
+                        </ng-template>
+
+                    </mat-card-content>
+                </mat-card>
+            </div>
+            <div class="col-12 col-md-8">
+                <mat-card class="shadow" [busy]="!incomeSourceForm">
+                    <mat-card-content>
+                        <div [ngStyle]="{'min-height: 300px !important' : !incomeSourceForm}" class="d-block">
+                            <form [formGroup]="incomeSourceForm" *ngIf="incomeSourceForm">
+                                <form [formGroup]="incomeSourceForm">
+                                    <div class="row mx-0 justify-content-center">
+                                        <div class="col-12 col-md-8">
+                                            <label>Source</label>
+                                            <mat-form-field appearance="outline">
+                                                <input tabindex="7" matInput formControlName="source">
+                                            </mat-form-field>
+                                        </div>
+                                        <div class="col-12 col-md-4">
+                                            <label>Value monthly</label>
+                                            <mat-form-field appearance="outline">
+                                                <input min="0" tabindex="8" matInput type="number"
+                                                    onkeydown="return ['Backspace','Tab','Delete','ArrowLeft','ArrowRight'].includes(event.code) ? true : !isNaN(Number(event.key)) && event.code!=='Space'"
+                                                    formControlName="amount">
+                                            </mat-form-field>
+                                        </div>
+                                    </div>
+                                </form>
+                                <hr *ngIf="mode == 'edit' && isFirstTime">
+                                <div *ngIf="mode == 'edit' && isFirstTime">
+                                    <button mat-flat-button color="primary" (click)="addIncomeSource()">Add Income
+                                        Source</button>
+                                </div>
+                            </form>
+                        </div>
+                    </mat-card-content>
+                </mat-card>
+            </div>
+        </div>
+    </mat-card-content>
+</mat-card>
+
+<mat-card class="mb-3" [busy]="!otherBenefitForm" [class.shadow]="mode == 'edit'">
+    <mat-card-content>
+        <div class="h5 mb-0">
+            Other Benefits
+        </div>
+        <hr>
+        <div class="row mx-0 mb-3 no-gutters">
+            <div class="col-12 col-md-4">
+                <mat-card class="mr-0 mr-md-3 shadow">
+                    <mat-card-content>
+                        <div>
+                            <div class="font-weight-bold">
+                                Other Benefit list
+                            </div>
+                            <hr>
+                        </div>
+                        <ng-container
+                            *ngIf="otherBenefitList.length > 0 && otherBenefitList[0].item != '_'; else emptyOtherBenefits">
+                            <div *ngFor="let otherBenefit of otherBenefitList; let i = index">
+                                <app-item-other-benefit [data]="otherBenefit" [mode]="mode" [isFirstTime]="isFirstTime"
+                                    (action)="captureOtherBenefitItemAction($event)"
+                                    [selected]="otherBenefitSelected == i"></app-item-other-benefit>
+                            </div>
+                        </ng-container>
+                        <ng-template #emptyOtherBenefits>
+                            <div>
+                                Nothing to show
+                            </div>
+                        </ng-template>
+
+                    </mat-card-content>
+                </mat-card>
+            </div>
+            <div class="col-12 col-md-8">
+                <mat-card class="shadow" [busy]="!otherBenefitForm">
+                    <mat-card-content>
+                        <div [ngStyle]="{'min-height: 300px !important' : !otherBenefitForm}" class="d-block">
+                            <form [formGroup]="otherBenefitForm" *ngIf="otherBenefitForm">
+                                <form [formGroup]="otherBenefitForm">
+                                    <div class="row mx-0 justify-content-center">
+                                        <div class="col-12 col-md-8">
+                                            <label>Item</label>
+                                            <mat-form-field appearance="outline">
+                                                <input tabindex="9" matInput formControlName="item">
+                                            </mat-form-field>
+                                        </div>
+                                        <div class="col-12 col-md-4">
+                                            <label>Yearly market value</label>
+                                            <mat-form-field appearance="outline">
+                                                <input tabindex="10" matInput type="number"
+                                                    onkeydown="return ['Backspace','Tab','Delete','ArrowLeft','ArrowRight'].includes(event.code) ? true : !isNaN(Number(event.key)) && event.code!=='Space'"
+                                                    formControlName="yearlyMarketValue">
+                                            </mat-form-field>
+                                        </div>
+                                    </div>
+                                    <div class="row mx-0 justify-content-center">
+                                        <div class="col-12 col-md-12">
+                                            <label>Details</label>
+                                            <mat-form-field appearance="outline">
+                                                <input tabindex="11" matInput formControlName="details">
+                                            </mat-form-field>
+                                        </div>
+                                    </div>
+                                </form>
+                                <hr *ngIf="mode == 'edit' && isFirstTime">
+                                <div *ngIf="mode == 'edit' && isFirstTime">
+                                    <button mat-flat-button color="primary" (click)="addOtherBenefit()">Add
+                                        Benefit</button>
+                                </div>
+                            </form>
+                        </div>
+                    </mat-card-content>
+                </mat-card>
+            </div>
+        </div>
+    </mat-card-content>
+</mat-card>
+
+<mat-card class="mb-3" [busy]="!form" [class.shadow]="mode == 'edit'">
+    <mat-card-content>
+        <div class="h5 mb-0">
+            Last 3 Incomes - My annual total income for the last three years was:
+        </div>
+        <hr>
+        <div class="row mx-0 mb-3 no-gutters">
+            <div class="col-12 col-md-4">
+                <mat-card class="mr-0 mr-md-3 shadow">
+                    <mat-card-content>
+                        <div>
+                            <div class="font-weight-bold">
+                                Last 3 Incomes list
+                            </div>
+                            <hr>
+                        </div>
+                        <ng-container
+                            *ngIf="last3IncomesList.length > 0; else emptyIncomes">
+                            <div *ngFor="let income of last3IncomesList; let i = index">
+                                <app-item-last-income [data]="income" [mode]="mode" [isFirstTime]="isFirstTime"
+                                    (action)="captureLast3incomeItemAction($event)"
+                                    [selected]="last3IncomeSelected == i"></app-item-last-income>
+                            </div>
+                        </ng-container>
+                        <ng-template #emptyIncomes>
+                            <div>
+                                Nothing to show
+                            </div>
+                        </ng-template>
+
+                    </mat-card-content>
+                </mat-card>
+            </div>
+            <div class="col-12 col-md-8">
+                <mat-card class="shadow" [busy]="!last3IncomesForm">
+                    <mat-card-content>
+                        <div [ngStyle]="{'min-height: 300px !important' : !last3IncomesForm}" class="d-block">
+                            <form [formGroup]="last3IncomesForm" *ngIf="last3IncomesForm">
+                                <form [formGroup]="last3IncomesForm">
+                                    <div class="row mx-0 justify-content-center">
+                                        <div class="col-12 col-md-8">
+                                            <label>Year</label>
+                                            <mat-form-field appearance="outline">
+                                                <input tabindex="12" matInput formControlName="years" type="number" maxlength="4">
+                                            </mat-form-field>
+                                        </div>
+                                        <div class="col-12 col-md-4">
+                                            <label>Amount</label>
+                                            <mat-form-field appearance="outline">
+                                                <input tabindex="13" matInput type="number"
+                                                    onkeydown="return ['Backspace','Tab','Delete','ArrowLeft','ArrowRight'].includes(event.code) ? true : !isNaN(Number(event.key)) && event.code!=='Space'"
+                                                    formControlName="amount">
+                                            </mat-form-field>
+                                        </div>
+                                    </div>
+                                </form>
+                                <hr *ngIf="mode == 'edit' && isFirstTime">
+                                <div *ngIf="mode == 'edit' && isFirstTime">
+                                    <button mat-flat-button color="primary" (click)="addIncome()" [disabled]="last3IncomesList.length === 3 && last3IncomeSelected == undefined">
+                                        Add Income
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </mat-card-content>
+                </mat-card>
+            </div>
+        </div>
+    </mat-card-content>
+</mat-card>
+
+<ng-container *ngIf="mode == 'edit'">
+    <app-question-footer [btnPreviousVisible]="false" [isFirstTime]="isFirstTime"
+        (action)="captureAction($event)"></app-question-footer>
+</ng-container>

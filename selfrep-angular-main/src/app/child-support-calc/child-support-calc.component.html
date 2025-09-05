@@ -1,0 +1,61 @@
+<div *ngIf="loaded" class="row clearfix">
+    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 page-padding">
+        <div class="card main-content">
+            <div class="header">
+                <h2>{{ "Child support calculator" | localize }}</h2>
+                <div class="information-box px-3 py-2 d-flex align-items-center">
+                    <i class="fa fa-info-circle mr-2 text-primary"></i>
+                    <div>{{ "The calculations are an estimate only and the court ultimately decides on income and child support based on the parties’ circumstances." | localize}}</div>
+                </div>
+            </div>
+            <div class="body table-responsive">
+                <form autocomplete="off" [formGroup]="formGroup" #settingsModal="ngForm" (ngSubmit)="save()">
+                    <mat-dialog-content class="custom-mat-dialog-content">
+                        <div class="row m-0">
+                            <ng-container *ngFor="let column of formDefinition">
+                                <div [ngClass]="column.class">
+                                    <ng-container *ngIf="column.groupLabel">
+                                        <h3>{{column.groupLabel}}</h3>
+                                    </ng-container>
+                                    <ng-container *ngFor="let info of column.controls">
+                                        <ng-container *ngIf="addControlByMode(info)">
+                                            <app-form-control [formGroup]="formGroup"
+                                                [controlInfo]="info"></app-form-control>
+                                        </ng-container>
+                                    </ng-container>
+                                </div>
+                            </ng-container>
+                        </div>
+                        <div class="row m-0">
+                            <div class="col-md-12 nopadding" *ngFor="let child of children, let i = index">
+                                <p>Child {{i + 1}}</p>
+                                <app-child [child]="child.Custody"
+                                    (custodyChanged)="onCustodyChange(child,$event)"></app-child>
+                            </div>
+                            <div class="col-md-12">
+                                <button mat-raised-button (click)="addChild()" type="button" flex="15" color="accent"
+                                    [disabled]="children.length==6">
+                                    <mat-icon>add</mat-icon>{{"Add child" | localize }}
+                                </button>
+                                <button mat-raised-button (click)="removeChild()" type="button" flex="15" color="warn"
+                                    [disabled]="children.length==1">
+                                    <mat-icon>remove</mat-icon>{{"Remove child" | localize }}
+                                </button>
+                            </div>
+                        </div>
+                        <div class="row m-0">
+                            <div class="col-md-12">
+                                <button mat-raised-button type="submit" flex="15" color="primary"
+                                    [disabled]="!formGroup.valid">{{
+                                    "Calculate" | localize }}</button>
+                            </div>
+                        </div>
+                    </mat-dialog-content>
+                </form>
+                <div *ngIf="result.length > 0" class="information-box px-3 py-1 mt-5 h5">
+                    <p id="message">{{result}}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

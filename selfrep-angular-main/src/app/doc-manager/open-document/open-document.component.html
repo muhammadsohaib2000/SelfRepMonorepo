@@ -1,0 +1,72 @@
+<div class="row clearfix">
+    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 page-padding">
+        <div class="card main-content">
+            <div class="header">
+                <h2>{{ "Documents" | localize }}</h2>                
+            </div>
+            <div class="body table-responsive">                
+                <div class="horizontal-scroll">
+                    <table class="table table-hover table-striped" [busy]="isTableLoading">
+                        <thead>
+                            <tr>
+                                <th>
+                                    <column-title name="Name" [sortField]="sortField" (clicking)="sort($event)"></column-title>
+                                </th>
+                                <th>
+                                    <column-title name="Released" [sortField]="sortField" (clicking)="sort($event)"></column-title>
+                                </th>
+                                <th>
+                                    <column-title name="Document Code" [sortField]="sortField" (clicking)="sort($event)"></column-title>
+                                </th>
+                                <th>
+                                    <column-title name="Country" [sortField]="sortField" (clicking)="sort($event)"></column-title>
+                                </th>
+                                <th>
+                                    <column-title name="Region" [sortField]="sortField" (clicking)="sort($event)"></column-title>
+                                </th>
+
+                                <th>{{ "Actions" | localize }}</th>
+                            </tr>
+                        </thead>
+                        <tbody *ngIf="!listEmpty && isGeneralInfoCompleted">
+                            <tr *ngFor="let document of (documents | paginate : {
+                                id: 'server',
+                                itemsPerPage: pageSize,
+                                currentPage: pageNumber,
+                                totalItems: totalItems })">
+                                <td>{{ document.name }} </td>
+                                <td>{{ document.released | date}}</td>
+                                <td>{{ document.documentCode }}</td>
+                                <td>{{ document.country }}</td>
+                                <td>{{ document.region }}</td>
+                                <td style="padding: 8px 0 8px 0px;">
+                                    <button mat-raised-button color="primary" (click)="openDocument(document, 'DOC')">                                        
+                                        <span>{{ "DOC" | localize }} </span>
+                                        <i class="fa fa-spin fa-spinner" *ngIf="openingDoc[document.id]"></i>
+                                    </button>                            
+                                    &nbsp;
+                                    <button mat-raised-button color="warn" (click)="openDocument(document, 'PDF')">                                        
+                                        <span>{{ "PDF" | localize }} </span>
+                                        <i class="fa fa-spin fa-spinner" *ngIf="openingPdf[document.id]"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div *ngIf="!isBusy">
+                        <div *ngIf="listEmpty || !isGeneralInfoCompleted || !isBusy" class="d-flex flex-column align-items-center mt-4">
+                            <p *ngIf="listEmpty" class="p-0 m-0 align-center">
+                                Complete your General and Address Information at least. <br> There is not document to show
+                            </p>
+                            <a *ngIf="!isGeneralInfoCompleted && !listEmpty" (click)="isReadyConfirmation()">Complete and confirm your Information to list the available documents</a>
+                        </div>
+                    </div>                    
+                </div>
+                <div class="abp-pagination-controls-wrapper" *ngIf="documents.length > pageSize">
+                    <abp-pagination-controls (pageChange)="getDataPage($event)" id="server">
+                    </abp-pagination-controls>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

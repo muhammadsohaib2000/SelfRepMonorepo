@@ -1,0 +1,162 @@
+<ng-container *ngIf="rolesLoaded && !isAdmin">
+  <mat-card>
+  <mat-card-content>
+  <mat-stepper #stepper labelPosition="bottom">
+    <!-- Step 1 -->
+    <mat-step state="info_i">
+      <ng-template matStepLabel>Welcome to MySelfRep.com</ng-template>
+      <h2><strong>Welcome to MySelfRep.com</strong></h2>
+      <p>Thank you for choosing <strong>MySelfRep</strong> as your resource for navigating your family law matter.</p>
+      <p>We’ve designed this platform to help you prepare necessary documents and find relevant information for your case. Please read these instructions carefully to get started.</p>
+      <div class="step-buttons-container">
+        <button mat-button matStepperNext>Next</button>
+      </div>    
+    </mat-step>
+
+    <!-- Step 2 -->
+    <mat-step state="info_i">
+      <ng-template matStepLabel>Free vs. Paid Users</ng-template>
+      <h2><strong>Important Note for Free vs. Paid Users</strong></h2>
+      <h4><u>Free Users:</u></h4>
+      <ul>
+      <li>You can access our <strong>Online Support</strong> and <strong>Subscription</strong> tabs.</li>
+      <li>If you wish to unlock the full features—such as filling out the Intake Form and generating your own documents—please upgrade your account in the <strong>Subscriptions</strong> tab just below your account information in the upper right-hand corner of the screen.</li>
+      <li>Access to the Free Family Law Friday’s live tutorial. <a href="https://tr.ee/4vaJAYrVGS" target="_blank" rel="noopener noreferrer">Sign up here.</a></li>
+      </ul>
+      <h4><u>Paid Users:</u></h4>
+      <ul>
+      <li>You have access to the <strong>Intake Form</strong>, <strong>My Documents</strong>, <strong>child support calculator</strong>, and all other features.</li>
+      <li><strong style="color: red;">WARNING:</strong> Once you press <strong>My Documents</strong>, your answers will be locked, and you will no longer be able to edit your Intake Form responses.</li>
+      <li><strong style="color: red;">Please review all your answers carefully before moving to the My Documents Tab.</strong></li>
+      </ul>
+      <h4><u>Subscription Users:</u></h4>
+      <ul>
+      <li>You have access to all of the above, a <strong>free lawyer consult</strong> in your area, <strong>additional custom documents</strong> that you will need during the course of your family court matter (motion forms, etc.), and <strong>Notary Public services</strong> to swear your documents electronically.</li>
+      <li>Your initial intake form does not need to be changed to access the additional forms. All of your information will be carried through to the additional forms.</li>
+      <li>When you want to set up your free consultation, or notary public services please send an email through the form online with your user name so we can verify your purchase.</li>
+      </ul>
+      <div class="step-buttons-container">
+        <button mat-button matStepperPrevious>Back</button>
+        <button mat-button matStepperNext>Next</button>
+      </div>
+    </mat-step>
+
+    <!-- Step 3 -->
+    <mat-step state="info_i">
+      <ng-template matStepLabel>A Quick Overview</ng-template>
+      <h2><strong>Getting Started</strong></h2>
+      <p>Below are brief explanations of the key sections within your MySelfRep dashboard. Each of these tabs is located in the navigation menu.</p>
+      <ol>
+        <li>
+          <strong>Dashboard/Account Pages</strong>
+          <ul>
+            <li>Your homepage and central hub on MySelfRep.com.</li>
+            <li>View a quick snapshot of your progress and any important updates or notifications.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Intake Form</strong> (Paid Users Only)
+          <ul>
+            <li>Here, you’ll provide all the necessary information about your case.</li>
+            <li>Fill this out carefully—your answers will be used to generate your legal documents.</li>
+            <li>
+              If there is an error on the page, it means that there is information that is matching the answers.
+              (EG, you have children, but you clicked off that you don’t have children), or if you are married, but did not click divorce.
+              It usually is a sign to go back to the first tab number 1 and carefully look at your answers. This is a safety net to ensure that your information is saved correctly.
+            </li>
+            <li><strong>Important:</strong> Once you click “My Documents,” you cannot make changes to your answers.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>My Documents</strong> (Paid Users Only)
+          <ul>
+            <li>After completing your Intake Form, you can generate, open, edit, and review your finalized documents here.</li>
+            <li>
+              <strong style="color: red;">Warning: Accessing “My Documents” locks your Intake Form answers and prevents further edits.</strong>
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>Online Support</strong>
+          <ul>
+            <li>If you need assistance, visit this tab to find FAQs, contact options, or live support chat (if available).</li>
+            <li><strong>Free and Paid</strong> users can access Online Support.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Support Videos</strong>
+          <ul>
+            <li>Watch step-by-step tutorials to help you navigate MySelfRep, fill out forms correctly, and understand the legal process better. The library is building as we go. Thanks for your patience as we build up the library.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Child Support Calculator</strong>
+          <ul>
+            <li>An easy-to-use tool to help estimate potential child support obligations based on your provincial guidelines and parenting arrangements.</li>
+            <li>Always verify the numbers with official sources or consult a legal professional if you have questions.</li>
+          </ul>
+        </li>
+      </ol>
+      <hr>
+      <h4><strong>Online Guide to Family Law (eBook)</strong></h4>
+      <p>We also recommend reviewing our comprehensive <a href="https://drive.google.com/file/d/19-jVLwJ0wykqk7_fzlNb8hOijW7O2KMl/view" target="_blank" rel="noopener noreferrer">Online Guide to Family Law</a> eBook, which includes:</p>
+      <ul>
+        <li>An overview of family law rules in each province/territory</li>
+        <li>Links to important court documents</li>
+        <li>Court information (locations, procedures)</li>
+        <li>Official legislation and regulations</li>
+      </ul>
+      <div class="step-buttons-container">
+        <button mat-button matStepperPrevious>Back</button>
+        <button mat-button matStepperNext>Next</button>
+      </div>
+    </mat-step>
+
+    <!-- Step 4 -->
+    <mat-step state="info_i">
+      <ng-template matStepLabel>Next Steps for Paid Users</ng-template>
+      <h2><strong>Next Steps for Paid Users</strong></h2>
+      <ol>
+        <li><strong>Review your Subscription:</strong> Ensure your payment and subscription details are up to date to maintain access to all premium features.</li>
+        <li><strong>Complete the Intake Form:</strong> Provide complete and accurate details to ensure properly generated documents. Be sure to double check your answers and click “Next” and “Save” at the end of the sections to save your work to come back to it later.</li>
+        <li><strong>Review Before Finalizing:</strong> Double-check <span style="color: red;"><strong>(No Triple check)</strong></span> your entries. Once you click <strong>My Documents</strong>, you will not be able to edit your responses, and due to the demand the support team may not be able to reset your account quickly enough for your needs.</li>
+        <li><strong>Download & Print:</strong> Download, edit your documents in WORD/Google Docs, or print your documents to review and file them according to your province’s rules.</li>
+        <li><strong>Check with your local court</strong> (links in the <a href="https://drive.google.com/file/d/19-jVLwJ0wykqk7_fzlNb8hOijW7O2KMl/view?usp=sharing" target="_blank" rel="noopener noreferrer"><strong>Family Law Guide</strong></a>) to see if they accept fax filing, email filing, paper filing in person, or using the court online filing system.</li>
+        <li><strong>Be sure to serve</strong> your documents on the other side by personal service, or email or registered mail (check the service rules in your local area). Every filing at the court needs a sworn affidavit of service.</li>
+      </ol>
+      <div class="step-buttons-container">
+        <button mat-button matStepperPrevious>Back</button>
+        <button mat-button matStepperNext>Next</button>
+      </div>
+    </mat-step>
+
+    <!-- Step 5 -->
+    <mat-step state="info_i">
+      <ng-template matStepLabel>Need Help?</ng-template>
+      <h2><strong>Need Help?</strong></h2>
+      <ul>
+        <li>Visit our <strong>Online Support</strong> tab for FAQs, user guides, and contact options.</li>
+        <li>Watch the <strong>Support Videos</strong> for detailed walkthroughs and tips.</li>
+        <li>Consult the <strong>Child Support Calculator</strong> to estimate child support obligations under your province’s guidelines.</li>
+        <li>Join the Friday Live tutorial by <a href="https://tr.ee/4vaJAYrVGS" target="_blank" rel="noopener noreferrer">clicking here</a>.</li>
+        <li>Sign up for a subscription and get your free lawyer consult by clicking <a href="mailto: service@myselfrep.com?subject=Free%20Lawyer%20consult%20for%20Subscription%20user" target="_blank" rel="noopener noreferrer"><strong>LAWYER</strong></a>.</li>
+        <li>Look at the <a href="https://drive.google.com/file/d/19-jVLwJ0wykqk7_fzlNb8hOijW7O2KMl/view?usp=sharing" target="_blank" rel="noopener noreferrer"><strong>Family Law Guide</strong></a> that we have prepared for all the provinces, find the right help, links, and resources you need for your case.</li>
+      </ul>
+      <hr>
+      <h4><strong>Disclaimer</strong></h4>
+      <p>This platform provides document automation and general legal information, but does not replace the advice of a qualified lawyer. For complex matters or personalized legal advice, consult a legal professional.</p>
+      <hr>
+      <p><strong>We’re excited to help you on your self-representation journey.</strong> If you have any questions or concerns, please don’t hesitate to use our Online Support tab or reach out to our team.</p>
+      <p><strong>Welcome again to MySelfRep</strong>—your partner in accessible family law solutions.</p>
+      <div class="step-buttons-container">
+        <button mat-button matStepperPrevious>Back</button>
+        <button mat-button (click)="stepper.reset()">Restart</button>
+      </div>
+    </mat-step>  
+    <ng-template matStepperIcon="edit">
+      <mat-icon>info_i</mat-icon>
+    </ng-template>    
+  </mat-stepper>
+</mat-card-content>
+</mat-card>
+</ng-container>

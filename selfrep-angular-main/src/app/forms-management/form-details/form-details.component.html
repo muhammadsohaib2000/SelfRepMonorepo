@@ -1,0 +1,109 @@
+<ng-container *ngIf="suGeneralInfo?.firstName?.length > 0">
+    <div>
+        <div class="font-weight-bold text-muted">
+            General
+        </div>
+        <hr class="mt-1">
+        <div class="mb-4">
+            <app-preview-general-information [data]="suGeneralInfo"></app-preview-general-information>
+        </div>
+    </div>
+</ng-container>
+<ng-container *ngIf="suAddressInfo?.currentAddress?.length > 0">
+    <div>
+        <div class="font-weight-bold text-muted">
+            Address
+        </div>
+        <hr class="mt-1">
+        <div class="mb-4">
+            <app-preview-address-information [data]="suAddressInfo"></app-preview-address-information>
+        </div>
+    </div>
+</ng-container>
+<ng-container>
+    <div class="font-weight-bold text-muted">
+        Previous spouses
+    </div>
+    <hr class="mt-1">
+    <ng-container *ngIf="suExSpouseInfo.length > 0; else NoExSpouses">
+        <div class="mb-1">
+            <ng-container *ngFor="let ex of suExSpouseInfo">
+                <div class="mb-3">
+                    <app-preview-exspouse-information [data]="ex"></app-preview-exspouse-information>
+                </div>
+            </ng-container>
+        </div>
+    </ng-container>
+    <ng-template #NoExSpouses>
+        <div class="information-box px-3 py-2 mb-4">
+            <i class="fa fa-info-circle mr-2"></i> This person doesn't have any previous marriages
+        </div>
+    </ng-template>
+</ng-container>
+<ng-container *ngIf="suRespondentInfo?.userId != undefined">
+    <div>
+        <div class="font-weight-bold text-muted">
+            Respondent
+        </div>
+        <hr class="mt-1">
+        <div class="mb-4">
+            <app-preview-respondent-info [data]="suRespondentInfo"></app-preview-respondent-info>
+        </div>
+    </div>
+</ng-container>
+<ng-container>
+    <div class="font-weight-bold text-muted">
+        Children
+    </div>
+    <hr class="mt-1">
+    <ng-container *ngIf="suChildrenInfo.length > 0; else NoChildren">
+        <div class="mb-1">
+            <ng-container *ngFor="let child of suChildrenInfo">
+                <div class="mb-3">
+                    <app-preview-children-information [data]="child"></app-preview-children-information>
+                </div>
+            </ng-container>
+        </div>
+    </ng-container>
+    <ng-template #NoChildren>
+        <div class="information-box px-3 py-2 mb-4">
+            <i class="fa fa-baby mr-2"></i> This person doesn't have any children
+        </div>
+    </ng-template>
+</ng-container>
+<ng-container *ngIf="suEmploymentInfo?.userId != undefined">
+    <div>
+        <div class="font-weight-bold text-muted">
+            Employment information
+        </div>
+        <hr class="mt-1">
+        <div class="mb-4">
+            <app-preview-employment-information [data]="suEmploymentInfo">
+            </app-preview-employment-information>
+        </div>
+    </div>
+</ng-container>
+<ng-container *ngIf="suRespondentEmploymentInfo?.userId != undefined">
+    <div>
+        <div class="font-weight-bold text-muted">
+            Respondent employment information
+        </div>
+        <hr class="mt-1">
+        <div class="mb-4">
+            <app-preview-employment-information [data]="suRespondentEmploymentInfo">
+            </app-preview-employment-information>
+        </div>
+    </div>
+</ng-container>
+<ng-container *ngIf="suPreviousInfo?.userId != undefined">
+    <div>
+        <div class="font-weight-bold text-muted">
+            Previous applications
+        </div>
+        <hr class="mt-1">
+        <div class="mb-4">
+            <app-preview-previous-information [data]="suPreviousInfo">
+            </app-preview-previous-information>
+        </div>
+    </div>
+</ng-container>

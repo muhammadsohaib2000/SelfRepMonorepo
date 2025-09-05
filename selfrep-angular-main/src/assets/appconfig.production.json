@@ -1,0 +1,19 @@
+{
+  "remoteServiceBaseUrl": "https://api.myselfrep.com",
+  "appBaseUrl": "https://app.myselfrep.com",
+  "localeMappings": [
+    {
+      "from": "pt-BR",
+      "to": "pt"
+    },
+    {
+      "from": "zh-CN",
+      "to": "zh"
+    },
+    {
+      "from": "he-IL",
+      "to": "he"
+    }
+  ],
+  "stripePublicKey": "pk_live_51Ma6ZkJbHrvIgzwGc2PTkfjHZO5OJve4E43Bnk5Genko3GFPtE01UVT01NaRU7VD6Zf0PM26vKHT2BBcPpJrWCDO00IQUW34x4"
+}

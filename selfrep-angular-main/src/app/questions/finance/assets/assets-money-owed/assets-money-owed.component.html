@@ -1,0 +1,86 @@
+<div *ngIf="mode == 'edit'" class="col-12">
+    <div class="information-box px-3 py-2 d-flex align-items-center">
+        <i class="fa fa-info-circle mr-2 text-primary"></i>
+        <div>
+            List any money that is owed to you
+        </div>
+    </div>
+</div>
+<hr>
+<div class="row mx-0 mb-3 no-gutters">
+    <div class="col-12 col-md-4">
+        <mat-card class="mr-0 mr-md-3 shadow">
+            <mat-card-content>
+                <div>
+                    <div class="font-weight-bold">
+                        Items list
+                    </div>
+                    <hr>
+                </div>
+                <ng-container *ngIf="itemsList.length > 0 && itemsList[0].details != '_'; else emptyTpl">
+                    <div *ngFor="let item of itemsList; let i = index">
+                        <app-item-money-owed-detail [data]="item" [mode]="mode" [isFirstTime]="isFirstTime"
+                            (action)="captureItemAction($event)" [selected]="itemSelected == i"></app-item-money-owed-detail>
+                    </div>
+                </ng-container>
+                <ng-template #emptyTpl>
+                    <div>
+                        Nothing to show
+                    </div>
+                </ng-template>
+
+            </mat-card-content>
+        </mat-card>
+    </div>
+    <div class="col-12 col-md-8">
+        <mat-card class="shadow" [busy]="!form">
+            <mat-card-content>
+                <div [ngStyle]="{'min-height: 300px !important' : !form}" class="d-block">
+                    <form [formGroup]="form" *ngIf="form">
+                        <form [formGroup]="form">
+                            <div class="row mx-0 justify-content-center">
+                                <div class="col-12 col-md-12">
+                                    <label>Details of debt</label>
+                                    <mat-form-field appearance="outline">
+                                        <input tabindex="1" matInput formControlName="details">
+                                    </mat-form-field>
+                                </div>
+                            </div>
+                            <div class="row mx-0 justify-content-center">
+                                <div class="col-12 col-md-4">
+                                    <label>How much was owed to you at the time of marriage?</label>
+                                    <mat-form-field appearance="outline">
+                                        <input tabindex="2" matInput type="number" formControlName="amountOwedOnMarriageDate"
+                                        onkeydown="return ['Backspace','Tab','Delete','ArrowLeft','ArrowRight'].includes(event.code) ? true : !isNaN(Number(event.key)) && event.code!=='Space'">
+                                    </mat-form-field>
+                                </div>
+                                <div class="col-12 col-md-4">
+                                    <label>How much was owed to you the date of separation?</label>
+                                    <mat-form-field appearance="outline">
+                                        <input tabindex="3" matInput type="number" formControlName="amountOwedOnValuationDate"
+                                        onkeydown="return ['Backspace','Tab','Delete','ArrowLeft','ArrowRight'].includes(event.code) ? true : !isNaN(Number(event.key)) && event.code!=='Space'">
+                                    </mat-form-field>
+                                </div>
+                                <div class="col-12 col-md-4">
+                                    <label>How much was owed to you at the present?</label>
+                                    <mat-form-field appearance="outline">
+                                        <input tabindex="4" matInput type="number" formControlName="amountOwedToday"
+                                        onkeydown="return ['Backspace','Tab','Delete','ArrowLeft','ArrowRight'].includes(event.code) ? true : !isNaN(Number(event.key)) && event.code!=='Space'">
+                                    </mat-form-field>
+                                </div>
+                            </div>
+                        </form>
+                        <hr *ngIf="mode == 'edit' && isFirstTime">
+                        <div *ngIf="mode == 'edit' && isFirstTime">
+                            <button mat-flat-button color="primary" (click)="addItem()">Add item</button>
+                        </div>
+                    </form>
+                </div>
+            </mat-card-content>
+        </mat-card>
+    </div>
+</div>
+<ng-container *ngIf="mode == 'edit'">
+    <app-question-footer [btnPreviousVisible]="true" [isFirstTime]="isFirstTime"
+        (action)="captureAction($event)"></app-question-footer>
+</ng-container>

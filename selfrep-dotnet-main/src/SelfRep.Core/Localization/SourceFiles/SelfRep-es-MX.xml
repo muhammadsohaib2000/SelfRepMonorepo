@@ -1,0 +1,850 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<localizationDictionary culture="es-MX">
+    <texts>
+        <text name="SelfRep"
+              value="SelfRep" />
+        <text name="HomePage" value="Página de inicio" />
+        <text name="About" value="Acerca de" />
+        <text name="WelcomeMessage" value="Bienvenido a WMS!" />
+
+        <text name="FormIsNotValidMessage" value="Formulario no es válido. Por favor, compruebe y corrija los errores." />
+        <text name="TenantNameCanNotBeEmpty" value="Nombre de la empresa no puede estar vacío" />
+
+        <text name="InvalidUserNameOrPassword" value="Usuario o contraseña invalido" />
+        <text name="ThereIsNoTenantDefinedWithName{0}" value="No hay empresa definida con el nombre {0}" />
+        <text name="TenantIsNotActive" value="La empresa {0} no está activa." />
+        <text name="UserDeleteWarningMessage" value="Está seguro que desea eliminar este usuario ?" />
+        <text name="RoleDeleteWarningMessage" value="Está seguro que desea eliminar este role ?" />
+        <text name="StatementDeleteWarningMessage" value="Seguro desea eliminar estos datos ?" />
+        <text name="SuccessfullyDeleted" value="Elliminado con éxito" />
+        <text name="UserIsNotActiveAndCanNotLogin" value="El usuario {0} no está activo y no puede conectarse." />
+        <text name="UserEmailIsNotConfirmedAndCanNotLogin">Your email address is not confirmed. You can not login.</text>
+        <text name="UserLockedOutMessage">The user account has been locked out. Please try again later.</text>
+
+        <text name="PleaseEnterLoginInformation" value="Por favor, introduzca la información de inicio de sesión" />
+        <text name="TenancyName" value="Nombre de la empresa" />
+        <text name="UserNameOrEmail" value="Nombre de usuario o correo electrónico" />
+        <text name="Password" value="Contraseña" />
+        <text name="ResetPassword" value="Reiniciar contraseña" />
+        <text name="UpdatePassword" value="Cambiar contraseña" />
+        <text name="RememberMe" value="Recuérdame" />
+        <text name="LogIn" value="Iniciar sesión" />
+
+        <text name="LoginFailed" value="¡Error de inicio de sesion!" />
+
+        <text name="NameSurname" value="Nombre Apellido" />
+        <text name="UserName" value="Nombre de usuario" />
+        <text name="Name" value="Nombre" />
+        <text name="Surname" value="Apellido" />
+        <text name="EmailAddress" value="Dirección de correo electrónico" />
+        <text name="GlobalSettings">Configuraciones Globales</text>
+
+        <text name="Tenants" value="Empresas" />
+        <text name="TenantDetails" value="Detalle de Empresa" />
+        <text name="TenantDeleteWarningMessage">value="Esta seguro que desea eliminar esta Empresa?" /></text>
+        <text name="SavedSuccessfully" value="Guardado correctamente" />
+        <text name="CreateNewTenant" value="Crear nueva empresa" />
+        <text name="TenancyNamePlaceholder" value="Nombre unico. No puede contener espacios" />
+        <text name="NameTenantPlaceholder" value="Un nombre largo, arbitrario y legible para el ser humano del arrendatario" />
+        <text name="AdminEmailAddress" value="Dirección de correo electrónico del administrador" />
+        <text name="Save" value="Guardar" />
+        <text name="SaveAndNew" value="Guardar y crear" />
+        <text name="Cancel" value="Cancelar" />
+        <text name="TenantName_Regex_Description" value="El nombre de la empresa debe ser de al menos 2 caracteres, empieza con una letra y continua con una letra, número, guión o un guión bajo." />
+        <text name="DefaultPasswordIs" value="La contraseña por defecto es {0}" />
+        <text name="CanBeEmptyToLoginAsHost" value="Puede estar vacía para iniciar la sesión como anfitrión." />
+        <text name="Register" value="Registro" />
+        <text name="OrLoginWith" value="o iniciar sesión con" />
+        <text name="WaitingForActivationMessage" value="Su cuenta está en espera de ser activada por el administrador del sistema." />
+        <text name="TenantSelection" value="Selección de Empresa" />
+        <text name="TenantSelection_Detail" value="Por favor seleccione una de las siguientes empresas." />
+        <text name="Logout" value="Cerrar sesión" />
+
+        <!--Required-->
+        <text name="TenancyNameRequired" value="El nombre de la empresa es obligatorio" />
+        <text name="MinLength" value="Mínimo 2 caracteres" />
+        <text name="NameRequired" value="Nombre es obligatorio" />
+        <text name="ValidEmailAdress" value="Por favor ingrese un correo válido - Ex. pat@example.com" />
+        <text name="EmailRequired" value="Correo electrónico es obligatorio" />
+        <text name="UserNameRequired" value="Nombre de usuario es obligatorio" />
+        <text name="SurnameRequired" value="Apellido es obligatorio" />
+        <text name="dueDateValid" value="Fecha Límite es obligatorio" />
+        <text name="DisplayNameRequired">Nombre Visual es obligatorio</text>
+
+        <text name="RegisterFormUserNameInvalidMessage">Por favor no entre una direccion de correo para nombre de usario.</text>
+        <text name="DatabaseConnectionString" value="Database connection string" />
+        <text name="Users" value="Usuarios" />
+        <text name="IsActive" value="Activo" />
+        <text name="FullName" value="Nombre" />
+        <text name="CreateNewUser" value="Crear nuevo usuario" />
+        <text name="Yes" value="Si" />
+        <text name="No" value="No" />
+        <text name="Optional" value="Opcional" />
+        <text name="LeaveEmptyToSwitchToHost">Dejar vacio para cambiar a host</text>
+        <text name="CurrentTenant">Tenant usado</text>
+        <text name="NotSelected">No seleccionado</text>
+        <text name="Change">Cambiar</text>
+        <text name="ChangeTenant">Cambiar Empresa</text>
+        <text name="MultiLevelMenu">Menu Multi Nivel</text>
+        <text name="Back">Atras</text>
+        <text name="SuccessfullyRegistered">Registrado satisfactoriamente</text>
+        <text name="WaitingForEmailActivation">Tu direccion de email debe ser activada</text>
+        <text name="Roles">Roles</text>
+        <text name="DisplayName">Nombre visual</text>
+        <text name="Edit">Editar</text>
+        <text name="Delete">Eliminar</text>
+        <text name="CreateNewRole">Crear nuevo role</text>
+        <text name="RoleName">Nombre</text>
+        <text name="RoleDetails">Detalles del Rol</text>
+        <text name="RolePermissions">Permisos del Rol</text>
+        <text name="CouldNotCompleteLoginOperation">No se ha podido completar la operacion de login, por favor pruebe después</text>
+        <text name="CouldNotValidateExternalUser">No se ha podido validar al usuario externo</text>
+        <text name="EditRole">Editar role</text>
+        <text name="EditTenant">Editar empresa</text>
+        <text name="EditUser">Editar usuario</text>
+        <text name="TenantIdIsNotActive{0}">TenantId {0} no está activo</text>
+        <text name="UnknownTenantId{0}">Desconocido tenantId {0}</text>
+        <text name="ThisFieldIsRequired">Este campo es requerido</text>
+        <text name="PleaseWait">Por favor espere...</text>
+        <text name="Administration">Administración</text>
+        <text name="ClearAll">Vaciar todo</text>
+        <text name="ClearOthers">Vaciar otros</text>
+        <text name="LabelOptions">Opciones de etiquetado</text>
+        <text name="Permissions">Permisos</text>
+        <text name="RoleDescription">Descripción de role</text>
+        <text name="Refresh">Actualizar</text>
+        <text name="Create">Crear</text>
+        <text name="UserDetails">Detalles de usuario</text>
+        <text name="UserRoles">Roles de usuario</text>
+        <text name="ConfirmPassword">Confirmar contraseña</text>
+        <text name="Version">Version</text>
+        <text name="On">On</text>
+        <text name="Off">Off</text>
+        <text name="AreYouSure">Está seguro?</text>
+        <text name="AreYouSureWantToDelete">Esta seguro que desea eliminar {0}?</text>
+        <text name="StartTyping">Teclee</text>
+        <text name="Skins">Skins</text>
+        <text name="Settings">Configuraciones</text>
+        <text name="Filter">Filtro</text>
+        <text name="CurrentPassword">Contraseña Actual</text>
+        <text name="NewPassword">Nueva Contraseña</text>
+        <text name="ConfirmNewPassword">Confirmar Nueva Contraseña</text>
+        <text name="ChangeImage">Sleccionar otra Imagen</text>
+        <text name="UploadImage">Subir Imagen</text>
+        <text name="UpdateUserImage">Cambiar imagen</text>
+        <text name="UpdateData" value="Actualizar Datos" />
+        <text name="UserImageSize">El archivo debe ser una imagen y debe tener menos de 1 Mb de tamaño</text>
+        <text name="Todo">Lista de Tareas</text>
+        <text name="IsCompleted">Completado</text>
+        <text name="TaskName">Nombre de Tarea</text>
+        <text name="Priority">Prioridad</text>
+        <text name="DueDate">Fecha límite</text>
+        <text name="EditTask">Editar Tarea</text>
+        <text name="TaskDetails">Detalles de Tarea</text>
+        <text name="ReminderDate">Fecha de recordatorio</text>
+        <text name="TaskDeleteWarningMessage" value="Esta seguro que desea eliminar esta Tarea?" />
+        <text name="CreateNewTask">Crear Nueva Tarea</text>
+        <text name="MarkTaskAsComplete">Marca Tarea como Completada</text>
+        <text name="MarkTaskAsCompleteWarningMessage">Esta seguro que desea marcar esta Tarea como completada?</text>
+        <text name="Tasks">Tareas</text>
+        <text name="SendingAccountVerification">Enviando correo de verificación de cuenta {0}</text>
+        <text name="SentAccountVerification">En correo de verificación ha sido enviado a {0}</text>
+        <text name="PasswordRequirements">La contraseña debe tener al menos 8 caractéres, contener minúsculas,
+            mayúsculas, números y al menos un caractére especial
+        </text>
+        <text name="PaswordsDontMatch">Contraseñas diferentes</text>
+        <text name="UserAccountActivation">Activación de Cuenta de Usuario</text>
+        <text name="ActivatedUser">Usuario {0} está Acitvado</text>
+        <text name="DeactivatedUser">Usuario {0} está Desactivado</text>        
+        <text name="ChangeApplicationSettings">Configuracion de Aplicación</text>
+        <text name="SearchWithThreeDot">Buscar...</text>
+        <text name="UsersActivation">Activación de Usuarios</text>
+        <text name="ResendConfirmationEmail">Reenviar correo de confirmación</text>
+        <text name="ForgotPassword">Se olvido de la contraseña?</text>
+        <text name="AllowFormEdit">Permitir edición del Formulario</text>
+
+        <text name="App">APLICACIÓN</text>
+        <text name="Main">MENU PRINCIPAL</text>
+        <text name="Management">ADMINISTRACIÓN</text>
+
+        <!--Payment-->
+        <text name="Payment">Informacion de Facturación</text>
+        <text name="CustomerInformation">Información de Clientes</text>
+        <text name="PaymentManagement">Administración de Pagos</text>
+        <text name="PaymentHistory">Historial de Pagos</text>
+        <text name="CardInfo">Tarjeta de Crédito</text>
+        <text name="CompleteOrder">Completar Orden</text>
+        <text name="SelectCountry">Seleccione país</text>
+        <text name="SelectYourProduct">Seleccione el producto</text>
+        <text name="SearchCustomers">Buscar clientes</text>
+        <text name="SearchTransactions">Buscar transacciones</text>
+
+        <!--Dashboard-->
+        <text name="AI_BI">Inteligencia de Negocios - IA</text>
+
+        <text name="Finance">Finanzas </text>
+        <text name="InformationTechnology">Tecnología de la información</text>
+        <text name="Marketing">Márketing</text>
+
+        <text name="Cost_per_click">Costo por clic</text>
+        <text name="Cost_per_lead">Costo por prospecto de ventas</text>
+        <text name="Performance">Rendimiento</text>
+        <text name="Hiring">Contratación </text>
+        <text name="Human_Resources">Recursos humanos</text>
+        <text name="It_Management_score_card">Cuadro de mandos</text>
+        <text name="Landing_page_conversion_rates">Tasas de conversión de la página de destino</text>
+        <text name="Profit_and_loss_financial">Ganancias y pérdidas financieras</text>
+        <text name="ProfitAndLoss">Información de Facturación </text>
+        <text name="Purchasing">Compras </text>
+        <text name="Sales">Ventas</text>
+        <text name="Total_tickets_vs_open_tickets">Total de tickets versus a tickets abiertos</text>
+        <text name="Chash_Flow_Statement_KPIs">KPI de estado de flujo de efectivo</text>
+        <text name="Performance_KPI">KPI de desempeño financiero</text>
+        <text name="Financial_Balance">Balance de finanzas</text>
+        <text name="Profit_and_loss_grid">Información de Facturación</text>
+
+        <!--Billing-->
+        <text name="Billing">Dirección de Facturación</text>
+        <text name="BillingName">Nombre</text>
+        <text name="BillingStreet">Dirección Línea 1</text>
+        <text name="BillingStreet2">Dirección Línea 2</text>
+        <text name="BillingCity">Ciudad</text>
+        <text name="BillingProvince">Provincia</text>
+        <text name="BillingCountry">País</text>
+        <text name="BillingPostal">Código Postal</text>
+        <text name="BillingEmail">Correo</text>
+        <text name="BillingPhoneNumber">Número de teléfono</text>
+        <text name="BillingRequiredMessage">Si entra alguna informacion de facturación entonces son requeridos los campos Nombre, País, Provincia and Número de teléfono.</text>
+        <text name="BillingRequiredTitle">Información de facturación requerida</text>
+
+        <text name="CardName">Nombre Completo</text>
+        <text name="CardNumber">Número de Tarjeta de Crédito</text>
+        <text name="LastFour">Ultimos 4 dígitos de tarjeta</text>
+        <text name="CreatedDate">Fecha de Creación</text>
+        <text name="Approved">Aprobado</text>
+        <text name="Amount">Monto</text>
+        <text name="TransactionId">Id Transacción</text>
+        <text name="OrderNumber">Número de Orden</text>
+        <text name="CardType">Tipo de Tarjeta</text>
+        <text name="BaseCardType">Tarjeta base</text>
+        <text name="CardSecurityCode">Código de Seguridad</text>
+        <text name="CardExpirationMonth">Mes de expiración</text>
+        <text name="CardExpirationYear">Año de expiración</text>
+        <text name="DeclineCardErrorMessage">La tarjeta ha sido Declinada</text>
+
+        <text name="ResetPasswordError">Han ocurrido errores restaurando la constraseña. Por favor, pruebe de nuevo</text>
+        <text name="PasswordRequiresNonAlphanumeric">La constraseña debe contener al menos un caracter alfanumerico. Por favor, pruebe de nuevo</text>
+        <text name="ResetPasswordSuccess">Contraseña cambiada exitosamente</text>
+        <text name="InvalidTokenforReset">Token invalido. Por favor, vaya a Forgot Password y reenvia el email a tu cuenta</text>
+
+        <!--Generic-->
+        <text name="FeatureNotImplemented">Funcionalidad no implementada</text>
+        <text name="BusinessAI">Negocios AI</text>
+        <text name="AppName">Nombre de App</text>
+        <text name="LicenceType">Tipo de licencia</text>
+        <text name="LicenceExpiration">Expiración de licencia</text>
+        <text name="CoreLogo">Logo</text>
+
+        <!--Email subject / title-->
+        <text name="WelcometoSelfRep">Bienvenido a SelfRep</text>
+        <text name="YourVerificationCode">Su código de verificación para {0}</text>
+        <text name="VerificationCode">Código de verificación</text>
+        <text name="AccountVerification">Verificación de cuenta</text>
+        <text name="PasswordRecovery">Recuperación de contraseña</text>
+        <!--Email introduction-->
+        <text name="YourUserNameIs">Su nombre de usuario es: {0}</text>
+        <!--Email body message-->
+        <text name="PleaseFollowingVerifyLink">Por favor use el siguiente link para verificar su cuenta.</text>
+        <text name="PleaseFollowingRecoveryLink">Por favor use el siguiente link para recuperar su contraseña.</text>
+        <text name="PleaseFollowingVerifyCode">Por favor use el siguiente link para confirmar su identidad.</text>
+        <!--Email action-->
+        <text name="ClickHere">Click aquí!</text>
+        <!--Email process-->
+        <text name="EmailSentSuccessfully">Correo enviado satisfactoriamente</text>
+        <text name="EmailDoesntExist">No existe un usuario con esta dirección de correo electrónico</text>
+        <text name="TimeoutException">Tiempo de respuesta agotado</text>
+        <text name="EmailSentFailed">Error inesperado al enviar el correo. Por favor, pruebe de nuevo</text>
+        <text name="EmaiLNotVerified">La dirección de email no ha sido verificada</text>
+        <text name="ConfirmEmailResultErrors">Error inesperado tratando de verificar la cuenta. Por favor, pruebe de nuevo</text>
+        <text name="ConfirmEmailResultSucceeded">Su cuenta ha sido verificada!</text>
+        <text name="ConfirmEmailResultVerificationFailed">Verificación de cuenta fallida. Por favor utiliza el link dentro del correo que enviamos a su cuenta de correo</text>
+        <text name="AlreadyConfirmedEmail">Su cuenta de correo ya ha sido verificada anteriormente, por favor chequee el acceso al sitio</text>
+        <text name="UserHasEmail">El usuario está confirmado, o hay un email en su correo</text>
+        <!--Birthdaty Email-->
+        <text name="NotifyBirthday_EmailTitle">Notificar cumpleaños de empleado(s)</text>
+        <text name="NotifyBirthday_EmailIntroText">Estas son las próximas fechas de cumpleaños de los Empleados:</text>
+        <!--Invite Email-->
+        <text name="SendInvite">Enviar invitación</text>
+        <text name="ConfirmSendInvite">¿Confirmar el envío de {0} invitaciones?</text>
+        <text name="InvitationToUser">SelfRep lo invita a unirse al nuevo portal.</text>
+
+        <!--Login-->
+        <text name="UnexpectedAuthenticateResult">Resultado de autenticación inesperado!</text>
+        <text name="InvalidCode">El código no es válido</text>
+        <text name="NotUsingTwoFactorAuthException">Lo sentimos, parece que usted no esta habilitado para usar two factor authentication</text>
+        <text name="NoPendingCodeException">Lo sentimos, parece que usted no tiene un código pendiente a verificar</text>
+
+    <text name="Modules">Modulos</text>
+    <text name="Themes">Temas</text>
+    <text name="GeneralSettings">Configuración de la Aplicación</text>
+    <text name="AddUser">Agregar Usuario</text>
+    <text name="AddTask">Agregar tarea</text>
+    <text name="AddRole">Agregar role</text>
+    <text name="Search">Buscar</text>
+    <text name="SearchTasks">Buscar tareas</text>
+    <text name="SearchUsers">Buscar usuarios</text>
+    <text name="SearchRoles">Buscar roles</text>
+
+        <text name="Authentication">Autenticación</text>
+        <text name="EnableOrDisabledTwoFactor">Habilitar/Deshabilitar Two-Factor authentication</text>
+        <text name="EnableOrDisabledSocialMedia">Habilitar/Deshabilitar Social-Media authentication</text>
+        <text name="EnabledTwoFactorMsg">Habilitado two-factor authentication</text>
+        <text name="DisabledTwoFactorMsg">Deshabilitado two-factor authentication</text>
+
+        <!--Cost per click-->
+        <text name="Clicks">Clics</text>
+        <text name="ClicksThroughtRate">Clics a traves de Rate</text>
+        <text name="CostPerClick">Costo por Clic</text>
+        <text name="Adquisitions">Adquisiciones</text>
+        <text name="CostPerAdquisitions">Costo por Adquisiciones</text>
+        <text name="CPCByChannel">CPC por Canal</text>
+        <text name="ClicksByChannel">Clics por Canal</text>
+        <text name="PaidSearch">Busqueda Pagada</text>
+        <text name="OrganicSearch">Busqueda Orgánica</text>
+        <text name="Referral">Referencia</text>
+
+        <!--Cost by lead-->
+        <text name="CostByLead">Costo por prospecto de ventas</text>
+        <text name="toTarget">Objetivo</text>
+        <text name="vsLastMonth">vs Ultimo Mes</text>
+        <text name="ThisMonth">Este Mes</text>
+        <text name="CostPerLead">Costo por prospecto de ventas</text>
+        <text name="NetIncomePerLead">Neto por prospecto de ventas</text>
+
+        <!--Landing Page Conversion Rates-->
+        <text name="LandingPageSite">Página</text>
+        <text name="Sessions">Sesiones</text>
+        <text name="ConversionRate">Tasa de Conversión</text>
+
+        <!--Performance KPI-->
+        <text name="YearToDateGrossProfitMargin">MARGEN BENEFICIO BRUTO(AÑO-FECHA)</text>
+        <text name="SalesGrowth">CRECIMIENTO DE VENTAS</text>
+        <text name="BurnRate">VELOCIDAD DE COMBUSTIÓN</text>
+        <text name="OperatingCashFlow">FLUJO DE CAJA OPERATIVO</text>
+        <text name="WorkingCapital">CAPITAL DE TRABAJO</text>
+        <text name="PerformanceKPITitle"> KPI DE DESEMPEÑO FINANCIERO</text>
+        <text name="PreviousYear">AÑO PREVIO</text>
+        <text name="GrossProfitMargin1">MARGEN BENEFICIO BRUTO(MES-FECHA)</text>
+
+        <!--CashFlow Statement-->
+        <text name="Operations">OPERACIONES</text>
+        <text name="FinancingActivities">ACTIVIDADES DE FINANCIACIÓN</text>
+        <text name="InvestingActivities">ACTIVIDADES DE INVERSIÓN</text>
+        <text name="NetIncreaseCash">AUMENTO NETO DE EFECTIVO</text>
+
+        <!--Profit and loss financial-->
+        <text name="BusinessAIFinance">Negocios AI Finanzas</text>
+        <text name="GrossProfitMargin">MARGEN BENEFICIO BRUTO</text>
+        <text name="OpexRatio">OPEX RATIO</text>
+        <text name="OperatingProfitMargin">MARGEN BENEFICIO OPERATIVO</text>
+        <text name="NetProfitMargin">BENEFICIO NETO</text>
+        <text name="IncomeStatement">RESULTADOS</text>
+        <text name="MonthToMonth">Mes a Mes</text>
+        <text name="Revenue">Ingresos</text>
+        <text name="Cogs">COGS</text>
+        <text name="GrossProfit">BENEFICIO BRUTO</text>
+        <text name="OPEX">OPEX</text>
+        <text name="FinancialOperations">Operaciones</text>
+        <text name="OtherIncome">Otros Ingresos</text>
+        <text name="OtherExpenses">Otros Gastos</text>
+        <text name="OperatingProfitEBIT">BENEFICIO OPERATIVO (EBIT)</text>
+        <text name="InterestAndTax">Intereses e Impuestos</text>
+        <text name="NetProfit">BENEFICIO NETO</text>
+        <text name="EBITTarget">EBIT Objetivo</text>
+        <text name="EarningsBeforeInterestTaxes">Beneficios antes de Intereses e Impuestos</text>
+        <text name="StatementExists">Ya existe un registro para el mes y año especificados</text>
+        <text name="Month">MONTH</text>
+        <text name="OperationsGrid">OPERACIONES</text>
+        <text name="SalesGrid">VENTAS</text>
+        <text name="MarketingGrid">MERCADO</text>
+        <text name="OtherIncomeMinusExpenses">OTROS INGRESOS - GASTOS</text>
+        <text name="PLYear">Año</text>
+        <text name="Period">Período</text>
+        <text name="YTD">Hasta la fecha</text>
+        <text name="ShowQuarters">MOSTRAR CUARTOS</text>
+        <text name="OtherIncomeGrid"> OTROS INGRESOS</text>
+        <text name="OtherExpensesGrid">OTROS GASTOS</text>
+        <text name="InterestAndTaxGrid">INTERESES E IMPUESTOS</text>
+        <text name="RevenueGrid">INGRESOS</text>
+        <text name="LastEdition">Ultima Edición</text>
+        <text name="ActionsGrid">ACCIONES</text>
+
+        <!-- Financial Balance -->
+        <text name = "AssetCASH"> EFECTIVO </text>
+        <text name = "AssetAccountReceivable">Cuentas por cobrar </text>
+        <text name = "AssetInventory"> Inventario </text>
+        <text name = "AssetPrepaidExpenses"> Gastos prepagos </text>
+        <text name = "AssetShortTeamInvestment"> Inversiones de equipo corto </text>
+        <text name = "AssetLongTermInvestment"> Inversiones a largo plazo </text>
+        <text name = "AssetPropertyPlan"> Propiedad, plan y equipo </text>
+        <text name = "AssetPropertyPlan1200"> Propiedad, plan y equipo 1,200 </text>
+        <text name = "AssetCurrentStatus"> Activos actuales </text>
+        <text name = "AssetTotalCurrent"> Activos corrientes totales </text>
+        <text name = "FixedAssetTotal"> Activos totales </text>
+        <text name = "Stage"> Nivel </text>
+        <text name = "FixedAssets">Activos fijos (a largo plazo)</text>
+
+        <!--Hiring-->
+        <text name="RecruitmentConversionRate">Tasa de Conversión de Reclutamiento</text>
+        <text name="AvgCostOfHiringBySeniorityLevel">Costo Promedio de Contratación por Nivel Senior</text>
+        <text name="RecruitingFunnel">Esquema de Reclutamiento</text>
+        <text name="Applications">Aplicaciones</text>
+        <text name="Interviews">Entrevistas</text>
+        <text name="Assets">Activos</text>
+        <text name="Hires">Contratados</text>
+        <text name="MidLevel">Nivel Medio</text>
+
+        <!--It Management Score Card-->
+        <text name="Server">Servidor</text>
+        <text name="LastDown">Ultima caida hace {0} días</text>
+        <text name="LastUp">Ultima vez activo hace {0} días</text>
+        <text name="UptimeAndDowntimeServer">Tiempo Activo y Tiempo Inactivo de Servidor {0}</text>
+        <text name="UpTime">Tiempo Activo</text>
+        <text name="DownTime">Tiempo Inactivo</text>
+        <text name="ITSupportEmployeeEnduser">Soporte empleado por cada mil usuarios en el tiempo</text>
+        <text name="CountAndPercentageUnresolvedTickets">Cantidad y porcentaje de tickets sin resolver</text>
+        <text name="DowntimeIssues">Issues de Inactividad</text>
+        <text name="Issue">Issue</text>
+        <text name="Occurrence">Ocurrencia</text>
+        <text name="AvgDowntime">Promedio Inactividad</text>
+        <text name="AvgRepairTime">Promedio Tiempo de Reparación</text>
+        <text name="CMSIssue">CMS Issue</text>
+        <text name="DNSIssues">DNS Issues</text>
+        <text name="HardwareFailure">Fallo de Hardware</text>
+        <text name="Hostprovider">Proveedor de Host</text>
+        <text name="UnsolvedTickets">Tickets sin resolver</text>
+        <text name="SolvedTickets">Tickets resueltos</text>
+        <text name="SolvedUnsolved">Resueltos/No Resueltos</text>
+        <text name="Percentage">Porcentaje</text>
+
+        <!--Performance-->
+        <text name="SampleDashboard">EJEMPLO DE DASHBOARD</text>
+        <text name="NewTasks">NUEVAS TAREAS</text>
+        <text name="NewTickets">NUEVOS TICKETS</text>
+        <text name="NewComments">NUEVOS COMMENTS</text>
+        <text name="NewVisitors">NUEVOS VISITANTES</text>
+        <text name="CPUUsage">USO DE CPU</text>
+        <text name="RealTime">TIEMPO REAL</text>
+        <text name="Today">HOY</text>
+        <text name="Yesterday">AYER</text>
+        <text name="LastWeek">SEMANA PASADA</text>
+        <text name="LastMonth">MES PASADO</text>
+        <text name="LastYear">AÑO PASADO</text>
+        <text name="LatestSocialTrends">ULTIMAS TENDENCIAS SOCIALES</text>
+        <text name="AnsweredTickets">TICKETS SOLUCIONADOS</text>
+        <text name="TaskInfos">INFORMACION DE TASKS</text>
+        <text name="BrowserUsage">USO DEL NAVEGADOR</text>
+        <text name="All">TODO</text>
+
+        <!--Purchasing-->
+        <text name="SupplierComplianceStats">ESTADÍSTICAS DE CUMPLIMIENTO DEL PROVEEDOR</text>
+        <text name="Suppliers">PROVEEDORES</text>
+        <text name="Contracted">CONTRATADO</text>
+        <text name="UnListed">NO EN LISTADO</text>
+        <text name="GoldPartner">Gold Partner</text>
+        <text name="SilverPartner">Silver Partner</text>
+        <text name="BronzePartner">Bronze Partner</text>
+        <text name="TotalSpending">Total Gastado</text>
+        <text name="Savings">Ahorros</text>
+        <text name="ForegoneSavings">Ahorro Previo</text>
+        <text name="TopSuppliersByPartnerStatus">Mayores Proveedores por Partner</text>
+        <text name="YourTrend">Tendencia</text>
+        <text name="RateOfContractComplianceBySupplierCategory">TASA DE CUMPLIMIENTO DEL CONTRATO POR CATEGORÍA DEL PROVEEDOR</text>
+        <text name="CategoryAndTopSupplier">Categoría y Mayor Proveedor</text>
+        <text name="Supplier">Proveedor</text>
+        <text name="ShareOfManageSupplierByCategory">Cuota proveedor por categoría</text>
+        <text name="AvgProcurementCycleTimeInDays">PROMEDIO TIEMPO DE CONTRATACION (EN DIAS)</text>
+        <text name="SuppliersPercent">% de Proovedores</text>
+        <text name="Category">Categoría</text>
+        <text name="OrderPlacement">Colocación</text>
+        <text name="Confirmation">Confirmación</text>
+        <text name="Delivery">Entrega</text>
+        <text name="Invoicing">Facturación</text>
+        <text name="AvgProcurementCycleSupplierClassification">PROMEDIO TIEMPO DE CONTRATACION (CLASIFICACION PROVEEDOR)</text>
+        <text name="NrOfSuppliers">Nr de Proveedores</text>
+        <text name="Short">Corto</text>
+        <text name="Medium">Medio</text>
+        <text name="Long">Largo</text>
+
+        <!--InterestAndTaxesPercent-->
+        <text name="InterestAndTaxes">Impuestos e Intereses</text>
+        <text name="EnterPercent">Introduzca el % </text>
+
+        <!--Reports-->
+        <text name="ProfitAndLossFinancialReportTitle">REPORTE DE GANACIAS Y PERDIDAS</text>
+
+        <!--About-->
+        <text name="AboutHeader">¿Qué es ISU Core?</text>
+        <text name="AboutBody">
+            ISU Core es la base para crear su aplicación de software personalizada.
+            Una solución que nos permite hacer avanzar su proyecto sin necesidad de construirlo desde cero.
+            ISU Core es la estructura principal de su aplicación de software moderna.
+        </text>
+        <text name="AboutSaveTimeMoney">AHORRA TIEMPO &amp; DINERO</text>
+        <text name="AboutSaveTimeMoney_Descrciption">Con ISU Core ahorrará tiempo y dinero, con nuestra plataforma todo en uno para crear su aplicación personalizada.</text>
+        <text name="AboutEasyToMantain">FÁCIL DE MANTENER</text>
+        <text name="AboutEasyToMantain_Descrciption">Una de las funciones principales de ISU Core es garantizar un mantenimiento simple y completo sin estrés.</text>
+        <text name="AboutSeamlessExpansion">EXPANSIÓN FLUIDA</text>
+        <text name="AboutSeamlessExpansion_Descrciption">El ISU Core es específicamente para crear un avance consistente y armonioso para su aplicación.</text>
+
+        <!--Settings-->
+        <text name="CropImage">Delimitar imagen</text>
+        <text name="ChangeLogo">Cambiar Logo</text>
+        <text name="CurrentLogo">Logo Actual</text>
+        <text name="SelectImage">Seleccionar Nueva Imagen</text>
+        <text name="EnableOrDisabledTentant">Habilitar/Deshabilitar Empresas</text>
+        <text name="EnableOrDisabledChangeLogoImage">Habilitar/Deshabilitar Cambio de Logo por Empresa</text>
+
+        <!--VerifyWithPassword-->
+        <text name="PleaseSetYourPassword">Por favor ingrese su contraseña:</text>
+
+        <!--Reports-->
+        <text name="Reports">Reportes</text>
+        <text name="GetTasksWithChangeRequest">Tareas con solicitudes de cambio</text>
+        <text name="ReportSubject">Asunto</text>
+        <text name="ReportTotalTaskTime">Tiempo total de la tarea</text>
+        <text name="ReportCreatedDate">Fecha de creación</text>
+        <text name="ReportExport">Exportar</text>
+        <text name="ReportFilterClient">Cliente</text>
+        <text name="ReportFilterProject">Proyecto</text>
+        <text name="ReportFilterStartDate">Fecha inicial</text>
+        <text name="ReportFilterEndDate">Fecha final</text>
+        <text name="ReportFilterDateRange">Fecha inicial - Fecha final</text>
+        <text name="ReportNoRecordsFound">No se han encontrado resultados</text>
+        <text name="ReportActualCostByProject">Costo actual por proyecto</text>
+        <text name="ReportFieldProject">Proyecto</text>
+        <text name="ReportFieldRole">Rol</text>
+        <text name="ReportFieldHours">Horas</text>
+        <text name="ReportFieldCost">Costo</text>
+        <text name="ReportsAdmin">Reportes Administrativos</text>
+        <text name="ReportFieldName">Nombre</text>
+        <text name="ReportFieldYear">Año</text>
+        <text name="ReportFieldVacations">Vacaciones</text>
+        <text name="ReportFieldSick">Enfermedad</text>
+        <text name="ReportEmployeeVacationsAndSick">Vacaciones y enfermedad por empleado</text>
+        <text name="ReportSummaryVacationsAndSick">Vacaciones y enfermedad resumen</text>
+        <text name="ReportFilterEmployee">Empleado</text>
+        <text name="ReportExportSuccessfully">Exportado satisfactoriamente</text>
+        <text name="ReportEmployeeAvailableVacations">Vacaciones disponibles por empleado</text>
+        <text name="ReportTotalChangeRequestTaskTime">Tiempo total de solicitud de cambio de la tarea</text>
+        <text name="ReportChangeRequest">CHANGE RQ</text>
+        <text name="ReportTotalhours">Total hrs:</text>
+        <text name="ReportHumanResourcesByProject">Recursos humanos por proyecto</text>
+        <text name="ReportTimeOffDetailedByUser">TimeOff detallado por usuario</text>
+        <text name="ReportFieldUserName">Usuario</text>
+        <text name="ReportFieldDate">Fecha</text>
+        <text name="ReportFieldTimeOffStatus">Estado de TimeOff</text>
+        <text name="ReportFieldTimeOffType">Tipo de TimeOff</text>
+        <text name="ReportFieldHoursPerDay">Horas por día</text>
+        <text name="ReportFilterAll">Todos</text>
+        <text name="ReportOfProjects">Proyectos</text>
+        <text name="ReportOfTimeOff">TimeOff</text>
+        <text name="ReportMonthsJanuary">Enero</text>
+        <text name="ReportMonthsFebruary">Febrero</text>
+        <text name="ReportMonthsMarch">Marzo</text>
+        <text name="ReportMonthsApril">Abril</text>
+        <text name="ReportMonthsMay">Mayo</text>
+        <text name="ReportMonthsJune">Junio</text>
+        <text name="ReportMonthsJuly">Julio</text>
+        <text name="ReportMonthsAugust">Agosto</text>
+        <text name="ReportMonthsSeptember">Septiembre</text>
+        <text name="ReportMonthsOctober">Octubre</text>
+        <text name="ReportMonthsNovember">Noviembre</text>
+        <text name="ReportMonthsDecember">Diciembre</text>
+        <text name="ReportTurnoverRate">Tasa de rotación</text>
+        <text name="ReportHiring">Contratación</text>
+        <text name="ReportContractTermination">Finalización de contrato</text>
+        <text name="ReportCurrentEmployee">Empleado actual</text>
+        <text name="ReportPersonalTurnoverRate">Tasa de rotación personal</text>
+        <text name="ReportsProjects">Reportes de Proyectos</text>
+        <text name="ReportsTimeOffs">Reportes de TimeOff</text>
+        <text name="ReportsHumanResources">Reportes de Recursos Humanos</text>
+        <text name="ReportsTotalYear">Total del año</text>
+        <text name="ReportsAverage">Promedio</text>
+              
+
+        <!--BackgroundWorker-->
+        <text name="HangfireDashboard">Hangfire Dashboard</text>
+        <text name="BackgroundJobs">BackgroundJobs</text>
+        <text name="ApiClient">ApiClient</text>
+        <text name="RecurrentJobs">Recurrent Jobs</text>
+        <text name="NotifyBirthdayTime">From Monday to Friday, notify birthday time. (format: HH:MM, 24hrs, UTC)</text>
+        <text name="NotifyToBirthday">Notify birthdays to the following roles: (comma separated)</text>
+
+        <!--Import-->
+        <text name="Import">Importar</text>
+        <text name="ImportEmployees">Importar empleados</text>
+        <text name="ImportOperationType">Tipo de operación</text>
+        <text name="ImportISUnifiedCode">Código ISUnified</text>
+        <text name="ImportFirstName">Nombre</text>
+        <text name="ImportLastName">Apellidos</text>
+        <text name="ImportEmail">Email</text>
+        <text name="ImportSuccessfully">Importado satisfactoriamente</text>
+        <text name="ImportAddress">Dirección</text>
+        <text name="ImportPhoneNumber">Teléfono</text>
+        <text name="ImportDescription">Descripción</text>
+        <text name="ImportClientISUnifiedCode">Código ISUnified del Cliente</text>
+        <text name="ImportClients">Importar clientes</text>
+        <text name="ImportProjects">Importar proyectos</text>
+        <text name="ImportName">Nombre</text>        
+        <text name="ProjectName">Nombre del proyecto</text>
+        <text name="EmployeeName">Nombre del empleado</text>
+        <text name="ProjectRoleName">Rol en el proyecto</text>
+        <text name="ImportEmployeesToProjects">Importar empleados a los proyectos</text>
+        <text name="ImportInactiveEmployees">Importar empleados inactivos</text>
+        <text name="ImportAutoImport">Auto-Importar</text>
+        <text name="AutoImportMon">Lun</text>
+        <text name="AutoImportTue">Mar</text>
+        <text name="AutoImportWed">Mie</text>
+        <text name="AutoImportThu">Jue</text>
+        <text name="AutoImportFri">Vie</text>
+        <text name="AutoImportSat">Sab</text>
+        <text name="AutoImportSun">Dom</text>
+        <text name="AutoImportWeekdays">Días de la semana</text>
+        <text name="AutoImportHours">UTC Hora del día</text>
+        <text name="AutoImportLastImport">Última vez sincronizado:</text>
+        <text name="AutoImportActive">Habilitar sincronización automática</text>
+        <text name="AutoImportAction">Guardar cambios</text>
+
+        <!--EmployeeForm-->
+        <text name="CreateNewEmployee">Crear nuevo empleado</text>
+        <text name="EditEmployee">Editar empleado</text>
+        <text name="PersonalInformation">Info Personal</text>
+        <text name="ContactInformation">Info Contacto</text>
+        <text name="EmployeeInformation">Info Empleado</text>
+        <text name="AddressInformation">Info Dirección</text>
+
+        <!--Contact-->
+        <text name="PersonalEmailAddress">Email personal</text>
+        <text name="SocialMedia">Social Media</text>
+        <text name="ContactType">Tipo de contacto</text>
+        <text name="Phone">Teléfono</text>
+        <text name="Comments">Comantarios</text>
+
+        <!--Employee-->
+        <text name="EmployeesManager">Administrador de Empleados</text>
+        <text name="EmployeesDetail">Detalle de Empleado</text>
+        <text name="SelectEmployee">Seleccionar Empleado</text>
+        <text name="ISUnifiedCode">ISUnifiedCode</text>
+        <text name="WorkEmailAddress">Email trabajo</text>
+        <text name="Position">Puesto</text>
+        <text name="VacationsAvailableDays">Días disponibles de Vacaciones</text>
+        <text name="CurrentProjects">Proyectos actuales</text>
+        <text name="PreviousProjects">Proyectos anteriores</text>
+        <text name="Birthdate">Fecha nacimiento</text>
+        <text name="MaritalStatus">Estado civil</text>
+        <text name="Childrens">Número de hijos</text>
+        <text name="CovidVaccines">Número de Vacunas Covid</text>
+        <text name="HiredDate">Fecha de contatación</text>
+        <text name="WorkingHoursPerDay">Horas trabajadas por día</text>
+
+        <!--Address-->
+        <text name="Address">Dirección</text>
+        <text name="Address2">Dirección2</text>
+        <text name="Province">Provincia</text>
+        <text name="Country">País</text>
+        <text name="City">Ciudad</text>
+        <text name="Geolocation">Geolocación</text>
+        <text name="PostalCode">Código Postal</text>
+        <text name="TimeZone">Zona horaria</text>
+        
+        <!--Payment-->
+        <text name="Cash">Efectivo</text>
+        <text name="Cheque">Cheque</text>
+        <text name="BankTransfers">Transferencia Bancaria</text>
+        <text name="CreatePayment">Añadir Pago</text>
+        <text name="PaymentDate">Fecha de Pago</text>
+        <text name="PaymentDetail">Añadir Extras</text>
+        <text name="PaymentMethod">Método de Pago</text>
+        <text name="Payments">Pagos</text>
+        <text name="CostxHour">Costo por Hora</text>
+        <text name="Bonus">Bono</text>
+        <text name="Internet">Internet</text>
+        <text name="Fee">Fee</text>
+        <text name="Other">Otros</text>
+        <text name="OtherDescription">Descripción de Otros</text>
+        <text name="totalWorkxHour">Total de Trabajo por Hora</text>
+
+        <text name="BankingInfo">Información Bancaria</text>
+        <text name="EditPayment">Editar Pago</text>
+        <text name="CreateNewPayment">Crear Nuevo Pago</text>
+        <text name="PaymentInformation">Información de Pago</text>
+        <text name="PaymentDeleteWarningMessage">"¿Está seguro de querer eliminar este pago?"</text>
+
+        <!--Actions-->
+        <text name="Actions">Acciones</text>
+        <text name="ActionDate">Fecha de la Acción</text>
+        <text name="ContractTermination">Terminación de Contrato</text>
+        <text name="InternalPromotion">Promoción Interna</text>
+        <text name="NewSchedule">Nueva Agenda</text>
+        <text name="NewContractType">Nuevo Tipo de Contrato</text>
+        <text name="VacationsDays">Días disponibles de Vacaciones</text>
+        <text name="SalaryIncrease">Aumento de Salario</text>
+        <text name="ActionDescription">Descripción de la Acción</text>
+        <text name="Salary">Salario</text>
+        <text name="Currency">Divisa</text>
+        <text name="CAD">CAD</text>
+        <text name="USD">USD</text>
+        <text name="WorkingHoursxDay">Horas Trabajadas por Día</text>
+        <text name="ActionType">Tipo de Acción</text>
+        <text name="EditAction">Editar Acción</text>
+        <text name="CreateAction">Añadir Acción</text>
+        <text name="CreateNewAction">Crear Nueva Acción</text>
+        <text name="ActionInformation">Información sobre la nueva acción</text>
+        <text name="ActionDeleteWarningMessage">¿Está seguro que desea borrar esta acción?</text>
+
+        <!--HumanResources-->
+        <text name="HumanResources">Human Resources</text>
+        <text name="HumanResourceInformation">Human Resource Info</text>
+        <text name="CreateNewHumanResource">Create New Human Resource</text>
+        <text name="EditHumanResource">Edit Human Resource</text>
+        <text name="ProjectEmployees">Project Employees</text>
+        <text name="EmployeeProjectDeleteWarningMessage">Esta seguro que quiere borrar este empleado del proyecto ?</text>
+        <text name="HoursChangeRequest">Hours Change Request</text>
+        
+        <!--TechnicalResources-->
+        <text name="TechnicalResources">Technical Resources</text>
+        <text name="Resources">Resources</text>
+        <text name="ResourcesInformation">Resources Info</text>
+        <text name="ResourceInformation">Resource Info</text>
+        <text name="CreateNewResource">Create New Resource</text>
+        <text name="EditResource">Edit Resource</text>
+        <text name="HourChangeRequestCost">Hours Change Request Cost</text>
+        <text name="HoursEstimated">Hours Estimated</text>
+        <text name="TotalConsumedHours">Total consumed hours</text>
+        <text name="HourCost">Cost x Hour</text>
+
+        <!--Projects-->
+        <text name="Projects">Proyectos</text>
+        <text name="EditProject">Editar proyecto</text>
+        <text name="CreateNewProject">Crear nuevo proyecto</text>
+        <text name="ProjectInformation">Info Proyecto</text>
+        <text name="StartDate">Fecha Inicio</text>
+        <text name="EndDate">Fecha Final</text>
+        <text name="ProjectDeleteWarningMessage">Esta seguro que quiere borrar este proyecto?</text>
+        <text name="EstimatedCost">Costo Estimado</text>
+        <text name="ActualCost">Costo actual</text>
+        <text name="ChangeRequestCost">Costos por cambios</text>
+        <text name="LastCalculatedCostDate">Última fecha de cálculo de costos</text>
+        <text name="DataSouce">Base de datos</text>
+        <text name="ConnectionString">Cadena de conexión</text>
+        <text name="CalculateEstimatedCost">Estimar costo</text>
+
+        <!--Skills-->
+        <text name="SkillsManager">Administrador de Competencias</text>
+        <text name="Subcategory">Subcategoría</text>
+        <text name="Skills">Competencias</text>
+        <text name="SkillAnalysis">Análisis de Competencias</text>
+        <text name="Skill">Competencia</text>
+        <text name="Description">Descripción</text>
+        <text name="EditSkills">Editar Competencia</text>
+        <text name="CreateNewSkils">Crear Nueva Competencia</text>
+        <text name="SkillsSubcategory">Subcategoría de Competencias</text>
+        <text name="SkillsCategory">Categoría de Competencias</text>
+        <text name="SkillTitle">Titulo de Competencia</text>
+        <text name="SkillDetail">Detalle de Competencia</text>
+        <text name="SubcategoryTitle">Subcategoría</text>
+        <text name="EditSkillSubcategory">Editar Subcategoría</text>
+        <text name="CreateNewSkillSubcategory">Crear Nueva Subcategoría de Competencia</text>
+        <text name="SkillSubcategoryDetail">Detalle de Subcategoría</text>
+        <text name="SkillSubcategoryDeleteWarningMessage">Esta seguro que quiere borrar esta Subcategoría?</text>
+        <text name="CategoryTitle">Competencia</text>
+        <text name="SkillCategoryManager">Administrador de Categorias de Competencias</text>
+        <text name="SkillCategoryDeleteWarningMessage">Esta seguro que quiere borrar esta Categoria?</text>
+        <text name="SkillCategory">Categoría de Competencia</text>
+        <text name="EditSkillCategory">Editar Categoría</text>
+        <text name="CreateNewSkillCategory">Crear Nueva Categoría de Competencia</text>
+        <text name="SkillCategoryDetail">Detalle de Categoría</text>
+        <text name="SkillDeleteWarningMessage">Esta seguro que quiere borrar esta Competencia?</text>
+        <text name="ImproveSkill">Mejorar competencia</text>
+        <text name="SkillLevel0">Puede que sepa lo que significa la abreviatura, pero no sabe nada más.</text>
+        <text name="SkillLevel1">Conocimientos teóricos: has leído materiales, pero no tienes experiencia práctica.</text>
+        <text name="SkillLevel2">Conocimientos teóricos y algo de experiencia práctica: autopráctica o pequeño proyecto.</text>
+        <text name="SkillLevel3">Uno o dos proyectos, como mínimo, en los que se haya aplicado ampliamente la tecnología.</text>
+        <text name="SkillLevel4">Gran experiencia sobre el terreno: puede enseñar a otros miembros del equipo sobre el terreno.</text>
+        <text name="SkillLevel5">Experiencia muy fuerte en el campo - Gurú, Maestro o Dios (uno de estos es suficiente).</text>
+        <text name="LevelA1">
+            Primaria: Puedo comprender información sencilla en textos y audio/vídeo que se centran en
+            temas conocidos.
+        </text>
+        <text name="LevelA2">
+            Intermedio: Puedo comprender textos sencillos sobre temas conocidos y empiezo a ser
+            ser capaz de expresarme con claridad.
+        </text>
+        <text name="LevelB1">
+            Intermedio: Puedo comprender textos sencillos sobre temas conocidos y empiezo a ser
+            ser capaz de expresarme con claridad.
+        </text>
+        <text name="LevelB2">
+            Intermedio alto: Soy capaz de comprender las ideas principales de textos y vídeos sobre una serie de
+            temas. Puedo expresar mis ideas con claridad.
+        </text>
+        <text name="LevelC1">
+            Avanzado: Comprendo una amplia gama de lenguaje en una variedad de contextos, incluyendo
+            temas desconocidos, y puedo comunicar bien mis ideas.
+        </text>
+        <text name="LevelC2">
+            Avanzado: Comprendo una amplia gama de lenguaje en una variedad de contextos, incluyendo
+            temas desconocidos, y puedo comunicar bien mis ideas.
+        </text>
+        <text name="SkillsWizard">Formulario de Competencias</text>
+        <text name="SkillsAnalysis">Analisis de Competencias</text>
+        <text name="SubitemsDeleteWarning">Este elemento tiene subitems.</text>
+        <text name="SkillSubItemDeleteWarning">Esta Competencia posee Empleados relacionados</text>
+        <text name="SaveOrder">Guardar Orden</text>
+        <text name="OrderSavedSuccessfully">Orden Guardado satisfactoriamente</text>
+        
+        <!-- Stripe Payments-->
+        <text name="PaymentProfiles">Perfiles de pago</text>
+        <text name="PaymentProfilesName">Nombre</text>
+        <text name="PaymentProfilesCardBrand">Marca</text>
+        <text name="PaymentProfilesCardLast4">Número de tarjeta</text>
+        <text name="PaymentProfilesCardCountry">País</text>
+        <text name="PaymentProfilesEdit">Editar Perfil de pago</text>
+        <text name="PaymentProfilesCreate">Crear Perfil de pago</text>
+        <text name="PaymentProfile">Perfil de pago</text>
+        <text name="PaymentProfilesCardNumber">Número de tarjeta</text>
+        <text name="PaymentProfilesExpirationYear">Año de expiración</text>
+        <text name="PaymentProfilesExpirationMonth">Mes de expiración</text>
+        <text name="PaymentProfilesCvc">Cvc</text>
+
+        <!-- Stripe Payments Subscription-->
+        <text name="PaymentSubscription">Suscripción de pago</text>
+        <text name="PaymentSubscriptionSelect">Selección del plan</text>
+        <text name="PaymentFreePlan">Plan Gratis</text>
+        <text name="PaymentPlanDescription">Descripción de ejemplo</text>
+        <text name="PaymentFree">Gratis</text>
+        <text name="PaymentMonthlyPlan">Plan Mensual</text>
+        <text name="PaymentYearlyPlan">Plan Anual</text>
+        <text name="PaymentSubscriptionNext">Siguiente</text>
+        <text name="PaymentSubscriptionCardDetails">Detalles de la tarjeta</text>
+        <text name="PaymentSubscriptionBack">Atrás</text>
+        <text name="PaymentSubscriptionConfirm">Confirmar</text>
+        <text name="PaymentSubscriptionSuccess">Subscripción Exitosa</text>
+        <text name="PaymentSubscriptionError">Subscripción Fallida</text>
+        <text name="PaymentSubscriptionAmonth">Al mes</text>
+        <text name="PaymentSubscriptionTotalToPay">Total a pagar</text>
+
+        <!-- Stripe Payments Register-->
+        <text name="PaymentRegisterConfirm">Confirmar</text>
+        <text name="PaymentRegisterSuccess">Registro Exitoso</text>
+        <text name="PaymentRegisterError">Registro Fallido</text>
+        <text name="PaymentRegisterDescription">Descripción para el registro</text>
+        <text name="PaymentRegister">Registrar</text>
+        <text name="IsRequired">Es requerido</text>
+
+        <!-- Courts -->
+        <text name="ManagementJudicialCourts">Gestion de las cortes judiciales</text>
+    </texts>
+</localizationDictionary>
+

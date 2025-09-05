@@ -1,0 +1,81 @@
+<div class="h5 mb-0">
+    What are your total transportation costs?
+</div>
+<hr>
+<div class="row mx-0 mb-3 no-gutters">
+    <div *ngIf="mode == 'edit'" class="col-12">
+        <div class="information-box px-3 py-2 d-flex align-items-center">
+            <i class="fa fa-info-circle mr-2 text-primary"></i>
+            <div>
+                Add the Transportation expenses like Public transit, taxis, Gas and oil, Car insurance and license, Repairs and maintenance, Parking, Car Loan or Lease Payments, etc. and click <b>Next</b>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-md-4">
+        <mat-card class="mr-0 mr-md-3 shadow">
+            <mat-card-content>
+                <div>
+                    <div class="font-weight-bold">
+                        Transportation Expenses list
+                    </div>
+                    <hr>
+                </div>
+                <ng-container *ngIf="transportationList.length > 0 && transportationList[0].expense != '_'; else emptyTpl">
+                    <div *ngFor="let transportation of transportationList; let i = index">
+                        <app-item-transportation [data]="transportation" [mode]="mode" [isFirstTime]="isFirstTime"
+                                            (action)="captureItemAction($event)" [selected]="elementSelected == i"></app-item-transportation>
+                    </div>
+                </ng-container>
+                <ng-template #emptyTpl>
+                    <div>
+                        Nothing to show
+                    </div>
+                </ng-template>
+
+            </mat-card-content>
+        </mat-card>
+    </div>
+    <div class="col-12 col-md-8">
+        <mat-card class="shadow" [busy]="!transportationForm">
+            <mat-card-content>
+                <div [ngStyle]="{'min-height: 300px !important' : !transportationForm}" class="d-block">
+                    <form [formGroup]="transportationForm" *ngIf="transportationForm">                        
+                        <div class="row mx-0">
+                            <div class="col-12 col-md-6">
+                                <label>Expense</label>
+                                <mat-form-field appearance="outline">
+                                    <input
+                                        matInput
+                                        formControlName="expense"
+                                        tabindex="6"                                        
+                                        [matAutocomplete]="transportationExpensesOptionsAutocomplete"
+                                    />
+                                    <mat-autocomplete #transportationExpensesOptionsAutocomplete="matAutocomplete">
+                                    <mat-option *ngFor="let option of transportationExpensesOptions" [value]="option">
+                                        {{option}}
+                                    </mat-option>
+                                    </mat-autocomplete>
+                                </mat-form-field>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <label>Amount</label>
+                                <mat-form-field appearance="outline">
+                                    <input tabindex="7" matInput formControlName="value">
+                                </mat-form-field>
+                            </div>                           
+                            
+                        </div>
+                        <hr *ngIf="mode == 'edit' && isFirstTime">
+                        <div *ngIf="mode == 'edit' && isFirstTime">
+                            <button mat-flat-button color="primary" (click)="addExpense()">Add Transportation Expense</button>
+                        </div>
+                    </form>
+                </div>
+            </mat-card-content>           
+        </mat-card>
+    </div>
+</div>
+<ng-container *ngIf="mode == 'edit'">
+    <app-question-footer [btnPreviousVisible]="true" [isFirstTime]="isFirstTime"
+                         (action)="captureAction($event)"></app-question-footer>
+</ng-container>

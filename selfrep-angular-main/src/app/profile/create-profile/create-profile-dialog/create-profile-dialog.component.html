@@ -1,0 +1,62 @@
+<form autocomplete="off" #createProfileModal="ngForm" (ngSubmit)="save()">
+    <h1 mat-dialog-title>{{ "CreateNewProfile" | localize }}</h1>
+    <div mat-dialog-content class="custom-mat-dialog-content" cdkDrag cdkDragRootElement=".cdk-overlay-pane">
+        <mat-tab-group>
+            <mat-tab [label]="'ProfileDetails' | localize">
+                <br />
+                <div class="row m-0">
+                    <div class="col-md-6">
+                        <mat-form-field>
+                            <input matInput name="firstname" [placeholder]="'Firstname' | localize" [(ngModel)]="profile.firstname" type="text" required minlength="2" maxlength="32" tabindex="1" #firstnameValid="ngModel" [pattern]="namePattern" />
+                            <mat-error *ngIf="firstnameValid.hasError('required')">{{ "FirstnameRequired" | localize }}</mat-error>
+                        </mat-form-field>
+                    </div>
+                    <div class="col-md-6">
+                        <mat-form-field>
+                            <input matInput name="lastname" [placeholder]="'Lastname' | localize" [(ngModel)]="profile.lastname" type="text" required minlength="2" maxlength="32" tabindex="1" #lastnameValid="ngModel" [pattern]="namePattern" />
+                            <mat-error *ngIf="lastnameValid.hasError('required')">{{ "LastnameRequired" | localize }}</mat-error>
+                        </mat-form-field>
+                    </div>
+                    <div class="col-md-12">
+                        <mat-form-field>
+                            <input matInput name="address" [placeholder]="'Address' | localize" [(ngModel)]="profile.address" type="text" required minlength="2" maxlength="50" tabindex="1" #addressValid="ngModel" />
+                            <mat-error *ngIf="addressValid.hasError('required')">{{ "AddressRequired" | localize }}</mat-error>
+                        </mat-form-field>
+                    </div>
+                    <div class="col-md-6">
+                        <mat-form-field>
+                            <input matInput name="phone" [placeholder]="'Phone Number' | localize" [(ngModel)]="profile.phone" type="phone" required minlength="10" maxlength="15" tabindex="1" #phoneValid="ngModel" [pattern]="phonePattern" />
+                            <mat-error *ngIf="phoneValid.hasError('required')">{{ "PhoneRequired" | localize }}</mat-error>
+                        </mat-form-field>
+                    </div>
+                    <div class="col-md-6">
+                        <mat-form-field>
+                            <input matInput name="mobile" [placeholder]="'Mobile' | localize" [(ngModel)]="profile.mobile" type="phone" required minlength="10" maxlength="15" tabindex="1" #mobileValid="ngModel" [pattern]="phonePattern" />
+                            <mat-error *ngIf="mobileValid.hasError('required')">{{ "MobileRequired" | localize }}</mat-error>
+                        </mat-form-field>
+                    </div>
+                    <div class="col-md-12">
+                        <mat-form-field>
+                            <input matInput name="email" [placeholder]="'Email' | localize" [(ngModel)]="profile.email" type="email" required minlength="10" maxlength="50" tabindex="1" #emailValid="ngModel" [pattern]="emailPattern" />
+                            <mat-error *ngIf="emailValid.hasError('invalid')">
+                                {{ "ValidEmailAddress" | localize }}
+                            </mat-error>
+                            <mat-error *ngIf="emailValid.hasError('required')">
+                                {{ "EmailRequired" | localize }}
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+                </div>
+            </mat-tab>
+        </mat-tab-group>
+    </div>
+    <div mat-dialog-actions align="end" class="buttons-padding">
+        <button mat-button type="button" [disabled]="saving" (click)="close(false)">
+            {{ "Cancel" | localize }}
+        </button>
+        <button mat-flat-button type="submit" flex="15" color="primary" [disabled]="!createProfileModal.form.valid || saving">
+            {{ "Save" | localize }}
+            <i class="fa fa-spin fa-spinner" *ngIf="saving"></i>
+        </button>
+    </div>
+</form>

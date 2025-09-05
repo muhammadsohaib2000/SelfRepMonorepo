@@ -1,0 +1,133 @@
+<mat-card>
+    <div class="information-box px-3 py-2" *ngIf="data.isCurrentSpouse">
+        <i class="fa fa-info-circle mr-2"></i> The person is <b>married</b> to the person on the other side of this process
+    </div>
+    <div class="information-box px-3 py-2 mb-3" *ngIf="!data.isCurrentSpouse">
+        <i class="fa fa-warning mr-2"></i> The person is <b>not married</b> to the person on the other side of this process
+    </div>
+    <ng-container *ngIf="data.isCurrentSpouse">
+        <div class="row mb-1 mt-3">
+            <div class="col-12 col-lg-6">
+                <div class="row mb-1">
+                    <div class="col-12 col-md-6 font-weight-bold">
+                        Full name:
+                    </div>
+                    <div class="col-12 col-md-6 text-right">
+                        {{data.spouseName}}
+                    </div>
+                </div>
+                <div class="row mb-1">
+                    <div class="col-12 col-md-6 font-weight-bold">
+                        Birth date:
+                    </div>
+                    <div class="col-12 col-md-6 text-right">
+                        {{data.birthDate.format('MMMM DD, YYYY')}}
+                    </div>
+                </div>
+                <div class="row mb-1 mb-3">
+                    <div class="col-12 col-md-6 font-weight-bold">
+                        Birth place:
+                    </div>
+                    <div class="col-12 col-md-6 text-right">
+                        {{data.birthPlace}}
+                    </div>
+                </div>
+                <div class="row mb-1">
+                    <div class="col-12 col-md-6 font-weight-bold">
+                        Current address:
+                    </div>
+                    <div class="col-12 col-md-6 text-right">
+                        {{data.currentAddress}}
+                    </div>
+                </div>
+                <div class="row mb-1 justify-content-md-between mb-3">
+                    <div class="col-12 col-md-auto font-weight-bold">
+                        Time living in address:
+                    </div>
+                    <div class="col-12 col-md-auto text-right">
+                        {{data.timeLivingInAddress}}
+                    </div>
+                </div>
+                <div class="row mb-1">
+                    <div class="col-12 col-md-6 font-weight-bold">
+                        Phone number:
+                    </div>
+                    <div class="col-12 col-md-6 text-right">
+                        {{data.phoneNumber}}
+                    </div>
+                </div>
+                <div class="row mb-1">
+                    <div class="col-12 col-md-6 font-weight-bold">
+                        Cell phone number:
+                    </div>
+                    <div class="col-12 col-md-6 text-right">
+                        {{data.cellPhoneNumber}}
+                    </div>
+                </div>
+                <div class="row mb-1 justify-content-md-between">
+                    <div class="col-12 col-md-auto font-weight-bold">
+                        Email address:
+                    </div>
+                    <div class="col-12 col-md-auto text-right">
+                        {{data.emailAddress}}
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-lg-6">
+                <div class="row mb-1 justify-content-md-between">
+                    <div class="col-12 col-md-auto font-weight-bold">
+                        They married before:
+                    </div>
+                    <div class="col-12 col-md-auto text-right">
+                        {{data.werePreviouslyMarried ? 'Yes' : 'No'}}
+                    </div>
+                </div>
+                <ng-container *ngIf="data.werePreviouslyMarried">
+                    <div class="row mb-1 justify-content-md-between">
+                        <div class="col-12 col-md-auto font-weight-bold">
+                            They divorced before:
+                        </div>
+                        <div class="col-12 col-md-auto text-right">
+                            {{data.werePreviouslyDivorced ? 'Yes' : 'No'}}
+                        </div>
+                    </div>
+                    <div class="row mb-1" *ngIf="data.werePreviouslyDivorced">
+                        <div class="col-12 col-md-6 font-weight-bold">
+                            Divorce city:
+                        </div>
+                        <div class="col-12 col-md-6 text-right">
+                            {{data.previousDivorceOrderCity}}
+                        </div>
+                    </div>
+                </ng-container>
+                <div class="row mb-1 justify-content-md-between mt-3">
+                    <div class="col-12 col-md-auto font-weight-bold">
+                        You married before:
+                    </div>
+                    <div class="col-12 col-md-auto text-right">
+                        {{data.wereYouPreviouslyMarried ? 'Yes' : 'No'}}
+                    </div>
+                </div>
+                <ng-container *ngIf="data.wereYouPreviouslyMarried">
+                    <div class="row mb-1 justify-content-md-between">
+                        <div class="col-12 col-md-auto font-weight-bold">
+                            You divorced before:
+                        </div>
+                        <div class="col-12 col-md-auto text-right">
+                            {{data.wereYouPreviouslyDivorced}}
+                        </div>
+                    </div>
+                    <div class="row mb-1" *ngIf="data.wereYouPreviouslyDivorced">
+                        <div class="col-12 col-md-6 font-weight-bold">
+                            Divorce city:
+                        </div>
+                        <div class="col-12 col-md-6 text-right">
+                            {{data.previousDivorceOrderCity}}
+                        </div>
+                    </div>
+                </ng-container>
+            </div>
+        </div>
+    </ng-container>
+
+</mat-card>

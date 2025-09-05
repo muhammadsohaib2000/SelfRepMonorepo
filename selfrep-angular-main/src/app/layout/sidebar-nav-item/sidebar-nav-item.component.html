@@ -1,0 +1,21 @@
+<div class="mat-list-item-group my-1" [ngClass]="levelClass">
+    <mat-list-item *ngIf="showMenuItem(menuItem)"
+                   [ngClass]="{'active' : isActive}"
+                   (click)="onMenuItemSelected(menuItem)"
+                   class="d-flex align-items-center justify-content-between">
+        <div class="d-flex align-items-center">
+            <mat-icon class="mr-2">{{menuItem.icon}}</mat-icon>
+            <span>{{menuItem.name}}</span>
+        </div>
+
+        <button mat-icon-button *ngIf="isParent" class="menu-button-action">
+            <mat-icon svgIcon="expand_more" class="menu-button-icon" [ngClass]="{'rotated' : isExpanded}"></mat-icon>
+        </button>
+    </mat-list-item>
+    <ng-container *ngIf="isParent && isExpanded">
+        <div class="submenu" [ngClass]="{'expanded' : isExpanded}">
+            <app-sidebar-nav-item *ngFor="let subMenuItem of menuItem.items; let subIndex=index"
+                                  [menuItem]="subMenuItem" [deep]="deep + 1" [index]="subIndex"></app-sidebar-nav-item>
+        </div>
+    </ng-container>
+</div>

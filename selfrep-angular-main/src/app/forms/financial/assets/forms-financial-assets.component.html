@@ -1,0 +1,40 @@
+<mat-stepper #formStepper labelPosition="bottom" orientation="horizontal" class="bg-transparent">
+    <mat-step #GeneralStep [stepControl]="generalStepControl">
+        <ng-template matStepLabel>Assets in and out of Ontario</ng-template>
+        <app-assets-inout-ontario [mode]="editMode" (action)="captureSubFormAction($event)">
+        </app-assets-inout-ontario>
+    </mat-step>
+    <mat-step #GeneralStep [stepControl]="generalStepControl">
+        <ng-template matStepLabel>Land</ng-template>
+        <app-assets-land [mode]="editMode" (action)="captureSubFormAction($event)">
+        </app-assets-land>
+    </mat-step>
+    <mat-step #GeneralStep [stepControl]="generalStepControl">
+        <ng-template matStepLabel>Household and Vehicles</ng-template>
+        <app-assets-household-and-vehicles [mode]="editMode" (action)="captureSubFormAction($event)">
+        </app-assets-household-and-vehicles>
+    </mat-step>
+    <mat-step #GeneralStep [stepControl]="generalStepControl">
+        <ng-template matStepLabel>Bank Accounts, Savings, Securities and Pensions</ng-template>
+        <app-assets-bank-account [mode]="editMode" (action)="captureSubFormAction($event)">
+        </app-assets-bank-account>
+    </mat-step>
+    <mat-step #GeneralStep [stepControl]="generalStepControl">
+        <ng-template matStepLabel>Business interests</ng-template>
+        <app-assets-business [mode]="editMode" (action)="captureSubFormAction($event)">
+        </app-assets-business>
+    </mat-step>
+    <mat-step #GeneralStep [stepControl]="generalStepControl">
+        <ng-template matStepLabel>Money owed to you</ng-template>
+        <app-assets-money-owed [mode]="editMode" (action)="captureSubFormAction($event)">
+        </app-assets-money-owed>
+    </mat-step>
+    <mat-step #GeneralStep [stepControl]="generalStepControl">
+        <ng-template matStepLabel>Other Properties</ng-template>
+        <app-assets-other-property [mode]="editMode" (action)="captureSubFormAction($event)">
+        </app-assets-other-property>
+    </mat-step>
+
+</mat-stepper>
+<div>
+</div>

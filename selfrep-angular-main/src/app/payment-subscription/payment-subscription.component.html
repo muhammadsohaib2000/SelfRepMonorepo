@@ -1,0 +1,149 @@
+<mat-card [busy]="busy">
+      <mat-card-header>
+          <!--header toolbar start-->
+          <mat-card-title>{{ 'PaymentSubscription' | localize }}</mat-card-title>
+          <span class="spacer-toolbar"></span>                 
+          <!--header toolbar end-->
+      </mat-card-header>
+
+      <mat-card-content *ngIf="isInitialized && showOneTimePlan == false && showSubscriptionPlan == false">
+        <div class="clearfix">&nbsp;</div>
+        <div class="row">
+          <div class="col-md-10">
+            <p>You current subscription is Plan {{ currentSubscription }}.</p> 
+          </div> 
+          <div class="col-md-2">
+            
+            <button mat-flat-button
+                    type="button"
+                    flex="15"
+                    color="primary"
+                    (click)="cancelSubscription()" 
+                    >
+                {{ "PaymentSubscriptionCancelSubscription" | localize }}
+                <i class="fa fa-spin fa-spinner" *ngIf="isCancelSubscription"></i>
+            </button>
+          </div>
+        </div>
+      </mat-card-content>
+
+      <mat-card-content *ngIf="showOneTimePlan == true || showSubscriptionPlan == true">
+        <mat-stepper [linear]="isLinear" #stepper>
+            <mat-step>              
+                <ng-template matStepLabel>{{ 'PaymentSubscriptionSelect' | localize }}</ng-template>
+                <mat-grid-list [cols]="breakpoint" (window:resize)="onResize($event)">
+
+                  <div *ngIf="showCoupon == true">
+                    <div class="clearfix">&nbsp;</div>
+                    <div class="col-md-12">
+                      <p>If you have a coupon number, enter here and get a discount  </p> 
+                    </div>                  
+                        
+                    <div class="row col-9">
+                      <div class="col-12">
+                        <div style="display: flex; align-items: center;">
+                          <mat-form-field appearance="outline">
+                            <mat-label>{{'Discount Coupon'}}</mat-label>
+                            <input matInput type="text" [placeholder]="'Discount Coupon'" [(ngModel)]="coupon" (keyup)="checkCoupon()" [disabled]="disableButtons"/>
+                          </mat-form-field>
+                          <!-- <button class="btn btn-lg btn-primary ml-4" type="button" id="button-addon" (click)="claimCoupon()" [disabled]="!couponButton">{{ 'Claim Coupon' }}</button> -->
+                        </div>
+                        <div class="small">
+                          <mat-error>{{ couponMessage }}</mat-error>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="clearfix">&nbsp;</div>
+                  
+                  <div *ngIf="showOneTimePlan">
+                  <mat-card class="subscription-card mat-card-selected mat-card-select-plan text-light">
+                    <mat-card-title>
+                      <h2>{{ 'PaymentOneTimePlan' | localize }}</h2>
+                    </mat-card-title>
+                    <mat-card-content>
+                      <div><h1 class="price text-light">$ {{ oneTimePrice * (1 - couponValue) | number : '1.2-2' }} <small> / One Time</small></h1></div>
+                      <div>
+                        <p class="text-list-margin-selection">
+                          <mat-icon class="mat-icon-stroke">check_circle</mat-icon> 
+                          <span> Account</span>
+                        </p>
+                        <p class="text-list-margin-selection">
+                          <mat-icon class="mat-icon-stroke">check_circle</mat-icon> 
+                          <span> One initiating form (Application or Response)</span>
+                        </p>
+                        <p class="text-list-margin-selection">
+                          <mat-icon class="mat-icon-stroke">check_circle</mat-icon> 
+                          <span> Child support calculator</span>
+                        </p>
+                        <p class="text-list-margin-selection">
+                          <mat-icon class="mat-icon-stroke">check_circle</mat-icon> 
+                          <span> Online support videos</span>
+                        </p>
+                        <p class="text-list-margin-selection">
+                          <mat-icon class="mat-icon-stroke">check_circle</mat-icon> 
+                          <span> Online support in real time with legal professional</span>
+                        </p>                       
+                      </div>
+                    </mat-card-content>
+                    <mat-card-actions>
+                      <button mat-raised-button color="default" (click)="payPlan('OneTime')" [disabled]="disableButtons">{{ textButtonPlanOneTime }}</button>
+                    </mat-card-actions>
+                  </mat-card>
+                  </div>
+                  
+                  <div *ngIf="showSubscriptionPlan">
+                    <mat-card class="subscription-card mat-card-selected mat-card-select-plan text-light">
+                    <mat-card-title>
+                      <h2>{{ 'PaymentMonthlyPlan' | localize }}</h2>
+                    </mat-card-title>
+                    <mat-card-content>
+                      <div><h1 class="price text-light">$ {{ (monthlyPrice * (1 - this.couponValue)) | number : '1.2-2' }}<small> / Month</small></h1></div>
+                      <div>
+                        <p class="text-list-margin-selection">
+                          <mat-icon class="mat-icon-stroke">check_circle</mat-icon> 
+                          <span> Account</span>
+                        </p>
+                        <p class="text-list-margin-selection">
+                          <mat-icon class="mat-icon-stroke">check_circle</mat-icon> 
+                          <span> One initiating form (Application or Response)</span>
+                        </p>
+                        <p class="text-list-margin-selection">
+                          <mat-icon class="mat-icon-stroke">check_circle</mat-icon> 
+                          <span> Child support calculator</span>
+                        </p>
+                        <p class="text-list-margin-selection">
+                          <mat-icon class="mat-icon-stroke">check_circle</mat-icon> 
+                          <span> Online support videos</span>
+                        </p>
+                        <p class="text-list-margin-selection">
+                          <mat-icon class="mat-icon-stroke">check_circle</mat-icon> 
+                          <span> Cloud storage of Answers for future forms as needed</span>
+                        </p>
+                        <p class="text-list-margin-selection">
+                          <mat-icon class="mat-icon-stroke">check_circle</mat-icon> 
+                          <span> Online support in real time with legal professional</span>
+                        </p>                      
+                        <p class="text-list-margin-selection">
+                          <mat-icon class="mat-icon-stroke">check_circle</mat-icon> 
+                          <span> Coud storage of Answers for future forms as needed</span>
+                        </p>
+                        <p class="text-list-margin-selection">
+                          <mat-icon class="mat-icon-stroke">check_circle</mat-icon> 
+                          <span> Unlimited Custom Forms-not included in One-time playment package </span>
+                        </p>
+                      </div>
+                    </mat-card-content>
+                    <mat-card-actions>
+                      <button mat-raised-button color="default" (click)="payPlan('Monthly')" [disabled]="disableButtons">{{ textButtonPlanMonthly }}</button>
+                    </mat-card-actions>
+                  </mat-card>
+                  </div>
+                                    
+                </mat-grid-list>
+                <div style="padding: 50px;"></div>
+            </mat-step>
+          </mat-stepper>
+      </mat-card-content>
+</mat-card>

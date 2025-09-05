@@ -1,0 +1,19 @@
+{
+  "remoteServiceBaseUrl": "https://uat-api.myselfrep.com",
+  "appBaseUrl": "https://uat.myselfrep.com",
+  "localeMappings": [
+    {
+      "from": "pt-BR",
+      "to": "pt"
+    },
+    {
+      "from": "zh-CN",
+      "to": "zh"
+    },
+    {
+      "from": "he-IL",
+      "to": "he"
+    }
+  ],
+  "stripePublicKey": "pk_test_51LDH2HF84S7YGiYWgsYKFFh8nifVUFipccmKCGIdZIrGogri2yofqIq1BZawdsff0a8mTJya8JCsdlJm8TSzlwNa007vH6hOhv"
+}

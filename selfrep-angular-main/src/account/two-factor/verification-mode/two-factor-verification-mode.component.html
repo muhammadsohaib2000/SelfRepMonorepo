@@ -1,0 +1,35 @@
+<div class="card" >
+    <div class="body">
+        <form novalidate
+              autocomplete="off"
+              #twoFactorAuthForm="ngForm"
+              (ngSubmit)="prepareTwoFactorMethod()">
+            <h4 class="text-center">{{ "Send Security Code" | localize }}</h4>
+            <p>You should verify yourself to login. Please select a verification type. A code will be sent based on your selection.</p>
+            <div class="row clearfix">
+                <div class="col-12">
+                    <mat-form-field>
+                        <mat-select name="twoFactorMethod"
+                                    [placeholder]="l('Verification type')"
+                                    [(ngModel)]="loginService.twoFactorMethod">
+                            <mat-option [value]="1">{{ 'Email' | localize }}</mat-option>
+                            <!-- Disable SMS Two Factor Method -->
+                            <!-- <mat-option [value]="2">{{ 'SMS' | localize }}</mat-option> -->
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+            </div>
+            <div class="row justify-content-end">
+                <div class="col-4">
+                    <button mat-flat-button
+                            type="submit"
+                            flex="15"
+                            color="accent"
+                            [disabled]="!twoFactorAuthForm.form.valid || submitting">
+                        {{ "Submit" | localize }}
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

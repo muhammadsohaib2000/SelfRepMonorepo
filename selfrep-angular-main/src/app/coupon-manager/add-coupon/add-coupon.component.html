@@ -1,0 +1,35 @@
+<form autocomplete="off" #addCouponModal="ngForm" (ngSubmit)="save()">
+    <h1 mat-dialog-title>{{ "AddNewCoupon" | localize }}</h1>
+    <div mat-dialog-content class="custom-mat-dialog-content" cdkDrag cdkDragRootElement=".cdk-overlay-pane">
+        <mat-tab-group>
+            <mat-tab [label]="'CouponDetails' | localize">
+                <br />
+                <div class="row m-0">
+                    <div class="col-md-4">
+                        <mat-form-field>
+                            <input matInput name="discount" [placeholder]="'DiscountPercent' | localize" [(ngModel)]="coupon.discount" type="number" required  tabindex="1" #nameValid="ngModel" />
+                            <mat-error *ngIf="nameValid.hasError('required')">{{ "CouponDiscountRequired" | localize }}</mat-error>
+                        </mat-form-field>
+                    </div>
+                    
+                    <div class="col-md-4">
+                        <mat-form-field>
+                            <input matInput name="batch" [placeholder]="'BatchQty' | localize" [(ngModel)]="batch" type="number"value="1" required  tabindex="1" #nameValid="ngModel" />
+                            <mat-error *ngIf="nameValid.hasError('required')">{{ "BatchQtyRequired" | localize }}</mat-error>
+                        </mat-form-field>
+                    </div>
+                                        
+                </div>
+            </mat-tab>
+        </mat-tab-group>
+    </div>
+    <div mat-dialog-actions align="end" class="buttons-padding">
+        <button mat-button type="button" [disabled]="saving" (click)="close(false)">
+            {{ "Cancel" | localize }}
+        </button>
+        <button mat-flat-button type="submit" flex="15" color="primary" [disabled]="!addCouponModal.form.valid || saving">
+            {{ "Save" | localize }}
+            <i class="fa fa-spin fa-spinner" *ngIf="saving"></i>
+        </button>
+    </div>
+</form>

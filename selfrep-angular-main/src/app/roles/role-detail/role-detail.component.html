@@ -1,0 +1,62 @@
+<mat-card [busy]="busy">
+    <form autocomplete="off" [formGroup]="formGroup">
+        <mat-card-header>
+            <!--header toolbar start-->
+            <mat-card-title>{{ title }} {{ role.name }}</mat-card-title>
+            <span class="spacer-toolbar"></span>
+            <button mat-icon-button [matMenuTriggerFor]="headerMenu" align="end">
+                <mat-icon svgIcon="more_vert"></mat-icon>
+            </button>
+            <mat-menu #headerMenu="matMenu">
+                <button mat-menu-item (click)="refresh()">
+                    <mat-icon svgIcon="refresh"></mat-icon>
+                    <span>{{ "Refresh" | localize }}</span>
+                </button>
+            </mat-menu>
+            <!--header toolbar end-->
+        </mat-card-header>
+        <mat-card-content>
+            <mat-tab-group>
+                <mat-tab [label]="tab1_label">
+                    <div class="container">
+                        <div class="row mat-tab-content-custom">
+                            <ng-container *ngFor="let column of formDefinition">
+                                <div [ngClass]="column.class">
+                                    <ng-container *ngFor="let info of column.controls">
+                                        <ng-container *ngIf="addControlByMode(info)">
+                                            <app-form-control [formGroup]="formGroup" [controlInfo]="info">
+                                            </app-form-control>
+                                        </ng-container>
+                                    </ng-container>
+                                </div>
+                            </ng-container>
+                        </div>
+                    </div>
+                </mat-tab>
+                <mat-tab [label]="tab2_label">
+                    <div class="container">
+                        <div class="row mat-tab-content-custom">
+                            <!--roles start-->
+                            <ng-container *ngFor="let permission of permissionsData; let i=index">
+                                <div class="col-md-6">
+                                    <div class="mat-form-field-wrapper" [formGroup]="permissionsFormGroup">
+                                        <mat-checkbox [formControlName]="getSafeName(permissionsData[i].name)"
+                                            [tabindex]="i">{{ permissionsData[i].displayName }}</mat-checkbox>
+                                    </div>
+                                </div>
+                            </ng-container>
+                            <!--roles end-->
+                        </div>
+                    </div>
+                </mat-tab>
+            </mat-tab-group>
+        </mat-card-content>
+        <mat-card-actions>
+            <span class="spacer-toolbar"></span>
+            <button mat-button type="button" [disabled]="busy" (click)="close()">{{ "Cancel" | localize }}</button>
+            <button mat-raised-button color="accent" flex="15" [disabled]="!formGroup.valid || busy"
+                (click)="save($event)">{{ "Save" | localize }} <i class="fa fa-spin fa-spinner"
+                    *ngIf="busy"></i></button>
+        </mat-card-actions>
+    </form>
+</mat-card>

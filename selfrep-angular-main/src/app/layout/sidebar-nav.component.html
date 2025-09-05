@@ -1,0 +1,35 @@
+<mat-nav-list class="h-100">
+    <div class="small mt-3 mx-3 font-weight-bold mb-1 text-muted">{{'App' | localize}}</div>
+    <mat-divider></mat-divider>
+
+    <ng-container *ngIf="menuItemsAPP.length > 0">
+        <app-sidebar-nav-item *ngFor="let menuItem of menuItemsAPP; let index=index"
+                              [menuItem]="menuItem"
+                              [deep]="0"
+                              [index]="index">
+
+        </app-sidebar-nav-item>
+    </ng-container>
+    <ng-container *ngIf="permission.isGranted('Pages.Users')">
+    <div class="small mt-3 mx-3 font-weight-bold mb-1 text-muted">{{'Management' | localize}}</div>
+    <mat-divider></mat-divider>
+    <ng-container *ngIf="menuItemsMANAGEMENT.length > 0">
+        <app-sidebar-nav-item *ngFor="let menuItem of menuItemsMANAGEMENT; let index=index"
+                              [menuItem]="menuItem"
+                              [deep]="0"
+                              [index]="index">
+        </app-sidebar-nav-item>
+    </ng-container>
+    </ng-container>
+    <div class="spacer-vertical"></div>
+    <div class="small mt-3 mx-3 font-weight-bold mb-1 text-muted">{{'EXTRAS' | localize}}</div>
+    <mat-divider></mat-divider>
+    <ng-container *ngIf="menuItemsMAIN.length > 0">
+        <app-sidebar-nav-item *ngFor="let menuItem of menuItemsMAIN; let index=index"
+                              [menuItem]="menuItem"
+                              [deep]="0"
+                              [index]="index">
+        </app-sidebar-nav-item>
+    </ng-container>   
+    
+</mat-nav-list>

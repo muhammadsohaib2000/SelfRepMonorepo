@@ -1,0 +1,47 @@
+<div class="header">
+    <h2 class="mb-0">{{ "EditUser" | localize }}</h2>
+    <hr class="mt-1">
+</div>
+<mat-card>
+    <mat-card-content>
+        <form autocomplete="off" #editUserModal="ngForm" (ngSubmit)="save()">
+            <div mat-dialog-content class="custom-mat-dialog-content">
+                <br />
+                <div class="row m-0">
+                    <div class="col-md-6">
+                        <mat-form-field>
+                            <input matInput name="UserName" [placeholder]="'UserName' | localize" [(ngModel)]="user.userName"
+                                required minlength="2" maxlength="32" tabindex="1" />
+                        </mat-form-field>
+                        <mat-form-field>
+                            <input matInput name="EmailAddress" [placeholder]="'EmailAddress' | localize"
+                                [(ngModel)]="user.emailAddress" type="email" required maxlength="256"
+                                pattern="^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*$" tabindex="2" />
+                        </mat-form-field>
+                    </div>
+                    <div class="col-md-6">
+                        <mat-form-field>
+                            <input matInput name="Name" [placeholder]="'Name' | localize" [(ngModel)]="user.name" required
+                                maxlength="32" tabindex="3" />
+                        </mat-form-field>
+                        <mat-form-field>
+                            <input matInput name="Surname" [placeholder]="'Surname' | localize" [(ngModel)]="user.surname"
+                                required maxlength="32" tabindex="4" />
+                        </mat-form-field>
+                    </div>
+                </div>
+            </div>
+            <hr>
+        
+            <div class="d-flex align-items-center justify-content-center">
+                <button mat-flat-button type="submit" color="primary" class="w-100"
+                [disabled]="!editUserModal.form.valid || isLoading">
+                    {{ "AutoImportAction" | localize }}
+                    <i class="fa fa-spin fa-spinner" *ngIf="isLoading"></i>
+                </button>
+            </div>
+        </form>
+        
+        
+    </mat-card-content>
+</mat-card>

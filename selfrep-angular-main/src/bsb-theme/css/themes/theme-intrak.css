@@ -1,0 +1,74 @@
+.theme-intrak .navbar {
+    background-color: #005759; }
+
+  .theme-intrak .navbar-brand {
+    color: #fff; }
+    .theme-intrak .navbar-brand:hover {
+      color: #fff; }
+    .theme-intrak .navbar-brand:active {
+      color: #fff; }
+    .theme-intrak .navbar-brand:focus {
+      color: #fff; }
+
+  .theme-intrak .nav > li > a {
+    color: #fff; }
+    .theme-intrak .nav > li > a:hover {
+      background-color: transparent; }
+    .theme-intrak .nav > li > a:focus {
+      background-color: transparent; }
+
+  .theme-intrak .nav .open > a {
+    background-color: transparent; }
+    .theme-intrak .nav .open > a:hover {
+      background-color: transparent; }
+    .theme-intrak .nav .open > a:focus {
+      background-color: transparent; }
+
+  .theme-intrak .bars {
+    color: #fff; }
+
+  .theme-intrak .sidebar .menu .list li.active {
+    background-color: transparent; }
+    .theme-intrak .sidebar .menu .list li.active > :first-child i, .theme-intrak .sidebar .menu .list li.active > :first-child span {
+      color: #005759; }
+
+  .theme-intrak .sidebar .menu .list .toggled {
+    background-color: transparent; }
+
+  .theme-intrak .sidebar .menu .list .group-list-header {
+    color: #0DDFDC;
+    padding: 10px 13px;
+    margin-bottom: 0px;
+  }
+
+  .theme-intrak .sidebar .menu .list .ml-menu {
+    background-color: transparent; }
+
+  .theme-intrak .sidebar .legal {
+    color: white;
+    background-color: #00454A; }
+    .theme-intrak .sidebar .legal .copyright a {
+      color: #005759 !important; }
+
+
+      .theme-intrak .sidebar {
+        background-color: #00454A;
+    }
+
+    .theme-intrak .user-info {
+        background-color: #00454A;
+        padding-top: 15px;
+        border-bottom: none;
+    }
+    .theme-intrak .user-info-back {
+      background-image: url('../../../assets/images/simulation logo.png');
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: contain;
+    }
+
+    .theme-intrak .home-back {
+        background-image: url('../../../assets/images/backgrounds/sea2.jpg');
+    }
+
+

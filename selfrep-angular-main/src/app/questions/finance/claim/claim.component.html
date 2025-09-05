@@ -1,0 +1,261 @@
+<div class="row mx-0 mb-3 no-gutters">
+    <div class="col-12">
+        <form [formGroup]="form" *ngIf="form">
+            <mat-card class="shadow" [busy]="!form">
+                <mat-card-content>
+                    <div>
+                        <div class="my-2">
+                            <p class="d-block mb-2">The Plaintiff is seeking a divorce on the grounds of the breakdown of the marriage by reason of:</p>
+                            <mat-label class="d-block">(choose those which apply)</mat-label>
+                            
+                            <div class="row">
+                                <div class="col-12 d-flex align-items-center">
+                                    <mat-checkbox class="custom-checkbox w-100" formControlName="nowSeparated" tabindex="17">
+                                        <span class="checkbox-text">
+                                            The parties are now separated and will have been separated for at least one (1) year at the determination of the divorce proceeding.
+                                        </span>
+                                    </mat-checkbox>
+                                </div>
+
+                                <div class="col-12 d-flex align-items-center">
+                                    <mat-checkbox class="custom-checkbox w-100" formControlName="adultery" tabindex="17">
+                                        <span class="checkbox-text">
+                                            The Defendant has, since the celebration of the marriage, committed adultery.
+                                        </span>
+                                    </mat-checkbox>
+                                </div>
+
+                                <div class="col-12 d-flex align-items-center">
+                                    <mat-checkbox class="custom-checkbox w-100" formControlName="cruelty" tabindex="17">
+                                        <span class="checkbox-text">
+                                            The Defendant has, since the celebration of the marriage, treated the Plaintiff with physical or mental cruelty of such a kind as to render intolerable the continued cohabitation of the spouses.
+                                        </span>
+                                    </mat-checkbox>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <p class="d-block mb-2">The Plaintiff proposes parenting arrangements for each child as follows:</p>
+                            <mat-label class="d-block">(describe the proposed allocation of parenting time and decision-making responsibility between the parties.)</mat-label>
+                            <mat-form-field appearance="outline" class="w-100">
+                                <textarea tabindex="1" matInput formControlName="parentingArrangement" rows="3"></textarea>
+                            </mat-form-field>
+                        </div>
+                        <div>
+                            <p class="d-block">If written notice of a change of residence or relocation is required to be given under section 16.8 or 16.9 of the Divorce Act</p>
+                            <p class="d-block mb-2">(Canada), the Plaintiff proposes that notice be given as follows.</p>
+                            <p class="d-block">(a)	The Plaintiff will provide written notice to the Defendant by: (specify how the written notice will be delivered to the</p>
+                            <p class="d-block mb-2">Defendant, e.g. by mail, in person, by email, etc.)</p>
+                            <mat-form-field appearance="outline" class="w-100">
+                                <textarea tabindex="2" matInput formControlName="plaintiffNoticeWay" rows="3"></textarea>
+                            </mat-form-field>
+                        </div>
+                        <div>
+                            <p class="d-block">(b)	The Defendant will provide written notice to the Plaintiff by: (specify how the written notice will be delivered to the </p>
+                            <p class="d-block mb-2">Plaintiff, e.g. by mail, in person, by email, etc.)</p>
+                            <mat-form-field appearance="outline" class="w-100">
+                                <textarea tabindex="3" matInput formControlName="defendantNoticeWay" rows="3"></textarea>
+                            </mat-form-field>
+                        </div>
+                        <div>
+                            <p class="d-block mb-2">The Plaintiff proposes financial arrangements for each child as follows:</p>
+                            <mat-form-field appearance="outline" class="w-100">
+                                <textarea tabindex="4" matInput formControlName="financialArrangement" rows="3"></textarea>
+                            </mat-form-field>
+                        </div>
+                        <div>
+                            <p class="d-block">The parties have made an agreement regarding the parenting arrangements or support of the children or support of each other,</p>
+                            <p class="d-block mb-2">as follows: (provide date of agreement and summarize details).</p>
+                            <mat-form-field appearance="outline" class="w-100">
+                                <textarea tabindex="5" matInput formControlName="agreements" rows="3"></textarea>
+                            </mat-form-field>
+                        </div>
+                        <div>
+                            <p class="d-block">The details of any other court proceeding in regard to the marriage, parenting arrangements and support of the children or</p>
+                            <p class="d-block mb-2">the parties are as follows:</p>
+                            <mat-form-field appearance="outline" class="w-100">
+                                <textarea tabindex="6" matInput formControlName="courtProceeding" rows="3"></textarea>
+                            </mat-form-field>
+                        </div>
+                        <div>
+                            <p class="d-block">The details of any</p>
+                            <p class="d-block">(a)	court proceedings for a civil or family restraining order or a protection order under the Protection Against Family</p>
+                            <p class="d-block">Violence Act</p>
+                            <p class="d-block">(b)	court proceedings, agreements or measures relating to child protection, or</p>
+                            <p class="d-block">(c)	proceedings, undertakings or recognizances relating to any matter of a criminal nature</p>
+                            <p class="d-block mb-2">involving the parties, and the details of any orders in effect relating to any of these matters, are as follows:</p>
+                            <mat-form-field appearance="outline" class="w-100">
+                                <textarea tabindex="7" matInput formControlName="courtProceedingDetails" rows="3"></textarea>
+                            </mat-form-field>
+                        </div>
+                    </div>
+                </mat-card-content>
+            </mat-card>
+            <div style="margin-top: 30px;"></div>
+            <mat-card class="shadow" [busy]="!form">
+                <mat-card-content>
+                    <div>
+                        <div>                                
+                            <p class="d-block mb-2">Select the option that applies:</p>
+                            <div class="col-12 d-flex align-items-center">
+                                <mat-checkbox class="custom-checkbox w-100" formControlName="claimingSupport" tabindex="8">
+                                    <span class="checkbox-text">
+                                        The Plaintiff is claiming spousal support from the Defendant for the following reasons:
+                                    </span>
+                                </mat-checkbox>
+                            </div>
+                            <mat-form-field appearance="outline" class="w-100">
+                                <textarea tabindex="9" matInput formControlName="claimingDetails" rows="3"></textarea>
+                            </mat-form-field>  
+                            <div class="col-12 d-flex align-items-center">
+                                <mat-checkbox class="custom-checkbox w-100" formControlName="notClaimingSupport" tabindex="10">
+                                    <span class="checkbox-text">
+                                        The Plaintiff is not claiming spousal support from the Defendant.
+                                    </span>
+                                </mat-checkbox>
+                            </div>
+                            <div class="col-12 d-flex align-items-center">
+                                <mat-checkbox class="custom-checkbox w-100" formControlName="proposesSupport" tabindex="11">
+                                    <span class="checkbox-text">
+                                        The Plaintiff proposes spousal support for the Defendant as follows, for the following reasons:
+                                    </span>
+                                </mat-checkbox>
+                            </div>
+                            <mat-form-field appearance="outline" class="w-100">
+                                <textarea tabindex="12" matInput formControlName="proposesDetails" rows="3"></textarea>
+                            </mat-form-field>
+                        </div>
+                        <div>
+                            <p class="d-block">(NOTE: All applicable requirements of the Family Property Act must be met by the applicant. See in particular section 1 of the Act for</p>
+                            <p class="d-block">definitions, section 3 for residence requirements, section 5 for circumstances required for applications, section 6 for time requirements and section 11 for requirements where one party is deceased.)</p>
+                            <p class="d-block mb-2">Check all boxes that apply:</p>
+
+
+                            <div class="col-12 d-flex align-items-center">
+                                <mat-checkbox class="custom-checkbox w-100" formControlName="partiesResidentSamePlace" tabindex="13">
+                                    <span class="checkbox-text">
+                                        The parties are habitually resident in same province or state.
+                                    </span>
+                                </mat-checkbox>
+                            </div>
+                            <div class="col-12 d-flex align-items-center">
+                                <mat-checkbox class="custom-checkbox w-100" formControlName="jointResidentSamePlace" tabindex="14">
+                                    <span class="checkbox-text">
+                                        The last joint habitual residence of the parties was in same province or state.
+                                    </span>
+                                </mat-checkbox>
+                            </div>
+                            <div class="col-12 d-flex align-items-center">
+                                <mat-checkbox class="custom-checkbox w-100" formControlName="habitualResidentSamePlace" tabindex="15">
+                                    <span class="checkbox-text">
+                                        The habitual residence of the parties at the date of marriage was in same province or state, and the parties have not since the marriage established a joint habitual residence.
+                                    </span>
+                                </mat-checkbox>
+                            </div>
+                            <div class="col-12 d-flex align-items-center">
+                                <mat-checkbox class="custom-checkbox w-100" formControlName="claimDivorceIssuedSamePlace" tabindex="16">
+                                    <span class="checkbox-text">
+                                        A statement of claim for divorce has been issued in same province or state.
+                                    </span>
+                                </mat-checkbox>
+                            </div>
+                            <div class="col-12 d-flex align-items-center">
+                                <mat-checkbox class="custom-checkbox w-100" formControlName="spouseDeceased" tabindex="17">
+                                    <span class="checkbox-text">
+                                        One spouse is deceased.
+                                    </span>
+                                </mat-checkbox>
+                            </div>
+                        </div>
+                        <div class="my-2">
+                            <mat-label class="d-block">Check the box that applies:</mat-label>
+                            <div class="col-12 d-flex align-items-center">
+                                <mat-radio-group (change)="onPropertyChange($event)" tabindex="18" [value]="propertyValue">
+                                    <br>
+                                    <mat-radio-button class="custom-radio w-100" value="adquiredPropertiesSeparated">
+                                        <span class="radio-text">
+                                            The parties were not in a relationship of interdependence with each other immediately before their marriage. Since the marriage, the parties have acquired property in their names, either jointly or separately.
+                                        </span>                                       
+                                    </mat-radio-button>
+                                    <br>
+                                    <mat-radio-button class="custom-radio w-100" value="adquiredPropertiesTogether">
+                                        <span class="radio-text">
+                                            The parties were in a relationship of interdependence with each other before their marriage. Since the relationship of interdependence began and since the marriage, the parties have acquired property in their names, either jointly or separately.
+                                        </span>
+                                    </mat-radio-button>
+                                </mat-radio-group>
+                            </div>
+                        </div>
+                        <div>
+                            <mat-label class="d-block">The parties have made an agreement regarding the family property as follows:</mat-label>
+                            <mat-form-field class="col-6 m-0 p-0">
+                                <input matInput type="date"
+                                        name="separationAgreementDate"
+                                        tabindex="19"
+                                        formControlName="separationAgreementDate" 
+                                        [matDatepicker]="separationAgreementDate" />
+                            </mat-form-field>
+                        </div>
+                        <div>
+                            <mat-label class="d-block">The Plaintiff claims the following exemptions for the reasons indicated:</mat-label>
+                            <mat-form-field appearance="outline" class="w-100">
+                                <textarea tabindex="20" matInput formControlName="exemptions" rows="3"></textarea>
+                            </mat-form-field>
+                        </div>
+                        <div class="my-2">
+                            <mat-label class="d-block">Select the option that applies:</mat-label>
+                            <div class="col-12 d-flex align-items-center">
+                                <mat-radio-group (change)="onDivisionChange($event)" tabindex="21" [value]="divisionValue">
+                                    <br>
+                                    <mat-radio-button class="custom-radio w-100" value="equalDivision">
+                                        <span class="radio-text">
+                                            The Plaintiff claims an equal division of the family property.
+                                        </span>
+                                    </mat-radio-button>
+                                    <br>
+                                    <mat-radio-button class="custom-radio w-100" value="unequalDivision">
+                                        <span class="radio-text">
+                                            The Plaintiff claims an unequal division of the family property as follows:
+                                        </span>
+                                    </mat-radio-button>
+                                </mat-radio-group>
+                            </div>
+                            <p class="d-block">In a case where the Plaintiff wishes to combine a claim for division of family property with a claim for unjust enrichment, add the</p>
+                            <p class="d-block">following clause:</p>
+                            <p class="d-block">(Describe how the Plaintiff proposes to divide the property and the reasons why unequal division is claimed.)</p>
+                            <mat-form-field appearance="outline" class="w-100">
+                                <textarea tabindex="22" matInput formControlName="divisionDetails" rows="3"></textarea>
+                            </mat-form-field>
+                        </div>
+                        <div class="my-2">
+                            <mat-label class="d-block">Select the option that applies:</mat-label>
+                            <div class="col-12 d-flex align-items-center">
+                                <mat-radio-group (change)="onEnrichmentChange($event)" tabindex="23" [value]="enrichmentValue">
+                                    <br>
+                                    <mat-radio-button class="custom-radio w-100" value="notUnjustEnrichment">
+                                        <span class="radio-text">
+                                            The Plaintiff is not making a claim of unjust enrichment. 
+                                        </span>
+                                    </mat-radio-button>
+                                    <br>
+                                    <mat-radio-button class="custom-radio w-100" value="unjustEnrichment">
+                                        <span class="radio-text">
+                                            The Plaintiff is making a claim of unjust enrichment, the particulars of which are as follows:
+                                        </span>
+                                    </mat-radio-button>
+                                </mat-radio-group>
+                            </div>
+                            <mat-form-field appearance="outline" class="w-100">
+                                <textarea tabindex="24" matInput formControlName="unjustEnrichmentDetails" rows="3"></textarea>
+                            </mat-form-field>
+                        </div>
+                    </div>
+                </mat-card-content>
+            </mat-card>
+        </form>
+    </div>
+</div>
+<ng-container *ngIf="mode == 'edit'">
+    <app-question-footer [btnPreviousVisible]="false" [isFirstTime]="isFirstTime" [lastStep]="true"
+        (action)="captureAction($event)"></app-question-footer>
+</ng-container>

@@ -1,0 +1,22 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net7.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Abp" Version="8.0.0" />
+    <PackageReference Include="Abp.AspNetCore" Version="8.0.0" />
+    <PackageReference Include="Abp.HangFire.AspNetCore" Version="8.0.0" />
+    <PackageReference Include="Hangfire.PostgreSql" Version="1.9.9" />
+    <PackageReference Include="Stripe.net" Version="41.5.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ISUCore.Redis\SelfRep.Redis.csproj" />
+    <ProjectReference Include="..\SelfRep.Core\SelfRep.Core.csproj" />
+  </ItemGroup>
+
+</Project>

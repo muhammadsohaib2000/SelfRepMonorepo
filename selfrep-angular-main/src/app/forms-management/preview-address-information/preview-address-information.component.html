@@ -1,0 +1,60 @@
+<mat-card>
+    <div class="font-weight-bold">
+        Address
+    </div>
+    <hr>
+    <div class="row mb-1">
+        <div class="col-12 col-lg-6">
+            <div class="row mb-1">
+                <div class="col-12 col-md-6 font-weight-bold">
+                    Current address:
+                </div>
+                <div class="col-12 col-md-6 text-right">
+                    {{data.currentAddress}}
+                </div>
+            </div>
+            <div class="row mb-1 justify-content-md-between">
+                <div class="col-12 col-md-auto font-weight-bold">
+                    Time living in address:
+                </div>
+                <div class="col-12 col-md-auto text-right">
+                    {{data.timeLivingInCurrentAddress}} mos.
+                </div>
+            </div>
+            <div class="row mb-1" *ngIf="data.timeLivingInCurrentAddress < 12">
+                <div class="col-12 col-md-6 font-weight-bold">
+                    Previous address:
+                </div>
+                <div class="col-12 col-md-6 text-right">
+                    {{data.previousAddress}}
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-lg-6">
+            <div class="row mb-1">
+                <div class="col-12 col-md-6 font-weight-bold">
+                    Phone number:
+                </div>
+                <div class="col-12 col-md-6 text-right">
+                    {{data.phoneNumber ?? '-'}}
+                </div>
+            </div>
+            <div class="row mb-1">
+                <div class="col-12 col-md-6 font-weight-bold">
+                    Cell phone number:
+                </div>
+                <div class="col-12 col-md-6 text-right">
+                    {{data.cellPhoneNumber ?? '-'}}
+                </div>
+            </div>
+            <div class="row mb-1 justify-content-md-between">
+                <div class="col-12 col-md-auto font-weight-bold">
+                    Email address:
+                </div>
+                <div class="col-12 col-md-auto text-right">
+                    {{data.emailAddress}}
+                </div>
+            </div>
+        </div>
+    </div>
+</mat-card>

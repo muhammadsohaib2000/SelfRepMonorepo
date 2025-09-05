@@ -1,0 +1,57 @@
+.theme-oldice .navbar {
+  background-color: #90ABBC; }
+
+.theme-oldice .navbar-brand {
+  color: #fff; }
+  .theme-oldice .navbar-brand:hover {
+    color: #fff; }
+  .theme-oldice .navbar-brand:active {
+    color: #fff; }
+  .theme-oldice .navbar-brand:focus {
+    color: #fff; }
+
+.theme-oldice .nav > li > a {
+  color: #fff; }
+  .theme-oldice .nav > li > a:hover {
+    background-color: transparent; }
+  .theme-oldice .nav > li > a:focus {
+    background-color: transparent; }
+
+.theme-oldice .nav .open > a {
+  background-color: transparent; }
+  .theme-oldice .nav .open > a:hover {
+    background-color: transparent; }
+  .theme-oldice .nav .open > a:focus {
+    background-color: transparent; }
+
+.theme-oldice .bars {
+  color: #fff; }
+
+.theme-oldice .sidebar .menu .list li.active {
+  background-color: transparent; }
+  .theme-oldice .sidebar .menu .list li.active > :first-child i, .theme-oldice .sidebar .menu .list li.active > :first-child span {
+    color: #90ABBC; }
+
+.theme-oldice .sidebar .menu .list .toggled {
+  background-color: transparent; }
+
+.theme-oldice .sidebar .menu .list .ml-menu {
+  background-color: transparent; }
+
+.theme-oldice .sidebar .legal {
+  background-color: #F5F5F5; }
+  .theme-oldice .sidebar .legal .copyright a {
+    color: #90ABBC !important; }
+
+.theme-oldice .sidebar {
+  background-color: #F5F5F5;
+}
+
+.theme-oldice .user-info {
+  background-color: #F5F5F5;
+  border-bottom: none;
+}
+  
+.theme-oldice .home-back {
+  background-image: url('../../../assets/images/backgrounds/ice-old2.jpg');
+}

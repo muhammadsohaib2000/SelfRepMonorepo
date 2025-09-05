@@ -1,0 +1,55 @@
+<div class="p-0 p-md-3">
+    <div class="row mx-0">
+        <div class="col-12 col-md-8" *ngIf="isUser">
+            <div class="header">
+                <h2 class="mb-0">{{ "User details" | localize }}</h2>
+                <hr class="mt-1">
+            </div>
+             <div> <!--[busy]="!formStatus" [busy]="!isLoading"-->
+                <div class="px-3 py-2 d-flex align-items-center mb-3"
+                     [class.information-box]="formStatus === FormStatusInProgress">
+                    <mat-icon *ngIf="formStatus == FormStatusInProgress" class="text-primary">refresh</mat-icon>
+                    <mat-icon *ngIf="formStatus == FormStatusError || formStatus == FormStatusEmpty"
+                              class="text-warning">warning
+                    </mat-icon>
+                    <mat-icon *ngIf="formStatus == FormStatusCompleted" class="text-success">check</mat-icon>
+                    <span *ngIf="formStatus == FormStatusInProgress">The form is still in progress</span>
+                    <span *ngIf="formStatus == FormStatusError || formStatus == FormStatusEmpty">
+                        The form is still empty 
+                    </span>
+                    <span *ngIf="formStatus == FormStatusCompleted">
+                        The form is completed 
+                    </span>
+                </div>
+                <ng-container *ngIf="formDataLoaded; else emptyTpl">
+                    <app-form-details
+                            [suGeneralInfo]="suGeneralInfo"
+                            [suAddressInfo]="suAddressInfo"
+                            [suExSpouseInfo]="suExSpouseInfo"
+                            [suRespondentInfo]="suRespondentInfo"
+                            [suChildrenInfo]="suChildrenInfo"
+                            [suEmploymentInfo]="suEmploymentInfo"
+                            [suRespondentEmploymentInfo]="suRespondentEmploymentInfo"
+                            [suPreviousInfo]="suPreviousInfo"
+                    ></app-form-details>
+                </ng-container>
+                <ng-template #emptyTpl>
+                    <div>
+                        Nothing to show
+                    </div>
+                </ng-template>
+            </div>
+        </div>
+        <div class="col-12 col-md-4">
+            <div class="mb-2">
+                <edit-user></edit-user>
+            </div>
+            <div class="mb-2">
+                <app-change-password></app-change-password>
+            </div>
+            <div class="mb-2">
+                <app-change-image></app-change-image>
+            </div>
+        </div>
+    </div>
+</div>

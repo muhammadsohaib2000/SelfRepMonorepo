@@ -1,0 +1,82 @@
+<div class="h5 mb-0">
+    What are your monthly income deductions on the pay statement?
+</div>
+<hr>
+<div class="row mx-0 mb-3 no-gutters">
+    <div *ngIf="mode == 'edit'" class="col-12">
+        <div class="information-box px-3 py-2 d-flex align-items-center">
+            <i class="fa fa-info-circle mr-2 text-primary"></i>
+            <div>
+                Add the Monthly income deductions on pay statement like CPP contributions, EI premiums, Income taxes, Employee pension contributions, Union dues, etc. and click <b>Next</b>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-md-4">
+        <mat-card class="mr-0 mr-md-3 shadow">
+            <mat-card-content>
+                <div>
+                    <div class="font-weight-bold">
+                        List of Monthly income deductions on pay statement
+                    </div>
+                    <hr>
+                </div>
+                <ng-container *ngIf="monthlyDeductionsList.length > 0 && monthlyDeductionsList[0].expense != '_'; else emptyTpl">
+                    <div *ngFor="let monthlyDeductions of monthlyDeductionsList; let i = index">
+                        <app-item-monthly-automatic-deductions [data]="monthlyDeductions" [mode]="mode" [isFirstTime]="isFirstTime"
+                                            (action)="captureItemAction($event)" [selected]="elementSelected == i"></app-item-monthly-automatic-deductions>
+                    </div>
+                </ng-container>
+                <ng-template #emptyTpl>
+                    <div>
+                        Nothing to show
+                    </div>
+                </ng-template>
+
+            </mat-card-content>
+        </mat-card>
+    </div>
+    <div class="col-12 col-md-8">
+        <mat-card class="shadow" [busy]="!monthlyDeductionsForm">
+            <mat-card-content>
+                <div [ngStyle]="{'min-height: 300px !important' : !monthlyDeductionsForm}" class="d-block">
+                    <form [formGroup]="monthlyDeductionsForm" *ngIf="monthlyDeductionsForm">                        
+                        <div class="row mx-0">
+                            <div class="col-12 col-md-6">
+                                <label>Expense</label>
+                                <mat-form-field appearance="outline">
+                                    <input
+                                        matInput
+                                        formControlName="expense"
+                                        tabindex="6"                                        
+                                        [matAutocomplete]="expenseMonthlyAutomaticDeductionsAutocomplete"
+                                    />
+                                    <mat-autocomplete #expenseMonthlyAutomaticDeductionsAutocomplete="matAutocomplete">
+                                    <mat-option *ngFor="let option of monthlyAutomaticDeductionsExpensesOptions" [value]="option">
+                                        {{option}}
+                                    </mat-option>
+                                    </mat-autocomplete>
+                                </mat-form-field>
+
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <label>Value monthly</label>
+                                <mat-form-field appearance="outline">
+                                    <input tabindex="7" matInput formControlName="value">
+                                </mat-form-field>
+                            </div>                           
+                            
+                        </div>
+                        <hr *ngIf="mode == 'edit' && isFirstTime">
+                        <div *ngIf="mode == 'edit' && isFirstTime">
+                            <button mat-flat-button color="primary" (click)="addExpense()">Add Monthly Deduction Expense</button>
+                        </div>
+                    </form>
+                </div>
+            </mat-card-content>           
+        </mat-card>
+    </div>
+</div>
+<ng-container *ngIf="mode == 'edit'">
+    <app-question-footer [btnPreviousVisible]="true" [isFirstTime]="isFirstTime"
+                         (action)="captureAction($event)"></app-question-footer>
+</ng-container>

@@ -1,0 +1,45 @@
+.center-column {
+    justify-content: center;
+}
+
+.filters-container {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+}
+
+.mat-form-field {
+    margin-right: 10px;
+}
+
+.mat-form-field-filter {
+    max-width: 180px;
+}
+
+// table & columns sizes
+// ['name', 'displayName', 'actions'];
+.paginator-and-table-container {
+    /*keep this class, maintains content table and paginator widths sync*/
+    min-width: 400px;
+}
+
+.mat-column-name {
+    flex: 0 0 40% !important;
+}
+
+.mat-column-displayName {
+    flex: 0 0 40% !important;
+}
+
+.mat-column-actions {
+    flex: 0 0 20% !important;
+}
+.mat-row {
+    min-height: 42px !important;
+    height: 32px !important;
+}
+
+.left-column {
+    justify-content: left!important;
+}

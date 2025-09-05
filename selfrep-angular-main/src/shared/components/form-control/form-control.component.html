@@ -1,0 +1,389 @@
+<!--IMPORTANT: avoid [(ngModel)] with reactive forms-->
+<ng-container *ngIf="isType('text') && !controlInfo.hidden">
+    <mat-form-field [formGroup]="formGroup">
+        <input #_viewRef
+               matInput
+               (keydown.tab)="keydownTab($event);"
+               [formControlName]="name"
+               [name]="name"
+               [id]="name"
+               [type]="text"
+               [autocomplete]="autocomplete"
+               [placeholder]="display"
+               [readonly]="readonly"
+               [required]="required"
+               [tabindex]="tabindex" />
+        <button *ngIf="clear && control.value"
+                matSuffix
+                mat-icon-button
+                aria-label="Clear"
+                (click)="clearValue($event)">
+            <mat-icon svgIcon="close"></mat-icon>
+        </button>
+        <mat-error>{{getErrors()}}</mat-error>
+    </mat-form-field>
+</ng-container>
+
+<ng-container *ngIf="isType('email')">
+    <mat-form-field [formGroup]="formGroup">
+        <mat-label>{{display}}</mat-label>
+        <input #_viewRef
+               matInput
+               (keydown.tab)="keydownTab($event);"
+               [formControlName]="name"
+               [name]="name"
+               [id]="name"
+               [type]="email"
+               [autocomplete]="autocomplete"
+               [placeholder]="'example@domain.com'"
+               [readonly]="readonly"
+               [required]="required"
+               [tabindex]="tabindex" />
+        <button *ngIf="clear && control.value"
+                matSuffix
+                mat-icon-button
+                aria-label="Clear"
+                (click)="clearValue($event)">
+            <mat-icon svgIcon="close"></mat-icon>
+        </button>
+        <mat-error>{{getErrors()}}</mat-error>
+    </mat-form-field>
+</ng-container>
+
+<ng-container *ngIf="isType('password')">
+    <mat-form-field [formGroup]="formGroup">
+        <input #_viewRef
+               matInput
+               (keydown.tab)="keydownTab($event);"
+               [formControlName]="name"
+               [name]="name"
+               [id]="name"
+               [type]="secret ? 'password' : 'text'"
+               [autocomplete]="autocomplete"
+               [placeholder]="display"
+               [readonly]="readonly"
+               [required]="required"
+               [tabindex]="tabindex" />
+        <button mat-icon-button
+                matSuffix
+                (click)="secret = !secret"
+                [attr.aria-label]="'Hide password'"
+                [attr.aria-pressed]="secret">
+            <mat-icon svgIcon="{{secret ? 'visibility_off' : 'visibility'}}"></mat-icon>
+        </button>
+        <mat-error>{{getErrors()}}</mat-error>
+    </mat-form-field>
+</ng-container>
+
+<ng-container *ngIf="isType('textarea')">
+    <mat-form-field [formGroup]="formGroup">
+        <textarea #_viewRef
+                  matInput
+                  (keydown.tab)="keydownTab($event);"
+                  [formControlName]="name"
+                  [name]="name"
+                  [id]="name"
+                  [placeholder]="display"
+                  [readonly]="readonly"
+                  [required]="required"
+                  [tabindex]="tabindex"
+                  ></textarea>
+        <mat-error>{{getErrors()}}</mat-error>
+    </mat-form-field>
+</ng-container>
+
+<ng-container *ngIf="isType('date')">
+    <mat-form-field [formGroup]="formGroup">
+        <mat-label>{{display}}</mat-label>
+        <input #_viewRef
+               matInput
+               (keydown.tab)="keydownTab($event);"
+               [formControlName]="name"
+               [name]="name"
+               [id]="name"
+               [type]="date"
+               [matDatepicker]="picker"
+               [readonly]="readonly"
+               [required]="required"
+               [tabindex]="tabindex" />
+        <mat-datepicker-toggle matSuffix
+                               [for]="picker"
+                               [disabled]="disableDatePicker"></mat-datepicker-toggle>
+        <mat-datepicker #picker></mat-datepicker>
+        <mat-error>{{getErrors()}}</mat-error>
+    </mat-form-field>
+</ng-container>
+
+<ng-container *ngIf="isType('dateRange')">
+    <mat-form-field [formGroup]="formGroup">
+        <mat-label>{{displayRange}}</mat-label>
+        <mat-date-range-input [rangePicker]="picker"
+                              [required]="required"
+                              [dateFilter]="dateFilter">
+            <input #_viewRef
+                   matInput
+                   matStartDate
+                   (keydown.tab)="keydownTab($event);"
+                   [formControlName]="name"
+                   [name]="name"
+                   [id]="name"
+                   [placeholder]="display"
+                   [readonly]="readonly"
+                   [tabindex]="tabindex" />
+            <input matInput
+                   matEndDate
+                   [formControlName]="name2"
+                   [name]="name2"
+                   [id]="name2"
+                   [placeholder]="display2"
+                   [readonly]="readonly" />
+        </mat-date-range-input>
+        <mat-datepicker-toggle matSuffix
+                               [for]="picker"
+                               [disabled]="disableDatePicker"></mat-datepicker-toggle>
+        <mat-date-range-picker #picker
+                               disabled="false"></mat-date-range-picker>
+        <mat-error>{{getErrors()}}</mat-error>
+    </mat-form-field>
+</ng-container>
+
+<ng-container *ngIf="isType('dateTime')">
+    <mat-form-field [formGroup]="formGroup">
+        <input #_viewRef
+               matInput
+               (keydown.tab)="keydownTab($event);"
+               (keyup.arrowdown)="timePicker.open();"
+               [formControlName]="name"
+               [formControl]="control"
+               [name]="name"
+               [id]="name"
+               [ngxMatDatetimePicker]="timePicker"
+               [placeholder]="display"
+               [readonly]="readonly"
+               [min]="minDate"
+               [max]="maxDate"
+               [ngxMatDatetimePickerFilter]="dateFilter">
+        <mat-datepicker-toggle matSuffix
+                               [for]="timePicker"></mat-datepicker-toggle>
+        <ngx-mat-datetime-picker #timePicker
+                                 [showSpinners]="showSpinners"
+                                 [showSeconds]="showSeconds"
+                                 [stepHour]="stepHour"
+                                 [stepMinute]="stepMinute"
+                                 [stepSecond]="stepSecond"
+                                 [touchUi]="touchUi"
+                                 [color]="color"
+                                 [enableMeridian]="enableMeridian"
+                                 [disableMinute]="disableMinute"
+                                 [hideTime]="hideTime">
+        </ngx-mat-datetime-picker>
+    </mat-form-field>
+</ng-container>
+
+<ng-container *ngIf="isType('checkbox')">
+    <div class="mat-form-field-wrapper"
+         [formGroup]="formGroup">
+        <mat-checkbox #_viewRef
+                      (keydown.tab)="keydownTab($event);"
+                      [formControlName]="name"
+                      [name]="name"
+                      [id]="name"
+                      [required]="required"
+                      [tabindex]="tabindex">{{display}}</mat-checkbox>
+        <mat-error>{{getErrors()}}</mat-error>
+    </div>
+</ng-container>
+
+<ng-container *ngIf="isType('radio')">
+    <div class="mat-form-field-wrapper"
+         [formGroup]="formGroup">
+        <mat-label>{{display}}</mat-label>
+        <mat-radio-group #_viewRef
+                         (keydown.tab)="keydownTab($event);"
+                         [formControlName]="name"
+                         [name]="name"
+                         [id]="name"
+                         [required]="required"
+                         [tabindex]="tabindex">
+            <ng-container *ngFor="let option of options">
+                <mat-radio-button [value]="option.value">{{option.display}}</mat-radio-button>
+            </ng-container>
+            <mat-error>{{getErrors()}}</mat-error>
+        </mat-radio-group>
+    </div>
+</ng-container>
+
+<ng-container *ngIf="isType('select') && !controlInfo.hidden">
+    <mat-form-field [formGroup]="formGroup">
+        <mat-label>{{display}}</mat-label>
+        <mat-select #_viewRef
+                    (keydown.tab)="keydownTab($event);"
+                    [formControlName]="name"
+                    [name]="name"
+                    [id]="name"
+                    [placeholder]="display"
+                    [readonly]="readonly"
+                    [required]="required"
+                    [tabindex]="tabindex">
+            <ng-container *ngFor="let option of options; let i=index">
+                <mat-option [value]="option.value">{{option.display}}</mat-option>
+            </ng-container>
+        </mat-select>
+        <mat-error>{{getErrors()}}</mat-error>
+    </mat-form-field>
+</ng-container>
+
+<ng-container *ngIf="isType('selectMultiple')">
+    <mat-form-field [formGroup]="formGroup">
+        <mat-label>{{display}}</mat-label>
+        <mat-select #_viewRef
+                    (keydown.tab)="keydownTab($event);"
+                    [formControlName]="name"
+                    [name]="name"
+                    [id]="name"
+                    [placeholder]="display"
+                    [readonly]="readonly"
+                    [required]="required"
+                    [tabindex]="tabindex"
+                    multiple>
+            <ng-container *ngFor="let option of options; let i=index">
+                <mat-option [value]="option.value">{{option.display}}</mat-option>
+            </ng-container>
+        </mat-select>
+        <mat-error>{{getErrors()}}</mat-error>
+    </mat-form-field>
+</ng-container>
+
+<ng-container *ngIf="isType('color')">
+    <mat-form-field [formGroup]="formGroup">
+        <input #_viewRef
+               matInput
+               (keydown.tab)="keydownTab($event);"
+               (keyup.arrowdown)="picker.open();"
+               [ngxMatColorPicker]="picker"
+               [formControlName]="name"
+               [name]="name"
+               [id]="name"
+               [type]="color"
+               [autocomplete]="autocomplete"
+               [placeholder]="display"
+               [readonly]="readonly"
+               [required]="required"
+               [tabindex]="tabindex" />
+        <ngx-mat-color-toggle matSuffix
+                              [for]="picker"></ngx-mat-color-toggle>
+        <ngx-mat-color-picker #picker
+                              [touchUi]="touchUi"></ngx-mat-color-picker>
+        <button *ngIf="clear && control.value"
+                matSuffix
+                mat-icon-button
+                aria-label="Clear"
+                (click)="clearValue($event)">
+            <mat-icon svgIcon="close"></mat-icon>
+        </button>
+        <mat-error>{{getErrors()}}</mat-error>
+    </mat-form-field>
+</ng-container>
+
+<ng-container *ngIf="isType('buttonToggle')">
+    <div class="mat-form-field-wrapper"
+         [formGroup]="formGroup">
+        <div class="mat-label-custom">
+            {{display}}<span *ngIf="required"> *</span>
+        </div>
+        <div>
+            <mat-button-toggle-group #_viewRef
+                                     (keydown.tab)="keydownTab($event);"
+                                     [formControlName]="name"
+                                     [name]="name"
+                                     [id]="name"
+                                     [placeholder]="display"
+                                     [readonly]="readonly"
+                                     [required]="required"
+                                     [tabindex]="tabindex">
+                <ng-container *ngFor="let option of options; let i=index">
+                    <mat-button-toggle [value]="option.value">{{option.display}}</mat-button-toggle>
+                </ng-container>
+            </mat-button-toggle-group>
+        </div>
+        <mat-error class="mat-label-error-custom">{{getErrors()}}</mat-error>
+    </div>
+</ng-container>
+
+<ng-container *ngIf="isType('buttonToggleMultiple')">
+    <div class="mat-form-field-wrapper"
+         [formGroup]="formGroup">
+        <div class="mat-label-custom">
+            {{display}}<span *ngIf="required"> *</span>
+        </div>
+        <mat-button-toggle-group #_viewRef
+                                 (keydown.tab)="keydownTab($event);"
+                                 [formControlName]="name"
+                                 [name]="name"
+                                 [id]="name"
+                                 [placeholder]="display"
+                                 [readonly]="readonly"
+                                 [required]="required"
+                                 [tabindex]="tabindex"
+                                 multiple>
+            <ng-container *ngFor="let option of options; let i=index">
+                <mat-button-toggle [value]="option.value">{{option.display}}</mat-button-toggle>
+            </ng-container>
+        </mat-button-toggle-group>
+        <mat-error class="mat-label-error-custom">{{getErrors()}}</mat-error>
+    </div>
+</ng-container>
+
+<ng-container *ngIf="isType('number') && !controlInfo.hidden">
+    <mat-form-field [formGroup]="formGroup">
+        <input #_viewRef
+               matInput
+               (keydown.tab)="keydownTab($event);"
+               [formControlName]="name"
+               [name]="name"
+               [id]="name"
+               [type]="type"
+               [autocomplete]="autocomplete"
+               [placeholder]="display"
+               [readonly]="readonly"
+               [required]="required"
+               [tabindex]="tabindex"
+               [step]="step" />
+        <button *ngIf="clear && control.value"
+                matSuffix
+                mat-icon-button
+                aria-label="Clear"
+                (click)="clearValue($event)">
+            <mat-icon svgIcon="close"></mat-icon>
+        </button>
+        <mat-error>{{getErrors()}}</mat-error>
+    </mat-form-field>
+</ng-container>
+
+<ng-container *ngIf="isType('phone') && !controlInfo.hidden">
+    <mat-form-field [formGroup]="formGroup">
+        <input #_viewRef
+               matInput
+               (keypress)="validatePhoneInput($event)"
+               (keydown.tab)="keydownTab($event);"
+               [formControlName]="name"
+               [name]="name"
+               [id]="name"
+               [type]="text"
+               [autocomplete]="autocomplete"
+               [placeholder]="display"
+               [readonly]="readonly"
+               [required]="required"
+               [tabindex]="tabindex" 
+               [maxlength]="10"
+               />
+        <button *ngIf="clear && control.value"
+                matSuffix
+                mat-icon-button
+                aria-label="Clear"
+                (click)="clearValue($event)">
+            <mat-icon svgIcon="close"></mat-icon>
+        </button>
+        <mat-error>{{getErrors()}}</mat-error>
+    </mat-form-field>
+</ng-container>

@@ -1,0 +1,42 @@
+<div *ngIf="stripeCardInformationForm">
+    <form [formGroup]="stripeCardInformationForm">
+        <div class="row mx-0">
+            <div class="col-12 col-md-6 mb-2">
+                <mat-form-field appearance="outline">
+                    <mat-label>Full Name</mat-label>
+                    <input matInput formControlName="name" (keyup)="updateStripeCard()">
+                </mat-form-field>
+            </div>
+            <div class="col-12 col-md-6 mb-2">
+                <mat-form-field appearance="outline">
+                    <mat-label>Card Number</mat-label>
+                    <input matInput formControlName="cardNumber" (keyup)="updateStripeCard()" 
+                    [placeholder]="cardNumberPlaceholder" [textMask]="{mask: cardNumberMask}">
+                </mat-form-field>
+            </div>
+        </div>   
+        <div class="row mx-0">
+            <div class="col-12 col-md-4 mb-2">
+                <mat-form-field appearance="outline">
+                    <mat-label>Month</mat-label>
+                    <input matInput formControlName="expirationMonth" (keyup)="updateStripeCard()"
+                    [placeholder]="monthPlaceholder" [textMask]="{mask: monthMask}">
+                </mat-form-field>
+            </div>
+            <div class="col-12 col-md-4 mb-2">
+                <mat-form-field appearance="outline">
+                    <mat-label>Year</mat-label>
+                    <input matInput formControlName="expirationYear" (keyup)="updateStripeCard()" 
+                    [placeholder]="yearPlaceholder" [textMask]="{mask: yearMask}">
+                </mat-form-field>
+            </div>
+            <div class="col-12 col-md-4 mb-2">
+                <mat-form-field appearance="outline">
+                    <mat-label>Cvc</mat-label>
+                    <input matInput formControlName="cvc" (keyup)="updateStripeCard()" 
+                    [placeholder]="cvcPlaceholder" [textMask]="{mask: cvcMask}">
+                </mat-form-field>
+            </div>
+        </div>               
+    </form>
+</div>

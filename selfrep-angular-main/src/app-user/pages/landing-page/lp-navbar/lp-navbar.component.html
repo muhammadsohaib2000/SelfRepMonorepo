@@ -1,0 +1,15 @@
+<nav>
+    <div class="container">
+        <a href="#" class="logo"><img src="../../../../assets/img/logo-blue.svg" class="company-logo"></a>         
+        <div class="menu-toggle" id="menu-toggle" onclick="document.getElementById('menu').classList.toggle('show')">&#9776;</div>
+        <div class="menu" id="menu">
+            <a class="btn btn-navbar" href="#home" onclick="document.getElementById('menu').classList.remove('show')">Welcome</a>
+            <a class="btn btn-navbar" href="#problem" onclick="document.getElementById('menu').classList.remove('show')">Solutions</a>
+            <a class="btn btn-navbar" href="#pricing" onclick="document.getElementById('menu').classList.remove('show')">Price and features</a>
+            <a class="btn btn-navbar" href="#steps" onclick="document.getElementById('menu').classList.remove('show')">Steps</a>            
+            <a class="btn btn-navbar" href="#contact" onclick="document.getElementById('menu').classList.remove('show')">Takeaway</a>
+        </div>        
+        <button class="btn btn-dark" type="button" (click)="showLoginDialog()">
+            {{ isLoggedIn ? 'MySelfRep Platform' : 'USERS LOGIN' }}
+          </button>    </div>
+</nav>

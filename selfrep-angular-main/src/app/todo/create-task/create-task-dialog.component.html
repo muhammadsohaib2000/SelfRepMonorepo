@@ -1,0 +1,72 @@
+<form autocomplete="off" #createTaskModal="ngForm" (ngSubmit)="save()">
+    <h1 mat-dialog-title>{{ "CreateNewTask" | localize }}</h1>
+    <div mat-dialog-content class="custom-mat-dialog-content" cdkDrag cdkDragRootElement=".cdk-overlay-pane">
+        <mat-tab-group>
+            <mat-tab [label]="'TaskDetails' | localize">
+                <br />
+                <div class="row m-0">
+                    <div class="col-md-6">
+                        <mat-form-field>
+                            <input matInput
+                                   name="name"
+                                   [placeholder]="'TaskName' | localize"
+                                   [(ngModel)]="task.name"
+                                   required
+                                   minlength="2"
+                                   maxlength="32"
+                                   tabindex="1" 
+                                   #nameValid="ngModel"/>
+                                   <mat-error *ngIf="nameValid.hasError('required')">{{ "NameRequired" | localize }}</mat-error>
+                        </mat-form-field>
+                        <mat-form-field>
+                            <mat-select [placeholder]="l('Priority')"
+                                        [(ngModel)]="task.priority"
+                                        name="priority"
+                                        tabindex="2">
+                                <mat-option [value]="0">{{ 'High' | localize }}</mat-option>
+                                <mat-option [value]="1">{{ 'Medium' | localize }}</mat-option>
+                                <mat-option [value]="2">{{ 'Low' | localize }}</mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                    </div>
+                    <div class="col-md-6">
+                        <mat-form-field>
+                            <input matInput
+                                   readonly
+                                   [matDatepicker]="dueDate"
+                                   name="dueDate"
+                                   [placeholder]="'DueDate' | localize"
+                                   [(ngModel)]="task.dueDate"
+                                   tabindex="3"
+                                   required
+                                   #dueDateValid="ngModel"/>
+                                   <mat-error *ngIf="dueDateValid.hasError('required')">{{ "dueDateValid" | localize }}</mat-error>
+                            <mat-datepicker-toggle [for]="dueDate"
+                                                   matSuffix
+                                                   tabindex="4"></mat-datepicker-toggle>
+                            <mat-datepicker touchUi #dueDate startView="multi-year"></mat-datepicker>
+                        </mat-form-field>
+                        <div class="checkbox-wrapper">
+                            <mat-checkbox name="isCompleted"  [(ngModel)]="task.isCompleted" tabindex="7">
+                                {{ "IsCompleted" | localize }}
+                            </mat-checkbox>
+                        </div>
+                    </div>
+                </div>
+            </mat-tab>
+        </mat-tab-group>
+    </div>
+    <div mat-dialog-actions align="end" class="buttons-padding">
+        <button mat-button type="button" [disabled]="saving" (click)="close(false)">
+            {{ "Cancel" | localize }}
+        </button>
+        <button mat-flat-button
+                type="submit"
+                flex="15"
+                color="primary"
+                [disabled]="!createTaskModal.form.valid || saving">
+            {{ "Save" | localize }}
+            <i class="fa fa-spin fa-spinner" *ngIf="saving"></i>
+        </button>
+    </div>
+</form>

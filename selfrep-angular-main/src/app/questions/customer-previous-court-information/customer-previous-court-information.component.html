@@ -1,0 +1,113 @@
+<div class="row mx-0">
+    <div class="col-12 col-md-6 pl-md-0">
+        <div class="h5 mb-0">
+            Court orders
+        </div>
+        <hr>
+        <mat-card class="mb-3 shadow" [busy]="!previousCourtInformationForm">
+    <mat-card-content>
+        <div [ngStyle]="{'min-height: 300px !important' : !previousCourtInformationForm}" class="d-block">
+            <form [formGroup]="previousCourtInformationForm" *ngIf="previousCourtInformationForm">
+                <div class="row mx-0 align-items-center justify-content-between">
+                    <div class="col-12 col-md-auto">
+                        <label>Is there a previous court order?</label>
+                    </div>
+                    <div class="toggle-container">
+                            <mat-button-toggle-group #previousCourtOrder="matButtonToggleGroup" class="mt-1"
+                            formControlName="previousCourtOrder">
+                            <mat-button-toggle [value]="false" aria-label="No">
+                                No
+                            </mat-button-toggle>
+                            <mat-button-toggle [value]="true" aria-label="Yes">
+                                Yes
+                            </mat-button-toggle>
+                        </mat-button-toggle-group>
+                    </div>
+                </div>
+                <hr>
+                <div class="row mx-0 align-items-center ">
+
+                    <div class="row mx-0 justify-content-center" *ngIf="previousCourtOrder.value == true">
+                        <div class="col-12">
+                            <label>City or town where court order signed</label>
+                            <mat-form-field appearance="outline">
+                                <input tabindex="1" matInput formControlName="courtCity">
+                            </mat-form-field>
+                        </div>
+                        <div class="col-12">
+                            <label>Judge that signed the order</label>
+                            <mat-form-field appearance="outline">
+                                <input tabindex="2" matInput formControlName="courtJudge">
+                            </mat-form-field>
+                        </div>
+                        <div class="col-12">
+                            <label> Date court order signed</label>
+                            <mat-form-field appearance="outline" (click)="courtDatePicker.open()">
+                                <input tabindex="3" matInput [matDatepicker]="courtDatePicker" readonly [max]="todayDate"
+                                       formControlName="courtDate">
+                                <mat-hint>YYYY/MM/DD</mat-hint>
+                                <mat-datepicker-toggle matSuffix
+                                                       [for]="courtDatePicker"></mat-datepicker-toggle>
+                                <mat-datepicker #courtDatePicker startView="multi-year"></mat-datepicker>
+                            </mat-form-field>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </mat-card-content>
+        </mat-card>
+    </div>
+    <div class="col-12 col-md-6 pr-md-0">
+        <div class="h5 mb-0">
+            Separation agreements
+        </div>
+        <hr>
+        <mat-card class="mb-3 shadow" [busy]="!previousSeparationInformationForm">
+    <mat-card-content>
+        <div [ngStyle]="{'min-height: 300px !important' : !previousSeparationInformationForm}" class="d-block">
+            <form [formGroup]="previousSeparationInformationForm" *ngIf="previousSeparationInformationForm">
+                <div class="row mx-0 align-items-center justify-content-between">
+                    <div class="col-12 col-md-auto">
+                        <label>Is there a previous separation agreement?</label>
+                    </div>
+                    <div class="toggle-container">
+                            <mat-button-toggle-group #previousSeparationAgreement="matButtonToggleGroup" class="mt-1"
+                            formControlName="previousSeparationAgreement">
+                            <mat-button-toggle [value]="false" aria-label="No">
+                                No
+                            </mat-button-toggle>
+                            <mat-button-toggle [value]="true" aria-label="Yes">
+                                Yes
+                            </mat-button-toggle>
+                        </mat-button-toggle-group>
+                    </div>
+                </div>
+                <hr>
+                <div class="row mx-0 align-items-center ">
+
+                    <div class="row mx-0 justify-content-center" *ngIf="previousSeparationAgreement.value == true">
+                        <div class="col-12">
+                            <label> Date separation agreement signed </label>
+                            <mat-form-field appearance="outline" (click)="separationDatePicker.open()">
+                                <input tabindex="4" matInput [matDatepicker]="separationDatePicker" readonly [max]="todayDate"
+                                       formControlName="separationDate">
+                                <mat-hint>YYYY/MM/DD</mat-hint>
+                                <mat-datepicker-toggle matSuffix
+                                                       [for]="separationDatePicker"></mat-datepicker-toggle>
+                                <mat-datepicker #separationDatePicker startView="multi-year"></mat-datepicker>
+                            </mat-form-field>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </mat-card-content>
+        </mat-card>
+    </div>
+</div>
+
+<ng-container *ngIf="mode == 'edit'">
+    <app-question-footer [btnPreviousVisible]="true"  [lastStep]="true"[isFirstTime]="isFirstTime" (action)="captureAction($event)"></app-question-footer>
+</ng-container>
+

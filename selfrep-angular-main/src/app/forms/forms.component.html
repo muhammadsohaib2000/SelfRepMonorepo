@@ -1,0 +1,62 @@
+<div class="busy" *ngIf="isLoading">
+    <div class="lds-ring">
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+    </div>
+</div>
+
+<mat-stepper #formStepper labelPosition="bottom" orientation="horizontal" class="bg-transparent">
+    <mat-step #GeneralStep [stepControl]="generalStepControl">
+        <ng-template matStepLabel> General</ng-template>
+        <app-customer-general-information [mode]="editMode" (action)="captureGeneralInformationAction($event)" (busy)="setBusyStatus($event)"> <!--(updateBusyStatus)="updateBusyStatus()"-->
+        </app-customer-general-information>
+    </mat-step>
+    <mat-step>
+        <ng-template matStepLabel> Address</ng-template>
+        <app-customer-address-information [mode]="editMode" (action)="captureGeneralInformationAction($event)" (busy)="setBusyStatus($event)">
+        </app-customer-address-information>
+    </mat-step>
+    <mat-step>
+        <ng-template matStepLabel> Other Party</ng-template>
+        <app-customer-exspouse-information [mode]="editMode" (action)="captureExSpouseInformationAction($event)" (busy)="setBusyStatus($event)"
+            (updateParentResidence)="updateParentResidence()"
+            (updateCustomerFormerSpouse)="updateCustomerFormerSpouse()">
+        </app-customer-exspouse-information>
+    </mat-step>
+    <mat-step>
+        <ng-template matStepLabel> Respondent </ng-template>
+        <app-customer-former-spouse [mode]="editMode" (action)="captureSpouseInformationAction($event)" (busy)="setBusyStatus($event)">
+        </app-customer-former-spouse>
+    </mat-step>
+    <mat-step>
+        <ng-template matStepLabel> Children</ng-template>
+        <app-customer-child-information [mode]="editMode" (action)="captureChildrenInformationAction($event)" (busy)="setBusyStatus($event)">
+        </app-customer-child-information>
+    </mat-step>
+    <mat-step>
+        <ng-template matStepLabel> Employment</ng-template>
+        <app-customer-employment-information [mode]="editMode" (action)="captureEmploymentInformation($event)" (busy)="setBusyStatus($event)">
+        </app-customer-employment-information>
+    </mat-step>
+    <mat-step>
+        <ng-template matStepLabel> Respondent Employment</ng-template>
+        <app-customer-respondent-employment-information [mode]="editMode"
+            (action)="captureRespondentEmpInformation($event)" (busy)="setBusyStatus($event)"></app-customer-respondent-employment-information>
+    </mat-step>
+    <mat-step>
+        <ng-template matStepLabel> Previous applications</ng-template>
+        <app-customer-previous-court-information [mode]="editMode" (action)="captureGeneralInformationAction($event)" (busy)="setBusyStatus($event)">
+        </app-customer-previous-court-information>
+    </mat-step>
+    <!--<mat-step>
+            <ng-template matStepLabel> Result</ng-template>
+            <app-open-document></app-open-document>
+        </mat-step>-->
+</mat-stepper>
+
+<div>
+
+
+</div>

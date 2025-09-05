@@ -1,0 +1,145 @@
+variables:
+  AWS_DEFAULT_REGION: "ca-central-1"
+  DOCKER_REGISTRY: "$AWS_ACCOUNT_ID.dkr.ecr.ca-central-1.amazonaws.com"
+  IMAGE_NAME: "selfrep-angular"
+
+stages:
+  - build
+  - deploy
+
+docker-build-staging:
+  # Use the official docker image.
+  image: docker:latest
+  stage: build
+  services:
+    - docker:dind
+    
+  variables:
+    # Tell docker CLI how to talk to Docker daemon; see
+    # https://docs.gitlab.com/ee/ci/docker/using_docker_build.html#use-docker-in-docker-executor
+    DOCKER_HOST: tcp://docker:2375/
+    DOCKER_TLS_CERTDIR: ""
+  
+  before_script:
+        # Create a tag using the commit and the job ID
+    - export TAG=${CI_COMMIT_SHORT_SHA}-${CI_JOB_ID}
+
+    - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" $CI_REGISTRY
+
+  script:
+    # Build and push the real image
+    - docker build -t $CI_REGISTRY_IMAGE:$TAG .
+    - docker push $CI_REGISTRY_IMAGE:$TAG
+
+    # Retag and push the image to have a latest tag
+    - docker tag $CI_REGISTRY_IMAGE:$TAG $CI_REGISTRY_IMAGE:latest
+    - docker push $CI_REGISTRY_IMAGE:latest
+  only:
+    - development
+
+docker-deploy-staging:
+  image: alpine:latest
+  stage: deploy
+  before_script:
+    - apk update && apk add openssh-client
+    - eval $(ssh-agent -s)
+    - echo "$ID_RSA" | tr -d '\r' | ssh-add -
+    - mkdir -p ~/.ssh
+    - chmod 700 ~/.ssh
+    
+  script:
+    # Login into registry
+    - ssh -o StrictHostKeyChecking=no $SERVER_USER@$SERVER_IP "docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY"
+    # Update container
+    - ssh -o StrictHostKeyChecking=no $SERVER_USER@$SERVER_IP "cd /var/www/html/selfrep-angular &&  docker compose pull && docker compose up -d && docker image prune -af"
+  only:
+    - development
+
+docker-build-prod:
+  # Use the official docker image.
+  image: docker:latest
+  stage: build
+  services:
+    - docker:dind
+    
+  variables:
+    # Tell docker CLI how to talk to Docker daemon; see
+    # https://docs.gitlab.com/ee/ci/docker/using_docker_build.html#use-docker-in-docker-executor
+    DOCKER_HOST: tcp://docker:2375/
+    DOCKER_TLS_CERTDIR: ""
+  
+  before_script:
+        # Create a tag using the commit and the job ID
+    - export TAG=${CI_COMMIT_SHORT_SHA}-${CI_JOB_ID}
+
+    - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" $CI_REGISTRY
+
+  script:
+    # Build and push the real image
+    - docker build -f Dockerfile.Prod -t $CI_REGISTRY_IMAGE:$TAG .
+    - docker push $CI_REGISTRY_IMAGE:$TAG
+
+    # Retag and push the image to have a latest tag
+    - docker tag $CI_REGISTRY_IMAGE:$TAG $CI_REGISTRY_IMAGE:prod
+    - docker push $CI_REGISTRY_IMAGE:prod
+  only:
+    - main
+
+docker-deploy-prod:
+  image: alpine:latest
+  stage: deploy
+  before_script:
+    - apk update && apk add openssh-client
+    - eval $(ssh-agent -s)
+    - echo "$ID_RSA_PROD" | tr -d '\r' | ssh-add -
+    - mkdir -p ~/.ssh
+    - chmod 700 ~/.ssh
+    
+  script:
+    # Login into registry
+    - ssh -o StrictHostKeyChecking=no $SERVER_USER_PROD@$SERVER_IP_PROD "docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY"
+    # Update container
+    - ssh -o StrictHostKeyChecking=no $SERVER_USER_PROD@$SERVER_IP_PROD "cd /home/ubuntu/docker/selfrep/angular &&  docker compose pull && docker compose up -d && docker image prune -af"
+  only:
+    - main
+
+docker-build-uat:
+  image: 
+    name: amazon/aws-cli:latest
+    entrypoint: [""]
+  services:
+    - docker:dind
+  stage: build
+  variables:
+    DOCKER_HOST: tcp://docker:2375/
+    DOCKER_TLS_CERTDIR: ""
+
+  before_script:
+    - amazon-linux-extras install docker
+    - aws configure set aws_access_key_id $AWS_ACCESS_KEY_ID
+    - aws configure set aws_secret_access_key $AWS_SECRET_ACCESS_KEY
+    - aws configure set default.region $AWS_DEFAULT_REGION
+    - aws ecr get-login-password --region $AWS_DEFAULT_REGION | docker login --username AWS --password-stdin $DOCKER_REGISTRY
+
+  script:
+    - docker build -f Dockerfile.Uat -t $DOCKER_REGISTRY/$IMAGE_NAME:$CI_COMMIT_SHORT_SHA .
+    - docker tag $DOCKER_REGISTRY/$IMAGE_NAME:$CI_COMMIT_SHORT_SHA $DOCKER_REGISTRY/$IMAGE_NAME:uat
+    - docker push $DOCKER_REGISTRY/$IMAGE_NAME:uat
+
+  only:
+    - uat
+
+
+docker-deploy-uat:
+  image:
+    name: amazon/aws-cli:latest
+    entrypoint: [""]
+  stage: deploy
+  before_script:
+    - aws configure set aws_access_key_id $AWS_ACCESS_KEY_ID
+    - aws configure set aws_secret_access_key $AWS_SECRET_ACCESS_KEY
+    - aws configure set default.region $AWS_DEFAULT_REGION
+  script:
+    - aws ecs update-service --cluster MySelfrep-APP --service selfrep-angular-service --force-new-deployment --region $AWS_DEFAULT_REGION
+  only:
+    - uat

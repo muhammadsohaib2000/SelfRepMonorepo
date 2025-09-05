@@ -1,0 +1,118 @@
+<form autocomplete="off" #settingsModal="ngForm" (ngSubmit)="save()">
+    <h1 mat-dialog-title>{{ "Settings" | localize }}</h1>
+    <mat-dialog-content class="custom-mat-dialog-content" cdkDrag cdkDragRootElement=".cdk-overlay-pane">
+        <mat-tab-group>
+            <mat-tab [label]="'GeneralSettings' | localize" *ngIf="isSuperAdminUser">
+                <br />
+                <div class="row m-0">
+                    <ng-container>
+                        <div class="col-md-6">
+                            <mat-form-field>
+                                <input matInput
+                                       name="appName"
+                                       [placeholder]="'AppName' | localize"
+                                       [(ngModel)]="appSetting.appName"
+                                       required
+                                       minlength="2"
+                                       maxlength="32"
+                                       tabindex="1" />
+                            </mat-form-field>
+                        </div>
+                    </ng-container>
+                    <ng-template #hiddenAppName>
+                        <input name="appName"
+                               [(ngModel)]="appSetting.appName"
+                               required
+                               type="hidden" />
+                    </ng-template>
+                    <ng-container *ngIf="appSetting.changeLogoImage || canChangeLogoImage">
+                        <div class="col-md-6">
+                            <mat-form-field>
+                                <input matInput
+                                       name="logo"
+                                       [placeholder]="'CoreLogo' | localize"
+                                       [(ngModel)]="appSetting.logoName"
+                                       disabled="disabled"
+                                       required
+                                       minlength="2"
+                                       maxlength="32"
+                                       tabindex="4" />
+                                <button mat-icon-button matSuffix
+                                        (click)="changeLogo()"
+                                        [attr.aria-label]="'change logo'"
+                                        matTooltip="{{'ChangeLogo' | localize}}">
+                                    <mat-icon>image_search</mat-icon>
+                                </button>
+                            </mat-form-field>
+                        </div>
+                    </ng-container>
+                </div>
+                <ng-container *ngIf="appSetting.changeLogoImage || canChangeLogoImage">
+                    <div class="row m-0">
+                        <div class="col-md-12 text-center">
+                            <img [src]="appSetting.logo" [style.border]="appSetting.logo ? '0px solid black' : 'none'" />
+                        </div>
+                    </div>
+                </ng-container>
+            </mat-tab>
+            <mat-tab [label]="'Themes' | localize" *ngIf="isSuperAdminUser">
+                <br />
+                <div class="row m-0">
+                    <div class="col-md-12">
+                        <ul class="demo-choose-skin">
+                            <li *ngFor="let theme of themes" [ngClass]="{'active': selectedThemeCssClass == theme.cssClass}" (click)="setTheme(theme)">
+                                <div class="{{theme.cssClass}}"></div>
+                                <span>{{theme.name}}</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </mat-tab>
+            <mat-tab [label]="'Authentication' | localize" *ngIf="isSuperAdminUser">
+                <br />
+                <div class="row m-0">
+                    <div class="col-md-6">
+                        <div class="mat-slide-container">
+                            <mat-slide-toggle [checked]="twoFactorAuth" (change)="onChangeTwoFactor($event)"></mat-slide-toggle>
+                            <p>{{'EnableOrDisabledTwoFactor' | localize}}</p>
+                        </div>
+                    </div>
+                </div>
+            </mat-tab>
+            <mat-tab [label]="'Tenants' | localize" *ngIf="isSuperAdminUser && canChangeShowTentant">
+                <br />
+                <div class="row m-0">
+                    <ng-container *ngIf="canChangeShowTentant">
+                        <div class="col-md-6">
+                            <div class="mat-slide-container">
+                                <mat-slide-toggle [checked]="appSetting.showTentants" (change)="onChangeShowTentants($event)"></mat-slide-toggle>
+                                <p>{{'EnableOrDisabledTentant' | localize}}</p>
+                            </div>
+                        </div>
+                    </ng-container>
+                    <ng-container *ngIf="canChangeLogoImage">
+                        <div class="col-md-6">
+                            <div class="mat-slide-container">
+                                <mat-slide-toggle [checked]="appSetting.changeLogoImage" (change)="onChangeLogoImage($event)"></mat-slide-toggle>
+                                <p>{{'EnableOrDisabledChangeLogoImage' | localize}}</p>
+                            </div>
+                        </div>
+                    </ng-container>
+                </div>
+            </mat-tab>
+        </mat-tab-group>
+    </mat-dialog-content>
+    <div mat-dialog-actions align="end" class="buttons-padding">
+        <button mat-button type="button" (click)="close(false)" [disabled]="isSavingSettings">
+            {{ "Cancel" | localize }}
+        </button>
+        <button mat-flat-button
+                type="submit"
+                flex="15"
+                color="primary"
+                [disabled]="!formGroupBirthday.valid || !settingsModal.form.valid || isSavingSettings">
+            {{ "Save" | localize }}
+            <i class="fa fa-spin fa-spinner" *ngIf="isSavingSettings"></i>
+        </button>
+    </div>
+</form>

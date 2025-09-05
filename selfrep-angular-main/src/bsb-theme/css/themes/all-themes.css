@@ -1,0 +1,2521 @@
+:root {
+    --custom-color: #E20074;
+}
+
+.theme-custom .navbar {
+    background-color: var(--custom-color);
+}
+
+.theme-custom .navbar-brand {
+    color: #fff;
+}
+
+    .theme-custom .navbar-brand:hover {
+        color: #fff;
+    }
+
+    .theme-custom .navbar-brand:active {
+        color: #fff;
+    }
+
+    .theme-custom .navbar-brand:focus {
+        color: #fff;
+    }
+
+.theme-custom .nav > li > a {
+    color: #fff;
+}
+
+    .theme-custom .nav > li > a:hover {
+        background-color: transparent;
+    }
+
+    .theme-custom .nav > li > a:focus {
+        background-color: transparent;
+    }
+
+.theme-custom .nav .open > a {
+    background-color: transparent;
+}
+
+    .theme-custom .nav .open > a:hover {
+        background-color: transparent;
+    }
+
+    .theme-custom .nav .open > a:focus {
+        background-color: transparent;
+    }
+
+.theme-custom .bars {
+    color: #fff;
+}
+
+.theme-custom .sidebar .menu .list li.active {
+    background-color: transparent;
+}
+
+    .theme-custom .sidebar .menu .list li.active > :first-child i, .theme-custom .sidebar .menu .list li.active > :first-child span {
+        color: var(--custom-color);
+    }
+
+.theme-custom .sidebar .menu .list .toggled {
+    background-color: transparent;
+}
+
+.theme-custom .sidebar .menu .list .ml-menu {
+    background-color: transparent;
+}
+
+.theme-custom .sidebar .legal {
+    background-color: #fff;
+}
+
+    .theme-custom .sidebar .legal .copyright a {
+        color: var(--custom-color) !important;
+    }
+
+.demo-choose-skin .custom {
+    background-color: var(--custom-color);
+}
+
+.theme-custom .home-back {
+    background-image: url("/assets/images/Cityscape.jpg");
+}
+
+
+.theme-red .navbar {
+    background-color: #F44336;
+}
+
+.theme-red .navbar-brand {
+    color: #fff;
+}
+
+    .theme-red .navbar-brand:hover {
+        color: #fff;
+    }
+
+    .theme-red .navbar-brand:active {
+        color: #fff;
+    }
+
+    .theme-red .navbar-brand:focus {
+        color: #fff;
+    }
+
+.theme-red .nav > li > a {
+    color: #fff;
+}
+
+    .theme-red .nav > li > a:hover {
+        background-color: transparent;
+    }
+
+    .theme-red .nav > li > a:focus {
+        background-color: transparent;
+    }
+
+.theme-red .nav .open > a {
+    background-color: transparent;
+}
+
+    .theme-red .nav .open > a:hover {
+        background-color: transparent;
+    }
+
+    .theme-red .nav .open > a:focus {
+        background-color: transparent;
+    }
+
+.theme-red .bars {
+    color: #fff;
+}
+
+.theme-red .sidebar .menu .list li.active {
+    background-color: transparent;
+}
+
+    .theme-red .sidebar .menu .list li.active > :first-child i, .theme-red .sidebar .menu .list li.active > :first-child span {
+        color: #F44336;
+    }
+
+.theme-red .sidebar .menu .list .toggled {
+    background-color: transparent;
+}
+
+.theme-red .sidebar .menu .list .ml-menu {
+    background-color: transparent;
+}
+
+.theme-red .sidebar .legal {
+    background-color: #fff;
+}
+
+    .theme-red .sidebar .legal .copyright a {
+        color: #F44336 !important;
+    }
+
+.theme-red .home-back {
+    background-image: url("/assets/images/Cityscape.jpg");
+}
+
+.theme-pink .navbar {
+    background-color: #E91E63;
+}
+
+.theme-pink .navbar-brand {
+    color: #fff;
+}
+
+    .theme-pink .navbar-brand:hover {
+        color: #fff;
+    }
+
+    .theme-pink .navbar-brand:active {
+        color: #fff;
+    }
+
+    .theme-pink .navbar-brand:focus {
+        color: #fff;
+    }
+
+.theme-pink .nav > li > a {
+    color: #fff;
+}
+
+    .theme-pink .nav > li > a:hover {
+        background-color: transparent;
+    }
+
+    .theme-pink .nav > li > a:focus {
+        background-color: transparent;
+    }
+
+.theme-pink .nav .open > a {
+    background-color: transparent;
+}
+
+    .theme-pink .nav .open > a:hover {
+        background-color: transparent;
+    }
+
+    .theme-pink .nav .open > a:focus {
+        background-color: transparent;
+    }
+
+.theme-pink .bars {
+    color: #fff;
+}
+
+.theme-pink .sidebar .menu .list li.active {
+    background-color: transparent;
+}
+
+    .theme-pink .sidebar .menu .list li.active > :first-child i, .theme-pink .sidebar .menu .list li.active > :first-child span {
+        color: #E91E63;
+    }
+
+.theme-pink .sidebar .menu .list .toggled {
+    background-color: transparent;
+}
+
+.theme-pink .sidebar .menu .list .ml-menu {
+    background-color: transparent;
+}
+
+.theme-pink .sidebar .legal {
+    background-color: #fff;
+}
+
+    .theme-pink .sidebar .legal .copyright a {
+        color: #E91E63 !important;
+    }
+
+.theme-pink .home-back {
+    background-image: url("/assets/images/Cityscape.jpg");
+}
+
+.theme-purple .navbar {
+    background-color: #9C27B0;
+}
+
+.theme-purple .navbar-brand {
+    color: #fff;
+}
+
+    .theme-purple .navbar-brand:hover {
+        color: #fff;
+    }
+
+    .theme-purple .navbar-brand:active {
+        color: #fff;
+    }
+
+    .theme-purple .navbar-brand:focus {
+        color: #fff;
+    }
+
+.theme-purple .nav > li > a {
+    color: #fff;
+}
+
+    .theme-purple .nav > li > a:hover {
+        background-color: transparent;
+    }
+
+    .theme-purple .nav > li > a:focus {
+        background-color: transparent;
+    }
+
+.theme-purple .nav .open > a {
+    background-color: transparent;
+}
+
+    .theme-purple .nav .open > a:hover {
+        background-color: transparent;
+    }
+
+    .theme-purple .nav .open > a:focus {
+        background-color: transparent;
+    }
+
+.theme-purple .bars {
+    color: #fff;
+}
+
+.theme-purple .sidebar .menu .list li.active {
+    background-color: transparent;
+}
+
+    .theme-purple .sidebar .menu .list li.active > :first-child i, .theme-purple .sidebar .menu .list li.active > :first-child span {
+        color: #9C27B0;
+    }
+
+.theme-purple .sidebar .menu .list .toggled {
+    background-color: transparent;
+}
+
+.theme-purple .sidebar .menu .list .ml-menu {
+    background-color: transparent;
+}
+
+.theme-purple .sidebar .legal {
+    background-color: #fff;
+}
+
+    .theme-purple .sidebar .legal .copyright a {
+        color: #9C27B0 !important;
+    }
+
+.theme-pink .home-back {
+    background-image: url("/assets/images/Cityscape.jpg");
+}
+
+.theme-deep-purple .navbar {
+    background-color: #673AB7;
+}
+
+.theme-deep-purple .navbar-brand {
+    color: #fff;
+}
+
+    .theme-deep-purple .navbar-brand:hover {
+        color: #fff;
+    }
+
+    .theme-deep-purple .navbar-brand:active {
+        color: #fff;
+    }
+
+    .theme-deep-purple .navbar-brand:focus {
+        color: #fff;
+    }
+
+.theme-deep-purple .nav > li > a {
+    color: #fff;
+}
+
+    .theme-deep-purple .nav > li > a:hover {
+        background-color: transparent;
+    }
+
+    .theme-deep-purple .nav > li > a:focus {
+        background-color: transparent;
+    }
+
+.theme-deep-purple .nav .open > a {
+    background-color: transparent;
+}
+
+    .theme-deep-purple .nav .open > a:hover {
+        background-color: transparent;
+    }
+
+    .theme-deep-purple .nav .open > a:focus {
+        background-color: transparent;
+    }
+
+.theme-deep-purple .bars {
+    color: #fff;
+}
+
+.theme-deep-purple .sidebar .menu .list li.active {
+    background-color: transparent;
+}
+
+    .theme-deep-purple .sidebar .menu .list li.active > :first-child i, .theme-deep-purple .sidebar .menu .list li.active > :first-child span {
+        color: #673AB7;
+    }
+
+.theme-deep-purple .sidebar .menu .list .toggled {
+    background-color: transparent;
+}
+
+.theme-deep-purple .sidebar .menu .list .ml-menu {
+    background-color: transparent;
+}
+
+.theme-deep-purple .sidebar .legal {
+    background-color: #fff;
+}
+
+    .theme-deep-purple .sidebar .legal .copyright a {
+        color: #673AB7 !important;
+    }
+
+.theme-indigo .navbar {
+    background-color: #3F51B5;
+}
+
+.theme-indigo .navbar-brand {
+    color: #fff;
+}
+
+    .theme-indigo .navbar-brand:hover {
+        color: #fff;
+    }
+
+    .theme-indigo .navbar-brand:active {
+        color: #fff;
+    }
+
+    .theme-indigo .navbar-brand:focus {
+        color: #fff;
+    }
+
+.theme-indigo .nav > li > a {
+    color: #fff;
+}
+
+    .theme-indigo .nav > li > a:hover {
+        background-color: transparent;
+    }
+
+    .theme-indigo .nav > li > a:focus {
+        background-color: transparent;
+    }
+
+.theme-indigo .nav .open > a {
+    background-color: transparent;
+}
+
+    .theme-indigo .nav .open > a:hover {
+        background-color: transparent;
+    }
+
+    .theme-indigo .nav .open > a:focus {
+        background-color: transparent;
+    }
+
+.theme-indigo .bars {
+    color: #fff;
+}
+
+.theme-indigo .sidebar .menu .list li.active {
+    background-color: transparent;
+}
+
+    .theme-indigo .sidebar .menu .list li.active > :first-child i, .theme-indigo .sidebar .menu .list li.active > :first-child span {
+        color: #3F51B5;
+    }
+
+.theme-indigo .sidebar .menu .list .toggled {
+    background-color: transparent;
+}
+
+.theme-indigo .sidebar .menu .list .ml-menu {
+    background-color: transparent;
+}
+
+.theme-indigo .sidebar .legal {
+    background-color: #fff;
+}
+
+    .theme-indigo .sidebar .legal .copyright a {
+        color: #3F51B5 !important;
+    }
+
+.theme-blue .navbar {
+    background-color: #2196F3;
+}
+
+.theme-blue .navbar-brand {
+    color: #fff;
+}
+
+    .theme-blue .navbar-brand:hover {
+        color: #fff;
+    }
+
+    .theme-blue .navbar-brand:active {
+        color: #fff;
+    }
+
+    .theme-blue .navbar-brand:focus {
+        color: #fff;
+    }
+
+.theme-blue .nav > li > a {
+    color: #fff;
+}
+
+    .theme-blue .nav > li > a:hover {
+        background-color: transparent;
+    }
+
+    .theme-blue .nav > li > a:focus {
+        background-color: transparent;
+    }
+
+.theme-blue .nav .open > a {
+    background-color: transparent;
+}
+
+    .theme-blue .nav .open > a:hover {
+        background-color: transparent;
+    }
+
+    .theme-blue .nav .open > a:focus {
+        background-color: transparent;
+    }
+
+.theme-blue .bars {
+    color: #fff;
+}
+
+.theme-blue .sidebar .menu .list li.active {
+    background-color: transparent;
+}
+
+    .theme-blue .sidebar .menu .list li.active > :first-child i, .theme-blue .sidebar .menu .list li.active > :first-child span {
+        color: #2196F3;
+    }
+
+.theme-blue .sidebar .menu .list .toggled {
+    background-color: transparent;
+}
+
+.theme-blue .sidebar .menu .list .ml-menu {
+    background-color: transparent;
+}
+
+.theme-blue .sidebar .legal {
+    background-color: #fff;
+}
+
+    .theme-blue .sidebar .legal .copyright a {
+        color: #2196F3 !important;
+    }
+
+.theme-light-blue .navbar {
+    background-color: #03A9F4;
+}
+
+.theme-light-blue .navbar-brand {
+    color: #fff;
+}
+
+    .theme-light-blue .navbar-brand:hover {
+        color: #fff;
+    }
+
+    .theme-light-blue .navbar-brand:active {
+        color: #fff;
+    }
+
+    .theme-light-blue .navbar-brand:focus {
+        color: #fff;
+    }
+
+.theme-light-blue .nav > li > a {
+    color: #fff;
+}
+
+    .theme-light-blue .nav > li > a:hover {
+        background-color: transparent;
+    }
+
+    .theme-light-blue .nav > li > a:focus {
+        background-color: transparent;
+    }
+
+.theme-light-blue .nav .open > a {
+    background-color: transparent;
+}
+
+    .theme-light-blue .nav .open > a:hover {
+        background-color: transparent;
+    }
+
+    .theme-light-blue .nav .open > a:focus {
+        background-color: transparent;
+    }
+
+.theme-light-blue .bars {
+    color: #fff;
+}
+
+.theme-light-blue .sidebar .menu .list li.active {
+    background-color: transparent;
+}
+
+    .theme-light-blue .sidebar .menu .list li.active > :first-child i, .theme-light-blue .sidebar .menu .list li.active > :first-child span {
+        color: #03A9F4;
+    }
+
+.theme-light-blue .sidebar .menu .list .toggled {
+    background-color: transparent;
+}
+
+.theme-light-blue .sidebar .menu .list .ml-menu {
+    background-color: transparent;
+}
+
+.theme-light-blue .sidebar .legal {
+    background-color: #fff;
+}
+
+    .theme-light-blue .sidebar .legal .copyright a {
+        color: #03A9F4 !important;
+    }
+
+.theme-cyan .navbar {
+    background-color: #00BCD4;
+}
+
+.theme-cyan .navbar-brand {
+    color: #fff;
+}
+
+    .theme-cyan .navbar-brand:hover {
+        color: #fff;
+    }
+
+    .theme-cyan .navbar-brand:active {
+        color: #fff;
+    }
+
+    .theme-cyan .navbar-brand:focus {
+        color: #fff;
+    }
+
+.theme-cyan .nav > li > a {
+    color: #fff;
+}
+
+    .theme-cyan .nav > li > a:hover {
+        background-color: transparent;
+    }
+
+    .theme-cyan .nav > li > a:focus {
+        background-color: transparent;
+    }
+
+.theme-cyan .nav .open > a {
+    background-color: transparent;
+}
+
+    .theme-cyan .nav .open > a:hover {
+        background-color: transparent;
+    }
+
+    .theme-cyan .nav .open > a:focus {
+        background-color: transparent;
+    }
+
+.theme-cyan .bars {
+    color: #fff;
+}
+
+.theme-cyan .sidebar .menu .list li.active {
+    background-color: transparent;
+}
+
+    .theme-cyan .sidebar .menu .list li.active > :first-child i, .theme-cyan .sidebar .menu .list li.active > :first-child span {
+        color: #00BCD4;
+    }
+
+.theme-cyan .sidebar .menu .list .toggled {
+    background-color: transparent;
+}
+
+.theme-cyan .sidebar .menu .list .ml-menu {
+    background-color: transparent;
+}
+
+.theme-cyan .sidebar .legal {
+    background-color: #fff;
+}
+
+    .theme-cyan .sidebar .legal .copyright a {
+        color: #00BCD4 !important;
+    }
+
+.theme-teal .navbar {
+    background-color: #009688;
+}
+
+.theme-teal .navbar-brand {
+    color: #fff;
+}
+
+    .theme-teal .navbar-brand:hover {
+        color: #fff;
+    }
+
+    .theme-teal .navbar-brand:active {
+        color: #fff;
+    }
+
+    .theme-teal .navbar-brand:focus {
+        color: #fff;
+    }
+
+.theme-teal .nav > li > a {
+    color: #fff;
+}
+
+    .theme-teal .nav > li > a:hover {
+        background-color: transparent;
+    }
+
+    .theme-teal .nav > li > a:focus {
+        background-color: transparent;
+    }
+
+.theme-teal .nav .open > a {
+    background-color: transparent;
+}
+
+    .theme-teal .nav .open > a:hover {
+        background-color: transparent;
+    }
+
+    .theme-teal .nav .open > a:focus {
+        background-color: transparent;
+    }
+
+.theme-teal .bars {
+    color: #fff;
+}
+
+.theme-teal .sidebar .menu .list li.active {
+    background-color: transparent;
+}
+
+    .theme-teal .sidebar .menu .list li.active > :first-child i, .theme-teal .sidebar .menu .list li.active > :first-child span {
+        color: #009688;
+    }
+
+.theme-teal .sidebar .menu .list .toggled {
+    background-color: transparent;
+}
+
+.theme-teal .sidebar .menu .list .ml-menu {
+    background-color: transparent;
+}
+
+.theme-teal .sidebar .legal {
+    background-color: #fff;
+}
+
+    .theme-teal .sidebar .legal .copyright a {
+        color: #009688 !important;
+    }
+
+.theme-green .navbar {
+    background-color: #4CAF50;
+}
+
+.theme-green .navbar-brand {
+    color: #fff;
+}
+
+    .theme-green .navbar-brand:hover {
+        color: #fff;
+    }
+
+    .theme-green .navbar-brand:active {
+        color: #fff;
+    }
+
+    .theme-green .navbar-brand:focus {
+        color: #fff;
+    }
+
+.theme-green .nav > li > a {
+    color: #fff;
+}
+
+    .theme-green .nav > li > a:hover {
+        background-color: transparent;
+    }
+
+    .theme-green .nav > li > a:focus {
+        background-color: transparent;
+    }
+
+.theme-green .nav .open > a {
+    background-color: transparent;
+}
+
+    .theme-green .nav .open > a:hover {
+        background-color: transparent;
+    }
+
+    .theme-green .nav .open > a:focus {
+        background-color: transparent;
+    }
+
+.theme-green .bars {
+    color: #fff;
+}
+
+.theme-green .sidebar .menu .list li.active {
+    background-color: transparent;
+}
+
+    .theme-green .sidebar .menu .list li.active > :first-child i, .theme-green .sidebar .menu .list li.active > :first-child span {
+        color: #4CAF50;
+    }
+
+.theme-green .sidebar .menu .list .toggled {
+    background-color: transparent;
+}
+
+.theme-green .sidebar .menu .list .ml-menu {
+    background-color: transparent;
+}
+
+.theme-green .sidebar .legal {
+    background-color: #fff;
+}
+
+    .theme-green .sidebar .legal .copyright a {
+        color: #4CAF50 !important;
+    }
+
+.theme-light-green .navbar {
+    background-color: #8BC34A;
+}
+
+.theme-light-green .navbar-brand {
+    color: #fff;
+}
+
+    .theme-light-green .navbar-brand:hover {
+        color: #fff;
+    }
+
+    .theme-light-green .navbar-brand:active {
+        color: #fff;
+    }
+
+    .theme-light-green .navbar-brand:focus {
+        color: #fff;
+    }
+
+.theme-light-green .nav > li > a {
+    color: #fff;
+}
+
+    .theme-light-green .nav > li > a:hover {
+        background-color: transparent;
+    }
+
+    .theme-light-green .nav > li > a:focus {
+        background-color: transparent;
+    }
+
+.theme-light-green .nav .open > a {
+    background-color: transparent;
+}
+
+    .theme-light-green .nav .open > a:hover {
+        background-color: transparent;
+    }
+
+    .theme-light-green .nav .open > a:focus {
+        background-color: transparent;
+    }
+
+.theme-light-green .bars {
+    color: #fff;
+}
+
+.theme-light-green .sidebar .menu .list li.active {
+    background-color: transparent;
+}
+
+    .theme-light-green .sidebar .menu .list li.active > :first-child i, .theme-light-green .sidebar .menu .list li.active > :first-child span {
+        color: #8BC34A;
+    }
+
+.theme-light-green .sidebar .menu .list .toggled {
+    background-color: transparent;
+}
+
+.theme-light-green .sidebar .menu .list .ml-menu {
+    background-color: transparent;
+}
+
+.theme-light-green .sidebar .legal {
+    background-color: #fff;
+}
+
+    .theme-light-green .sidebar .legal .copyright a {
+        color: #8BC34A !important;
+    }
+
+.theme-lime .navbar {
+    background-color: #CDDC39;
+}
+
+.theme-lime .navbar-brand {
+    color: #fff;
+}
+
+    .theme-lime .navbar-brand:hover {
+        color: #fff;
+    }
+
+    .theme-lime .navbar-brand:active {
+        color: #fff;
+    }
+
+    .theme-lime .navbar-brand:focus {
+        color: #fff;
+    }
+
+.theme-lime .nav > li > a {
+    color: #fff;
+}
+
+    .theme-lime .nav > li > a:hover {
+        background-color: transparent;
+    }
+
+    .theme-lime .nav > li > a:focus {
+        background-color: transparent;
+    }
+
+.theme-lime .nav .open > a {
+    background-color: transparent;
+}
+
+    .theme-lime .nav .open > a:hover {
+        background-color: transparent;
+    }
+
+    .theme-lime .nav .open > a:focus {
+        background-color: transparent;
+    }
+
+.theme-lime .bars {
+    color: #fff;
+}
+
+.theme-lime .sidebar .menu .list li.active {
+    background-color: transparent;
+}
+
+    .theme-lime .sidebar .menu .list li.active > :first-child i, .theme-lime .sidebar .menu .list li.active > :first-child span {
+        color: #CDDC39;
+    }
+
+.theme-lime .sidebar .menu .list .toggled {
+    background-color: transparent;
+}
+
+.theme-lime .sidebar .menu .list .ml-menu {
+    background-color: transparent;
+}
+
+.theme-lime .sidebar .legal {
+    background-color: #fff;
+}
+
+    .theme-lime .sidebar .legal .copyright a {
+        color: #CDDC39 !important;
+    }
+
+.theme-yellow .navbar {
+    background-color: #FFEB3B;
+}
+
+.theme-yellow .navbar-brand {
+    color: #fff;
+}
+
+    .theme-yellow .navbar-brand:hover {
+        color: #fff;
+    }
+
+    .theme-yellow .navbar-brand:active {
+        color: #fff;
+    }
+
+    .theme-yellow .navbar-brand:focus {
+        color: #fff;
+    }
+
+.theme-yellow .nav > li > a {
+    color: #fff;
+}
+
+    .theme-yellow .nav > li > a:hover {
+        background-color: transparent;
+    }
+
+    .theme-yellow .nav > li > a:focus {
+        background-color: transparent;
+    }
+
+.theme-yellow .nav .open > a {
+    background-color: transparent;
+}
+
+    .theme-yellow .nav .open > a:hover {
+        background-color: transparent;
+    }
+
+    .theme-yellow .nav .open > a:focus {
+        background-color: transparent;
+    }
+
+.theme-yellow .bars {
+    color: #fff;
+}
+
+.theme-yellow .sidebar .menu .list li.active {
+    background-color: transparent;
+}
+
+    .theme-yellow .sidebar .menu .list li.active > :first-child i, .theme-yellow .sidebar .menu .list li.active > :first-child span {
+        color: #FFEB3B;
+    }
+
+.theme-yellow .sidebar .menu .list .toggled {
+    background-color: transparent;
+}
+
+.theme-yellow .sidebar .menu .list .ml-menu {
+    background-color: transparent;
+}
+
+.theme-yellow .sidebar .legal {
+    background-color: #fff;
+}
+
+    .theme-yellow .sidebar .legal .copyright a {
+        color: #FFEB3B !important;
+    }
+
+.theme-amber .navbar {
+    background-color: #FFC107;
+}
+
+.theme-amber .navbar-brand {
+    color: #fff;
+}
+
+    .theme-amber .navbar-brand:hover {
+        color: #fff;
+    }
+
+    .theme-amber .navbar-brand:active {
+        color: #fff;
+    }
+
+    .theme-amber .navbar-brand:focus {
+        color: #fff;
+    }
+
+.theme-amber .nav > li > a {
+    color: #fff;
+}
+
+    .theme-amber .nav > li > a:hover {
+        background-color: transparent;
+    }
+
+    .theme-amber .nav > li > a:focus {
+        background-color: transparent;
+    }
+
+.theme-amber .nav .open > a {
+    background-color: transparent;
+}
+
+    .theme-amber .nav .open > a:hover {
+        background-color: transparent;
+    }
+
+    .theme-amber .nav .open > a:focus {
+        background-color: transparent;
+    }
+
+.theme-amber .bars {
+    color: #fff;
+}
+
+.theme-amber .sidebar .menu .list li.active {
+    background-color: transparent;
+}
+
+    .theme-amber .sidebar .menu .list li.active > :first-child i, .theme-amber .sidebar .menu .list li.active > :first-child span {
+        color: #FFC107;
+    }
+
+.theme-amber .sidebar .menu .list .toggled {
+    background-color: transparent;
+}
+
+.theme-amber .sidebar .menu .list .ml-menu {
+    background-color: transparent;
+}
+
+.theme-amber .sidebar .legal {
+    background-color: #fff;
+}
+
+    .theme-amber .sidebar .legal .copyright a {
+        color: #FFC107 !important;
+    }
+
+.theme-orange .navbar {
+    background-color: #FF9800;
+}
+
+.theme-orange .navbar-brand {
+    color: #fff;
+}
+
+    .theme-orange .navbar-brand:hover {
+        color: #fff;
+    }
+
+    .theme-orange .navbar-brand:active {
+        color: #fff;
+    }
+
+    .theme-orange .navbar-brand:focus {
+        color: #fff;
+    }
+
+.theme-orange .nav > li > a {
+    color: #fff;
+}
+
+    .theme-orange .nav > li > a:hover {
+        background-color: transparent;
+    }
+
+    .theme-orange .nav > li > a:focus {
+        background-color: transparent;
+    }
+
+.theme-orange .nav .open > a {
+    background-color: transparent;
+}
+
+    .theme-orange .nav .open > a:hover {
+        background-color: transparent;
+    }
+
+    .theme-orange .nav .open > a:focus {
+        background-color: transparent;
+    }
+
+.theme-orange .bars {
+    color: #fff;
+}
+
+.theme-orange .sidebar .menu .list li.active {
+    background-color: transparent;
+}
+
+    .theme-orange .sidebar .menu .list li.active > :first-child i, .theme-orange .sidebar .menu .list li.active > :first-child span {
+        color: #FF9800;
+    }
+
+.theme-orange .sidebar .menu .list .toggled {
+    background-color: transparent;
+}
+
+.theme-orange .sidebar .menu .list .ml-menu {
+    background-color: transparent;
+}
+
+.theme-orange .sidebar .legal {
+    background-color: #fff;
+}
+
+    .theme-orange .sidebar .legal .copyright a {
+        color: #FF9800 !important;
+    }
+
+.theme-deep-orange .navbar {
+    background-color: #FF5722;
+}
+
+.theme-deep-orange .navbar-brand {
+    color: #fff;
+}
+
+    .theme-deep-orange .navbar-brand:hover {
+        color: #fff;
+    }
+
+    .theme-deep-orange .navbar-brand:active {
+        color: #fff;
+    }
+
+    .theme-deep-orange .navbar-brand:focus {
+        color: #fff;
+    }
+
+.theme-deep-orange .nav > li > a {
+    color: #fff;
+}
+
+    .theme-deep-orange .nav > li > a:hover {
+        background-color: transparent;
+    }
+
+    .theme-deep-orange .nav > li > a:focus {
+        background-color: transparent;
+    }
+
+.theme-deep-orange .nav .open > a {
+    background-color: transparent;
+}
+
+    .theme-deep-orange .nav .open > a:hover {
+        background-color: transparent;
+    }
+
+    .theme-deep-orange .nav .open > a:focus {
+        background-color: transparent;
+    }
+
+.theme-deep-orange .bars {
+    color: #fff;
+}
+
+.theme-deep-orange .sidebar .menu .list li.active {
+    background-color: transparent;
+}
+
+    .theme-deep-orange .sidebar .menu .list li.active > :first-child i, .theme-deep-orange .sidebar .menu .list li.active > :first-child span {
+        color: #FF5722;
+    }
+
+.theme-deep-orange .sidebar .menu .list .toggled {
+    background-color: transparent;
+}
+
+.theme-deep-orange .sidebar .menu .list .ml-menu {
+    background-color: transparent;
+}
+
+.theme-deep-orange .sidebar .legal {
+    background-color: #fff;
+}
+
+    .theme-deep-orange .sidebar .legal .copyright a {
+        color: #FF5722 !important;
+    }
+
+.theme-brown .navbar {
+    background-color: #795548;
+}
+
+.theme-brown .navbar-brand {
+    color: #fff;
+}
+
+    .theme-brown .navbar-brand:hover {
+        color: #fff;
+    }
+
+    .theme-brown .navbar-brand:active {
+        color: #fff;
+    }
+
+    .theme-brown .navbar-brand:focus {
+        color: #fff;
+    }
+
+.theme-brown .nav > li > a {
+    color: #fff;
+}
+
+    .theme-brown .nav > li > a:hover {
+        background-color: transparent;
+    }
+
+    .theme-brown .nav > li > a:focus {
+        background-color: transparent;
+    }
+
+.theme-brown .nav .open > a {
+    background-color: transparent;
+}
+
+    .theme-brown .nav .open > a:hover {
+        background-color: transparent;
+    }
+
+    .theme-brown .nav .open > a:focus {
+        background-color: transparent;
+    }
+
+.theme-brown .bars {
+    color: #fff;
+}
+
+.theme-brown .sidebar .menu .list li.active {
+    background-color: transparent;
+}
+
+    .theme-brown .sidebar .menu .list li.active > :first-child i, .theme-brown .sidebar .menu .list li.active > :first-child span {
+        color: #795548;
+    }
+
+.theme-brown .sidebar .menu .list .toggled {
+    background-color: transparent;
+}
+
+.theme-brown .sidebar .menu .list .ml-menu {
+    background-color: transparent;
+}
+
+.theme-brown .sidebar .legal {
+    background-color: #fff;
+}
+
+    .theme-brown .sidebar .legal .copyright a {
+        color: #795548 !important;
+    }
+
+.theme-grey .navbar {
+    background-color: #9E9E9E;
+}
+
+.theme-grey .navbar-brand {
+    color: #fff;
+}
+
+    .theme-grey .navbar-brand:hover {
+        color: #fff;
+    }
+
+    .theme-grey .navbar-brand:active {
+        color: #fff;
+    }
+
+    .theme-grey .navbar-brand:focus {
+        color: #fff;
+    }
+
+.theme-grey .nav > li > a {
+    color: #fff;
+}
+
+    .theme-grey .nav > li > a:hover {
+        background-color: transparent;
+    }
+
+    .theme-grey .nav > li > a:focus {
+        background-color: transparent;
+    }
+
+.theme-grey .nav .open > a {
+    background-color: transparent;
+}
+
+    .theme-grey .nav .open > a:hover {
+        background-color: transparent;
+    }
+
+    .theme-grey .nav .open > a:focus {
+        background-color: transparent;
+    }
+
+.theme-grey .bars {
+    color: #fff;
+}
+
+.theme-grey .sidebar .menu .list li.active {
+    background-color: transparent;
+}
+
+    .theme-grey .sidebar .menu .list li.active > :first-child i, .theme-grey .sidebar .menu .list li.active > :first-child span {
+        color: #9E9E9E;
+    }
+
+.theme-grey .sidebar .menu .list .toggled {
+    background-color: transparent;
+}
+
+.theme-grey .sidebar .menu .list .ml-menu {
+    background-color: transparent;
+}
+
+.theme-grey .sidebar .legal {
+    background-color: #fff;
+}
+
+    .theme-grey .sidebar .legal .copyright a {
+        color: #9E9E9E !important;
+    }
+
+.theme-blue-grey .navbar {
+    background-color: #607D8B;
+}
+
+.theme-blue-grey .navbar-brand {
+    color: #fff;
+}
+
+    .theme-blue-grey .navbar-brand:hover {
+        color: #fff;
+    }
+
+    .theme-blue-grey .navbar-brand:active {
+        color: #fff;
+    }
+
+    .theme-blue-grey .navbar-brand:focus {
+        color: #fff;
+    }
+
+.theme-blue-grey .nav > li > a {
+    color: #fff;
+}
+
+    .theme-blue-grey .nav > li > a:hover {
+        background-color: transparent;
+    }
+
+    .theme-blue-grey .nav > li > a:focus {
+        background-color: transparent;
+    }
+
+.theme-blue-grey .nav .open > a {
+    background-color: transparent;
+}
+
+    .theme-blue-grey .nav .open > a:hover {
+        background-color: transparent;
+    }
+
+    .theme-blue-grey .nav .open > a:focus {
+        background-color: transparent;
+    }
+
+.theme-blue-grey .bars {
+    color: #fff;
+}
+
+.theme-blue-grey .sidebar .menu .list li.active {
+    background-color: transparent;
+}
+
+    .theme-blue-grey .sidebar .menu .list li.active > :first-child i, .theme-blue-grey .sidebar .menu .list li.active > :first-child span {
+        color: #607D8B;
+    }
+
+.theme-blue-grey .sidebar .menu .list .toggled {
+    background-color: transparent;
+}
+
+.theme-blue-grey .sidebar .menu .list .ml-menu {
+    background-color: transparent;
+}
+
+.theme-blue-grey .sidebar .legal {
+    background-color: #fff;
+}
+
+    .theme-blue-grey .sidebar .legal .copyright a {
+        color: #607D8B !important;
+    }
+
+.theme-black .navbar {
+    background-color: #000;
+}
+
+.theme-black .navbar-brand {
+    color: #fff;
+}
+
+    .theme-black .navbar-brand:hover {
+        color: #fff;
+    }
+
+    .theme-black .navbar-brand:active {
+        color: #fff;
+    }
+
+    .theme-black .navbar-brand:focus {
+        color: #fff;
+    }
+
+.theme-black .nav > li > a {
+    color: #fff;
+}
+
+    .theme-black .nav > li > a:hover {
+        background-color: transparent;
+    }
+
+    .theme-black .nav > li > a:focus {
+        background-color: transparent;
+    }
+
+.theme-black .nav .open > a {
+    background-color: transparent;
+}
+
+    .theme-black .nav .open > a:hover {
+        background-color: transparent;
+    }
+
+    .theme-black .nav .open > a:focus {
+        background-color: transparent;
+    }
+
+.theme-black .bars {
+    color: #fff;
+}
+
+.theme-black .sidebar .menu .list li.active {
+    background-color: transparent;
+}
+
+    .theme-black .sidebar .menu .list li.active > :first-child i, .theme-black .sidebar .menu .list li.active > :first-child span {
+        color: #000;
+    }
+
+.theme-black .sidebar .menu .list .toggled {
+    background-color: transparent;
+}
+
+.theme-black .sidebar .menu .list .ml-menu {
+    background-color: transparent;
+}
+
+.theme-black .sidebar .legal {
+    background-color: #fff;
+}
+
+    .theme-black .sidebar .legal .copyright a {
+        color: #000 !important;
+    }
+
+
+
+.theme-intrak .navbar {
+    background-color: #01c1aa;
+}
+
+.theme-intrak .navbar-brand {
+    color: #fff;
+}
+
+    .theme-intrak .navbar-brand:hover {
+        color: #fff;
+    }
+
+    .theme-intrak .navbar-brand:active {
+        color: #fff;
+    }
+
+    .theme-intrak .navbar-brand:focus {
+        color: #fff;
+    }
+
+.theme-intrak .nav > li > a {
+    color: #fff;
+}
+
+    .theme-intrak .nav > li > a:hover {
+        background-color: transparent;
+    }
+
+    .theme-intrak .nav > li > a:focus {
+        background-color: transparent;
+    }
+
+.theme-intrak .nav .open > a {
+    background-color: transparent;
+}
+
+    .theme-intrak .nav .open > a:hover {
+        background-color: transparent;
+    }
+
+    .theme-intrak .nav .open > a:focus {
+        background-color: transparent;
+    }
+
+.theme-intrak .bars {
+    color: #fff;
+}
+
+.theme-intrak .sidebar .menu .list .group-list-header {
+    color: black;
+    padding: 0px 13px;
+    margin-bottom: 0px;
+}
+
+.theme-intrak .sidebar .menu .list .group-divider {
+    border-top: 2px outset #01c1aa;
+}
+
+/*background of the first level of nested menu*/
+.theme-intrak .sidebar .menu .list > li.active {
+    box-shadow: inset 1px -8px 10px -10px black, inset 1px -8px 10px -10px black;
+    background-color: #eeeded;
+}
+
+    /*background of the second level of nested menu*/
+    .theme-intrak .sidebar .menu .list > li.active > .ml-menu > li.active {
+        box-shadow: inset 1px -8px 10px -10px black;
+        background-color: #e7e5e5;
+    }
+
+        /*background of the third level of nested menu*/
+        .theme-intrak .sidebar .menu .list > li.active > .ml-menu > li.active > .ml-menu > li.active {
+            box-shadow: inset 1px -8px 10px -10px black;
+            background-color: #e2e0e0;
+        }
+
+    /*default border in the first level menu*/
+    .theme-intrak .sidebar .menu .list > li.active > .ml-menu > li > a {
+        border-left: .4rem solid;
+        border-color: #808080;
+    }
+
+    /*default border in the second level menu*/
+    .theme-intrak .sidebar .menu .list > li.active > .ml-menu > li.active > .ml-menu > li > a {
+        border-left: .4rem solid;
+        border-color: #A8A8A8;
+    }
+
+    /*default border in the third level menu*/
+    .theme-intrak .sidebar .menu .list > li.active > .ml-menu > li.active > .ml-menu > li.active > .ml-menu > li > a {
+        border-left: .4rem solid;
+        border-color: #C0C0C0;
+    }
+
+    /*background and border for actives in top level menu*/
+    .theme-intrak .sidebar .menu .list > li.active > a {
+        border-left: .4rem solid;
+        color: white;
+        border-color: #808080;
+        background-color: #01c1aa;
+    }
+
+    /*background and border for actives in first level menu*/
+    .theme-intrak .sidebar .menu .list > li.active > .ml-menu > li.active > a {
+        border-left: .4rem solid;
+        color: white;
+        background-color: #10c9b3;
+        border-color: #A8A8A8;
+    }
+
+    /*background and border for actives in second level menu*/
+    .theme-intrak .sidebar .menu .list > li.active > .ml-menu > li.active > .ml-menu > li.active > a {
+        border-left: .4rem solid;
+        color: white;
+        background-color: #29d4c0;
+        border-color: #C0C0C0;
+    }
+
+.theme-intrak .sidebar .menu .list li > a {
+    background-color: transparent;
+}
+
+.theme-intrak .sidebar .menu .list li.active > :first-child i, .theme-intrak .sidebar .menu .list li.active > :first-child span {
+    color: #005759;
+}
+
+/* .theme-intrak .sidebar .menu .list li.active {
+    background-color: transparent;
+  } */
+
+.theme-intrak .sidebar .menu .list li a {
+    color: black;
+}
+
+    .theme-intrak .sidebar .menu .list li a span {
+        color: black;
+        font-weight: 100;
+    }
+
+.theme-intrak .sidebar .menu .list li.active > :first-child i, .theme-intrak .sidebar .menu .list li.active > :first-child span {
+    color: white;
+}
+
+.theme-intrak .sidebar .menu .list .toggled {
+    background-color: transparent;
+}
+
+.theme-intrak .sidebar .menu .list .ml-menu {
+    background-color: transparent;
+}
+
+.theme-intrak .sidebar .legal {
+    color: black;
+    background-color: #f2f2f2;
+}
+
+    .theme-intrak .sidebar .legal .copyright a {
+        color: #01c1aa !important;
+    }
+
+.theme-intrak .sidebar {
+    background-color: #f2f2f2;
+}
+
+.theme-intrak .user-info {
+    background-color: #f2f2f2;
+    padding-top: 15px;
+    border-bottom: none;
+}
+
+.theme-intrak .user-info-back {
+    /* background-image: url('../../../assets/images/Color_logo.png'); */
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    height: 100%;
+}
+
+.theme-intrak .home-back {
+    height: calc(100vh - 70px);
+    background: url('../../../assets/images/backgrounds/woods2.jpg') no-repeat center center;
+    background-size: cover;
+}
+
+
+
+.theme-woods .navbar {
+    background-color: #005759;
+}
+
+.theme-woods .navbar-brand {
+    color: #fff;
+}
+
+    .theme-woods .navbar-brand:hover {
+        color: #fff;
+    }
+
+    .theme-woods .navbar-brand:active {
+        color: #fff;
+    }
+
+    .theme-woods .navbar-brand:focus {
+        color: #fff;
+    }
+
+.theme-woods .nav > li > a {
+    color: #fff;
+}
+
+    .theme-woods .nav > li > a:hover {
+        background-color: transparent;
+    }
+
+    .theme-woods .nav > li > a:focus {
+        background-color: transparent;
+    }
+
+.theme-woods .nav .open > a {
+    background-color: transparent;
+}
+
+    .theme-woods .nav .open > a:hover {
+        background-color: transparent;
+    }
+
+    .theme-woods .nav .open > a:focus {
+        background-color: transparent;
+    }
+
+.theme-woods .bars {
+    color: #fff;
+}
+
+.theme-woods .sidebar .menu .list .group-list-header {
+    color: #0DDFDC;
+    padding: 0px 13px;
+    margin-bottom: 0px;
+}
+
+.theme-woods .sidebar .menu .list .group-divider {
+    border-top: 2px outset #013c42;
+}
+
+/*background of the first level of nested menu*/
+.theme-woods .sidebar .menu .list > li.active {
+    box-shadow: inset 1px -8px 10px -10px black, inset 1px -8px 10px -10px black;
+    background-color: #015052;
+}
+
+    /*background of the second level of nested menu*/
+    .theme-woods .sidebar .menu .list > li.active > .ml-menu > li.active {
+        box-shadow: inset 1px -8px 10px -10px black;
+        background-color: #02595a;
+    }
+
+        /*background of the third level of nested menu*/
+        .theme-woods .sidebar .menu .list > li.active > .ml-menu > li.active > .ml-menu > li.active {
+            box-shadow: inset 1px -8px 10px -10px black;
+            background-color: #026567;
+        }
+
+    /*default border in the first level menu*/
+    .theme-woods .sidebar .menu .list > li.active > .ml-menu > li > a {
+        border-left: .4rem solid;
+        border-color: #808080;
+    }
+
+    /*default border in the second level menu*/
+    .theme-woods .sidebar .menu .list > li.active > .ml-menu > li.active > .ml-menu > li > a {
+        border-left: .4rem solid;
+        border-color: #A8A8A8;
+    }
+
+    /*default border in the third level menu*/
+    .theme-woods .sidebar .menu .list > li.active > .ml-menu > li.active > .ml-menu > li.active > .ml-menu > li > a {
+        border-left: .4rem solid;
+        border-color: #C0C0C0;
+    }
+
+    /*background and border for actives in top level menu*/
+    .theme-woods .sidebar .menu .list > li.active > a {
+        border-left: .4rem solid;
+        border-color: #808080;
+        background-color: white;
+    }
+
+    /*background and border for actives in first level menu*/
+    .theme-woods .sidebar .menu .list > li.active > .ml-menu > li.active > a {
+        border-left: .4rem solid;
+        background-color: #DCDCDC;
+        border-color: #A8A8A8;
+    }
+
+    /*background and border for actives in second level menu*/
+    .theme-woods .sidebar .menu .list > li.active > .ml-menu > li.active > .ml-menu > li.active > a {
+        border-left: .4rem solid;
+        background-color: #C8C8C8;
+        border-color: #C0C0C0;
+    }
+
+.theme-woods .sidebar .menu .list li > a {
+    background-color: transparent;
+}
+
+.theme-woods .sidebar .menu .list li.active > :first-child i, .theme-woods .sidebar .menu .list li.active > :first-child span {
+    color: #005759;
+}
+
+/* .theme-woods .sidebar .menu .list li.active {
+  background-color: transparent;
+} */
+
+.theme-woods .sidebar .menu .list li a {
+    color: white;
+}
+
+    .theme-woods .sidebar .menu .list li a span {
+        color: #CAE6E7;
+        font-weight: 100;
+    }
+
+.theme-woods .sidebar .menu .list li.active > :first-child i, .theme-woods .sidebar .menu .list li.active > :first-child span {
+    color: #108D84;
+}
+
+.theme-woods .sidebar .menu .list .toggled {
+    background-color: transparent;
+}
+
+.theme-woods .sidebar .menu .list .ml-menu {
+    background-color: transparent;
+}
+
+.theme-woods .sidebar .legal {
+    color: white;
+    background-color: #00454A;
+}
+
+    .theme-woods .sidebar .legal .copyright a {
+        color: #108D84 !important;
+    }
+
+.theme-woods .sidebar {
+    background-color: #00454A;
+}
+
+.theme-woods .user-info {
+    background-color: #00454A;
+    padding-top: 15px;
+    border-bottom: none;
+}
+
+.theme-woods .user-info-back {
+    background-image: url('../../../assets/images/simulation logo.png');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    height: 100%;
+}
+
+.theme-woods .home-back {
+    height: calc(100vh - 70px);
+    background: url('../../../assets/images/backgrounds/woods2.jpg') no-repeat center center;
+    background-size: cover;
+}
+
+.theme-sea .navbar {
+    background-color: #067BC5;
+}
+
+.theme-sea .navbar-brand {
+    color: #fff;
+}
+
+    .theme-sea .navbar-brand:hover {
+        color: #fff;
+    }
+
+    .theme-sea .navbar-brand:active {
+        color: #fff;
+    }
+
+    .theme-sea .navbar-brand:focus {
+        color: #fff;
+    }
+
+.theme-sea .nav > li > a {
+    color: #fff;
+}
+
+    .theme-sea .nav > li > a:hover {
+        background-color: transparent;
+    }
+
+    .theme-sea .nav > li > a:focus {
+        background-color: transparent;
+    }
+
+.theme-sea .nav .open > a {
+    background-color: transparent;
+}
+
+    .theme-sea .nav .open > a:hover {
+        background-color: transparent;
+    }
+
+    .theme-sea .nav .open > a:focus {
+        background-color: transparent;
+    }
+
+.theme-sea .bars {
+    color: #fff;
+}
+
+.theme-sea .sidebar .menu .list .group-list-header {
+    color: black;
+    padding: 0px 13px;
+    margin-bottom: 0px;
+}
+
+.theme-sea .sidebar .menu .list .group-divider {
+    border-top: 2px outset #4dabe82e;
+}
+
+/*background of the first level of nested menu*/
+.theme-sea .sidebar .menu .list > li.active {
+    box-shadow: inset 1px -8px 10px -10px black, inset 1px -8px 10px -10px black;
+    background-color: #eeeded;
+}
+
+    /*background of the second level of nested menu*/
+    .theme-sea .sidebar .menu .list > li.active > .ml-menu > li.active {
+        box-shadow: inset 1px -8px 10px -10px black;
+        background-color: #e7e5e5;
+    }
+
+        /*background of the third level of nested menu*/
+        .theme-sea .sidebar .menu .list > li.active > .ml-menu > li.active > .ml-menu > li.active {
+            box-shadow: inset 1px -8px 10px -10px black;
+            background-color: #e2e0e0;
+        }
+
+    /*default border in the first level menu*/
+    .theme-sea .sidebar .menu .list > li.active > .ml-menu > li > a {
+        border-left: .4rem solid;
+        border-color: #808080;
+    }
+
+    /*default border in the second level menu*/
+    .theme-sea .sidebar .menu .list > li.active > .ml-menu > li.active > .ml-menu > li > a {
+        border-left: .4rem solid;
+        border-color: #A8A8A8;
+    }
+
+    /*default border in the third level menu*/
+    .theme-sea .sidebar .menu .list > li.active > .ml-menu > li.active > .ml-menu > li.active > .ml-menu > li > a {
+        border-left: .4rem solid;
+        border-color: #C0C0C0;
+    }
+
+    /*background and border for actives in top level menu*/
+    .theme-sea .sidebar .menu .list > li.active > a {
+        border-left: .4rem solid;
+        color: white;
+        border-color: #808080;
+        background-color: #067BC5;
+    }
+
+    /*background and border for actives in first level menu*/
+    .theme-sea .sidebar .menu .list > li.active > .ml-menu > li.active > a {
+        border-left: .4rem solid;
+        color: white;
+        background-color: rgb(9, 132, 209);
+        border-color: #A8A8A8;
+    }
+
+    /*background and border for actives in second level menu*/
+    .theme-sea .sidebar .menu .list > li.active > .ml-menu > li.active > .ml-menu > li.active > a {
+        border-left: .4rem solid;
+        color: white;
+        background-color: rgb(9, 137, 216);
+        border-color: #C0C0C0;
+    }
+
+.theme-sea .sidebar .menu .list li > a {
+    background-color: transparent;
+}
+
+.theme-sea .sidebar .menu .list li.active > :first-child i, .theme-sea .sidebar .menu .list li.active > :first-child span {
+    color: white;
+}
+
+.theme-sea .sidebar .menu .list .toggled {
+    background-color: transparent;
+}
+
+.theme-sea .sidebar .menu .list .ml-menu {
+    background-color: transparent;
+}
+
+.theme-sea .sidebar .legal {
+    background-color: #F5F5F5;
+}
+
+    .theme-sea .sidebar .legal .copyright a {
+        color: #067BC5 !important;
+    }
+
+.theme-sea .sidebar {
+    background-color: #F5F5F5;
+}
+
+.theme-sea .user-info {
+    background-color: #F5F5F5;
+    border-bottom: none;
+}
+
+.theme-sea .user-info-back {
+    background-image: url('../../../assets/images/simulation logo.png');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    height: 100%;
+}
+
+.theme-sea .home-back {
+    height: calc(100vh - 70px);
+    background: url('../../../assets/images/backgrounds/sea2.jpg') no-repeat center center;
+    background-size: cover;
+}
+
+.theme-ice .navbar {
+    background-color: #005759;
+}
+
+.theme-ice .navbar-brand {
+    color: #fff;
+}
+
+    .theme-ice .navbar-brand:hover {
+        color: #fff;
+    }
+
+    .theme-ice .navbar-brand:active {
+        color: #fff;
+    }
+
+    .theme-ice .navbar-brand:focus {
+        color: #fff;
+    }
+
+.theme-ice .nav > li > a {
+    color: #fff;
+}
+
+    .theme-ice .nav > li > a:hover {
+        background-color: transparent;
+    }
+
+    .theme-ice .nav > li > a:focus {
+        background-color: transparent;
+    }
+
+.theme-ice .nav .open > a {
+    background-color: transparent;
+}
+
+    .theme-ice .nav .open > a:hover {
+        background-color: transparent;
+    }
+
+    .theme-ice .nav .open > a:focus {
+        background-color: transparent;
+    }
+
+.theme-ice .bars {
+    color: #fff;
+}
+
+.theme-ice .sidebar .menu .list li.active {
+    background-color: transparent;
+}
+
+    .theme-ice .sidebar .menu .list li.active > :first-child i, .theme-ice .sidebar .menu .list li.active > :first-child span {
+        color: #005759;
+    }
+
+.theme-ice .sidebar .menu .list .toggled {
+    background-color: transparent;
+}
+
+.theme-ice .sidebar .menu .list .ml-menu {
+    background-color: transparent;
+}
+
+.theme-ice .sidebar .legal {
+    background-color: #fff;
+}
+
+    .theme-ice .sidebar .legal .copyright a {
+        color: #005759 !important;
+    }
+
+.theme-ice .sidebar {
+    background-color: #00454A;
+}
+
+.theme-ice .user-info {
+    background-color: #00454A;
+    border-bottom: none;
+}
+
+.theme-ice .user-info-back {
+    background-image: url('../../../assets/images/simulation logo.png');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    height: 100%;
+}
+
+.theme-ice .home-back {
+    height: calc(100vh - 70px);
+    background: url('../../../assets/images/backgrounds/ice2.jpg') no-repeat center center;
+    background-size: cover;
+}
+
+.theme-oldice .navbar {
+    background-color: #90ABBC;
+}
+
+.theme-oldice .navbar-brand {
+    color: #fff;
+}
+
+    .theme-oldice .navbar-brand:hover {
+        color: #fff;
+    }
+
+    .theme-oldice .navbar-brand:active {
+        color: #fff;
+    }
+
+    .theme-oldice .navbar-brand:focus {
+        color: #fff;
+    }
+
+.theme-oldice .nav > li > a {
+    color: #fff;
+}
+
+    .theme-oldice .nav > li > a:hover {
+        background-color: transparent;
+    }
+
+    .theme-oldice .nav > li > a:focus {
+        background-color: transparent;
+    }
+
+.theme-oldice .nav .open > a {
+    background-color: transparent;
+}
+
+    .theme-oldice .nav .open > a:hover {
+        background-color: transparent;
+    }
+
+    .theme-oldice .nav .open > a:focus {
+        background-color: transparent;
+    }
+
+.theme-oldice .bars {
+    color: #fff;
+}
+
+.theme-oldice .sidebar .menu .list .group-list-header {
+    color: #909090;
+    padding: 0px 13px;
+    margin-bottom: 0px;
+}
+
+.theme-oldice .sidebar .menu .list .group-divider {
+    border-top: 2px outset #9ca4ae4a;
+}
+
+/*background of the first level of nested menu*/
+.theme-oldice .sidebar .menu .list > li.active {
+    box-shadow: inset 1px -8px 10px -10px black, inset 1px -8px 10px -10px black;
+    background-color: #eeeded;
+}
+
+    /*background of the second level of nested menu*/
+    .theme-oldice .sidebar .menu .list > li.active > .ml-menu > li.active {
+        box-shadow: inset 1px -8px 10px -10px black;
+        background-color: #e7e5e5;
+    }
+
+        /*background of the third level of nested menu*/
+        .theme-oldice .sidebar .menu .list > li.active > .ml-menu > li.active > .ml-menu > li.active {
+            box-shadow: inset 1px -8px 10px -10px black;
+            background-color: #e2e0e0;
+        }
+
+    /*default border in the first level menu*/
+    .theme-oldice .sidebar .menu .list > li.active > .ml-menu > li > a {
+        border-left: .4rem solid;
+        border-color: #808080;
+    }
+
+    /*default border in the second level menu*/
+    .theme-oldice .sidebar .menu .list > li.active > .ml-menu > li.active > .ml-menu > li > a {
+        border-left: .4rem solid;
+        border-color: #A8A8A8;
+    }
+
+    /*default border in the third level menu*/
+    .theme-oldice .sidebar .menu .list > li.active > .ml-menu > li.active > .ml-menu > li.active > .ml-menu > li > a {
+        border-left: .4rem solid;
+        border-color: #C0C0C0;
+    }
+
+    /*background and border for actives in top level menu*/
+    .theme-oldice .sidebar .menu .list > li.active > a {
+        border-left: .4rem solid;
+        color: white;
+        border-color: #808080;
+        background-color: #90ABBC;
+    }
+
+    /*background and border for actives in first level menu*/
+    .theme-oldice .sidebar .menu .list > li.active > .ml-menu > li.active > a {
+        border-left: .4rem solid;
+        color: white;
+        background-color: rgb(154, 179, 194);
+        border-color: #A8A8A8;
+    }
+
+    /*background and border for actives in second level menu*/
+    .theme-oldice .sidebar .menu .list > li.active > .ml-menu > li.active > .ml-menu > li.active > a {
+        border-left: .4rem solid;
+        color: white;
+        background-color: rgb(165, 188, 202);
+        border-color: #C0C0C0;
+    }
+
+.theme-oldice .sidebar .menu .list li.active {
+    background-color: transparent;
+}
+
+    .theme-oldice .sidebar .menu .list li.active > :first-child i, .theme-oldice .sidebar .menu .list li.active > :first-child span {
+        color: white;
+    }
+
+.theme-oldice .sidebar .menu .list .toggled {
+    background-color: transparent;
+}
+
+.theme-oldice .sidebar .menu .list .ml-menu {
+    background-color: transparent;
+}
+
+.theme-oldice .sidebar .legal {
+    background-color: #F5F5F5;
+}
+
+    .theme-oldice .sidebar .legal .copyright a {
+        color: #90ABBC !important;
+    }
+
+.theme-oldice .sidebar {
+    background-color: #F5F5F5;
+}
+
+.theme-oldice .user-info {
+    background-color: #F5F5F5;
+    border-bottom: none;
+}
+
+.theme-oldice .user-info-back {
+    background-image: url('../../../assets/images/simulation logo.png');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    height: 100%;
+}
+
+.theme-oldice .home-back {
+    height: calc(100vh - 70px);
+    background: url('../../../assets/images/backgrounds/ice-old2.jpg') no-repeat center center;
+    background-size: cover;
+}
+
+.theme-darkblue .navbar {
+    background-color: #02325a;
+}
+
+.theme-darkblue .navbar-brand {
+    color: #fff;
+}
+
+    .theme-darkblue .navbar-brand:hover {
+        color: #fff;
+    }
+
+    .theme-darkblue .navbar-brand:active {
+        color: #fff;
+    }
+
+    .theme-darkblue .navbar-brand:focus {
+        color: #fff;
+    }
+
+.theme-darkblue .nav > li > a {
+    color: #fff;
+}
+
+    .theme-darkblue .nav > li > a:hover {
+        background-color: transparent;
+    }
+
+    .theme-darkblue .nav > li > a:focus {
+        background-color: transparent;
+    }
+
+.theme-darkblue .nav .open > a {
+    background-color: transparent;
+}
+
+    .theme-darkblue .nav .open > a:hover {
+        background-color: transparent;
+    }
+
+    .theme-darkblue .nav .open > a:focus {
+        background-color: transparent;
+    }
+
+.theme-darkblue .bars {
+    color: #fff;
+}
+
+.theme-darkblue .sidebar .menu .list .group-list-header {
+    color: #5E7FA8;
+    padding: 0px 13px;
+    margin-bottom: 0px;
+}
+
+.theme-darkblue .sidebar .menu .list .group-divider {
+    border-top: 2px outset #022140;
+}
+
+/*background of the first level of nested menu*/
+.theme-darkblue .sidebar .menu .list > li.active {
+    box-shadow: inset 1px -8px 10px -10px black;
+    background-color: #0d345a;
+}
+
+    /*background of the second level of nested menu*/
+    .theme-darkblue .sidebar .menu .list > li.active > .ml-menu > li.active {
+        box-shadow: inset 1px -8px 10px -10px black;
+        background-color: #0d3d6d;
+    }
+
+        /*background of the third level of nested menu*/
+        .theme-darkblue .sidebar .menu .list > li.active > .ml-menu > li.active > .ml-menu > li.active {
+            box-shadow: inset 1px -8px 10px -10px black;
+            background-color: #0d4680;
+        }
+
+    /*default border in the first level menu*/
+    .theme-darkblue .sidebar .menu .list > li.active > .ml-menu > li > a {
+        border-left: .4rem solid;
+        border-color: #808080;
+    }
+
+    /*default border in the second level menu*/
+    .theme-darkblue .sidebar .menu .list > li.active > .ml-menu > li.active > .ml-menu > li > a {
+        border-left: .4rem solid;
+        border-color: #A8A8A8;
+    }
+
+    /*default border in the third level menu*/
+    .theme-darkblue .sidebar .menu .list > li.active > .ml-menu > li.active > .ml-menu > li.active > .ml-menu > li > a {
+        border-left: .4rem solid;
+        border-color: #C0C0C0;
+    }
+
+    /*background and border for actives in top level menu*/
+    .theme-darkblue .sidebar .menu .list > li.active > a {
+        border-left: .4rem solid;
+        border-color: #808080;
+        color: #1a77d4;
+        background-color: white;
+    }
+
+    /*background and border for actives in first level menu*/
+    .theme-darkblue .sidebar .menu .list > li.active > .ml-menu > li.active > a {
+        border-left: .4rem solid;
+        background-color: #DCDCDC;
+        color: #1a77d4;
+        border-color: #A8A8A8;
+    }
+
+    /*background and border for actives in second level menu*/
+    .theme-darkblue .sidebar .menu .list > li.active > .ml-menu > li.active > .ml-menu > li.active > a {
+        border-left: .4rem solid;
+        background-color: #C8C8C8;
+        color: #1a77d4;
+        border-color: #C0C0C0;
+    }
+
+.theme-darkblue .sidebar .menu .list li > a {
+    background-color: transparent;
+}
+
+.theme-darkblue .sidebar .menu .list li.active > :first-child i, .theme-darkblue .sidebar .menu .list li.active > :first-child span {
+    color: #1a77d4;
+}
+
+.theme-darkblue .sidebar .menu .list li a {
+    color: white;
+}
+
+    .theme-darkblue .sidebar .menu .list li a span {
+        color: #CAE6E7;
+        font-weight: 100;
+    }
+
+.theme-darkblue .sidebar .menu .list .toggled {
+    background-color: transparent;
+}
+
+.theme-darkblue .sidebar .menu .list .ml-menu {
+    background-color: transparent;
+}
+
+.theme-darkblue .sidebar .legal {
+    color: white;
+    background-color: #0b2a49;
+}
+
+    .theme-darkblue .sidebar .legal .copyright a {
+        color: #5C80A8 !important;
+    }
+
+.theme-darkblue .sidebar {
+    background-color: #0b2a49;
+}
+
+.theme-darkblue .user-info {
+    background-color: #0b2a49;
+    border-bottom: none;
+}
+
+.theme-darkblue .user-info-back {
+    background-image: url('../../../assets/images/simulation logo.png');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    height: 100%;
+}
+
+.theme-darkblue .home-back {
+    height: calc(100vh - 70px);
+    background: url('../../../assets/images/backgrounds/blue2.jpg') no-repeat center center;
+    background-size: cover;
+}
+
+.theme-darkblue .print-btn {
+    color: #02325a;
+    font-size: 24px;
+}
+
+@media print {
+    .no-print, .no-print * {
+        display: none !important;
+    }
+
+    section.content {
+        margin-left: 0px;
+        zoom: 100%;
+    }
+}

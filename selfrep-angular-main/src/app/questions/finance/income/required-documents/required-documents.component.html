@@ -1,0 +1,81 @@
+<div *ngIf="mode == 'edit'" class="col-12">
+    <div class="information-box px-3 py-2 d-flex align-items-center">
+        <i class="fa fa-info-circle mr-2 text-primary"></i>
+        <div>
+    I am attaching the following required documents to this financial statement as proof of my income over the
+    past three years, if they have not already been provided:
+        </div>
+    </div>
+</div>
+<hr>
+
+<mat-card class="mb-3" [busy]="!requiredDocumentsForm" [class.shadow]="mode == 'edit'">
+    <mat-card-content>
+        <div class="h5 mb-0">
+            Documents
+        </div>
+        <hr>
+        <div class="row mx-0 mb-3 no-gutters">
+            <div class="col-12 col-md-4">
+                <mat-card class="mr-0 mr-md-3 shadow">
+                    <mat-card-content>
+                        <div>
+                            <div class="font-weight-bold">
+                                Documents list
+                            </div>
+                            <hr>
+                        </div>
+                        <ng-container
+                            *ngIf="requiredDocumentsList.length > 0 && requiredDocumentsList[0].description != '_'; else emptyRequiredDocuments">
+                            <div *ngFor="let requiredDocuments of requiredDocumentsList; let i = index">
+                                <app-item-proof-of-income [data]="requiredDocuments" [mode]="mode" [isFirstTime]="isFirstTime"
+                                    (action)="captureRequiredDocumentsItemAction($event)"
+                                    [selected]="requiredDocumentsSelected == i"></app-item-proof-of-income>
+                            </div>
+                        </ng-container>
+                        <ng-template #emptyRequiredDocuments>
+                            <div>
+                                Nothing to show
+                            </div>
+                        </ng-template>
+
+                    </mat-card-content>
+                </mat-card>
+            </div>
+            <div class="col-12 col-md-8" *ngIf="mode == 'edit' && isFirstTime">
+                <mat-card class="shadow" [busy]="!requiredDocumentsForm">
+                    <mat-card-content>
+                        <div [ngStyle]="{'min-height: 300px !important' : !requiredDocumentsForm}" class="d-block">
+                            <form [formGroup]="requiredDocumentsForm" *ngIf="requiredDocumentsForm">
+                                <form [formGroup]="requiredDocumentsForm">
+                                    <div class="row mx-0 justify-content-center">
+                                        <div class="col-12 col-md-5">
+                                            <label>Description</label>
+                                            <mat-form-field appearance="outline">
+                                                <input tabindex="1" matInput formControlName="description" pattern="^[a-zA-Z 0-9-&]*$">
+                                            </mat-form-field>
+                                        </div>
+                                            <div class="col-12 col-md-7">
+                                                <label>File</label>
+                                                    <input tabindex="2" #myInput [value]="fileValue" name="fileData" id="file" type="file" class="form-control" (change)="selectFile($event)" />
+                                            </div>
+                                    </div>
+                                </form>
+                                <hr *ngIf="mode == 'edit' && isFirstTime">
+                                <div *ngIf="mode == 'edit' && isFirstTime">
+                                    <button mat-flat-button color="primary" (click)="addRequiredDocuments()">Add
+                                        Document</button>
+                                </div>
+                            </form>
+                        </div>
+                    </mat-card-content>
+                </mat-card>
+            </div>
+        </div>
+    </mat-card-content>
+</mat-card>
+
+<ng-container *ngIf="mode == 'edit'">
+    <app-question-footer [btnPreviousVisible]="false" [lastStep]="true" [isFirstTime]="isFirstTime"
+        (action)="captureAction($event)"></app-question-footer>
+</ng-container>

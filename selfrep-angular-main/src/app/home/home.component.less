@@ -1,0 +1,85 @@
+.background-container {
+  position: relative;
+  width: 100%;
+  min-height: 90vh;
+  background-image: url('../../assets/img/logo-black-big.png');    
+  background-position: center;
+  background-repeat: no-repeat;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.9);
+    z-index: 1;
+  }
+}
+
+.mat-step-header.completed-step {
+  background-color: #4caf50 !important; // green
+}
+.mat-step-header.active-step {
+  background-color: #2196f3 !important; // blue
+}
+.mat-step-header.default-step {
+  background-color: #e0e0e0 !important; // gray
+}
+
+.step-buttons-container {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.step-buttons-container button[mat-button] {
+  background: #067BC5 !important;
+  color: white !important;
+  font-size: 0.8125rem;
+  padding: 6px 14px;
+  min-width: 88px;
+  border-radius: 6px;
+  text-transform: none;
+  border: none;
+  box-shadow: 1px 1px 6px rgba(0, 0, 0, 0.2);
+}
+
+.step-buttons-container button[mat-button]:hover {
+  background: #676868 !important;
+}
+
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 60vh;
+}
+
+.content {
+  z-index: 2;
+}
+
+#icons {
+  margin-bottom: -4px;
+}
+
+.container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.box {
+  flex: 1 1 30%;
+  margin: 10px;
+}
+
+@media (max-width: 600px) {
+  .box {
+    flex: 1 1 100%;
+    margin: 10px 0;
+  }
+}

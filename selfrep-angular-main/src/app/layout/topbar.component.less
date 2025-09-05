@@ -1,0 +1,122 @@
+/* Custom, xtra small screen */
+@media only screen and (max-width : 300px) {
+    .xtra-small-screen {
+        display: none;
+    }
+}
+
+#mat-menu-panel-2 {
+    margin-top: 80%;
+    left: 90%;
+}
+
+mat-toolbar-row.mat-toolbar-row {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.navbar {
+    height: 70px !important;
+    //
+    //span {
+    //    font-size: 15px !important;
+    //    font-weight: 300 !important;
+    //}
+
+    .logo {
+        height: 100%; object-fit: contain;
+    }
+    //.logo img {
+    //    max-height: calc(70px - .5rem) !important;
+    //}
+}
+
+
+
+.user-menu {
+    cursor: pointer !important;
+    display: flex;
+    align-items: center;
+    padding: .35rem;
+    border-radius: .25rem !important;
+    .text-white {
+        line-height: 1.25;
+    }
+    color: white;
+
+    .user-email {
+        line-height: 1;
+
+        .username {
+            font-weight: bold;
+            font-size: medium;
+        }
+
+        .usermail {
+            font-size: small;
+            opacity: .80;
+        }
+    }
+}
+
+span.toolbar-spacer {
+    flex: 1 1 auto;
+    text-align: center;
+}
+
+button.mdUserMenu {
+    display: table-row;
+
+    div.image {
+        display: table-cell;
+    }
+
+    div.text {
+        color: white;
+        display: table-cell;
+        text-align: left;
+
+        div {
+            padding: 0;
+            margin: 2px 5px 2px 5px;
+            line-height: 1em;
+        }
+
+        .subtitle {
+            font-size: small;
+        }
+    }
+
+    div.icon {
+        display: table-cell;
+
+        mat-icon {
+            vertical-align: bottom;
+        }
+    }
+}
+
+//.mat-menu-trigger {
+//    width: auto !important;
+//}
+
+.image {
+/*    max-height: 40px;
+*/    margin-right: 12px;
+    display: inline-block;
+}
+
+    .image img {
+        -webkit-border-radius: 50%;
+        -moz-border-radius: 50%;
+        -ms-border-radius: 50%;
+        border-radius: 50%;
+        vertical-align: bottom !important;
+        max-height: 50px;
+    }
+
+.right-bar {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}

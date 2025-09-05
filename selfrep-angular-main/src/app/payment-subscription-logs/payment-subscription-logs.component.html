@@ -1,0 +1,79 @@
+<mat-card class="main-container" [busy]="isTableLoading">
+  <mat-card-header>
+      <!--header toolbar start-->
+      <mat-card-title>{{ title }}</mat-card-title>
+      <span class="spacer-toolbar"></span>
+      <button mat-icon-button [matMenuTriggerFor]="headerMenu" align="end">
+          <mat-icon svgIcon="more_vert"></mat-icon>
+      </button>
+      <mat-menu #headerMenu="matMenu">
+          <button mat-menu-item (click)="clearFilters()">
+              <mat-icon svgIcon="refresh"></mat-icon>
+              <span>{{ "Refresh" | localize }}</span>
+          </button>
+      </mat-menu>
+      <!--header toolbar end-->
+  </mat-card-header>
+  <mat-card-content>
+      <mat-tab-group>
+          <mat-tab [label]="'List' | localize">
+              <!--filter start-->
+              <div class="filters-container">
+                  <span class="spacer-toolbar"></span>
+                  <mat-form-field class="mat-form-field-filter">
+                      <input matInput [placeholder]="'SearchWithThreeDot' | localize" [(ngModel)]="keyword"
+                             name="keyword" (keyup.enter)="getDataPage(1)">
+                      <button *ngIf="keyword" matSuffix mat-icon-button aria-label="Clear" (click)="clearFilters()">
+                          <mat-icon svgIcon="close"></mat-icon>
+                      </button>
+                  </mat-form-field>
+                  <button mat-raised-button color="accent" (click)="getDataPage(1)">{{ 'Search' | localize }}</button>
+              </div>
+              <!--filter end-->
+              <!--table start-->
+              <div class="app-scroll-horizontal-container">
+                  <div class="paginator-and-table-container">
+                      <mat-table #table [dataSource]="dataSource" class="table-container" matSort (matSortChange)="sortEvent($event)">
+                          <ng-container *ngFor="let entityColumn of entityColumns; let colIndex = index" matColumnDef="{{entityColumn.property}}">
+                              <!-- If sortable column start -->
+                              <ng-container *ngIf="entityColumn.sortDisabled; else elseBlock">
+                                  <mat-header-cell *matHeaderCellDef [ngClass]="entityColumn.style">
+                                      {{entityColumn.displayName}}
+                                  </mat-header-cell>
+                              </ng-container>
+                              <ng-template #elseBlock>
+                                  <mat-header-cell *matHeaderCellDef mat-sort-header>
+                                      {{entityColumn.displayName}}
+                                  </mat-header-cell>
+                              </ng-template>
+                              <!-- If sortable column end -->
+                              <!-- If checkbox column start -->
+                              <mat-cell *matCellDef="let element " [ngClass]="entityColumn.style">
+                                  <ng-container *ngIf="(entityColumn.property != 'isActive') == true; else elseBlock">
+                                      {{element[entityColumn.property]}}
+                                  </ng-container>
+                                  <ng-template #elseBlock>
+                                      <mat-checkbox [checked]="element[entityColumn.property]"
+                                                    (click)="stopPropagationReadOnly($event)" class="table-checkbox">
+                                      </mat-checkbox>
+                                  </ng-template>
+                              </mat-cell>
+                              <!-- If checkbox column start -->
+                          </ng-container>
+                          <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+                          <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+                          <tr class="mat-row" *matNoDataRow>
+                              <td class="mat-cell" colspan="4">{{ "NoRecordsFound" | localize }}</td>
+                          </tr>
+                      </mat-table>
+                      <mat-paginator aria-label="Select page of users" [length]="totalItems" [pageSize]="pageSize"
+                                     [pageSizeOptions]="[10, 25, 50, 100]" showFirstLastButtons (page)="pageEvent($event)">
+                      </mat-paginator>
+                  </div>
+              </div>
+              <!--table end-->
+          </mat-tab>
+      </mat-tab-group>
+  </mat-card-content>
+</mat-card>
+

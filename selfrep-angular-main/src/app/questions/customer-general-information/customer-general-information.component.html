@@ -1,0 +1,159 @@
+<div class="h5 mb-0">
+    General information
+</div>
+<hr>
+<mat-card class="mb-3" [busy]="!generalInformationForm" [class.shadow]="mode == 'edit'">
+    <mat-card-content>
+        <div [ngStyle]="{'min-height: 300px !important' : !generalInformationForm}" class="d-block">
+            <form [formGroup]="generalInformationForm" *ngIf="generalInformationForm">
+                <div class="row mx-0">
+                    <div class="col-12 col-md-3 mb-2">
+                        <label>What is your first name?</label>
+                        <mat-form-field appearance="outline">
+                            <input tabindex="1" matInput formControlName="firstName">
+                        </mat-form-field>
+                    </div>
+                    <div class="col-12 col-md-3 mb-2">
+                        <label>What is your middle name?</label>
+                        <mat-form-field appearance="outline">
+                            <input tabindex="2" matInput formControlName="middleName">
+                        </mat-form-field>
+                    </div>
+                    <div class="col-12 col-md-3 mb-2">
+                        <label>What is your last name?</label>
+                        <mat-form-field appearance="outline">
+                            <input tabindex="3" matInput formControlName="surname">
+                        </mat-form-field>
+                    </div>
+                    <div class="col-12 col-md-3">
+                        <label>What is your birth date?</label>
+                        <mat-form-field appearance="outline" (click)="birthDate.open()">
+                            <input matInput tabindex="4" 
+                            [matDatepicker]="birthDate" 
+                            readonly 
+                            [min]="maxBirthDate" 
+                            [max]="minBirthDate"   
+                            formControlName="dateOfBirth">
+                            <mat-hint>YYYY/MM/DD</mat-hint>
+                            <mat-datepicker-toggle matSuffix
+                                                   [for]="birthDate"></mat-datepicker-toggle>
+                            <mat-datepicker #birthDate startView="multi-year"></mat-datepicker>
+                        </mat-form-field>
+                    </div>
+                </div>
+                <div class="row mx-0">
+                    <div class="col-12 col-md-3">
+                        <label>Country of residence?</label>
+                        <mat-form-field appearance="outline">
+                            <mat-select tabindex="5" formControlName="country" (selectionChange)="loadProvinces($event)">
+                                <mat-option *ngFor="let country of supportedCountries" [value]="country.code">
+                                    {{country.name}}
+                                </mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <label>Province or State of residence?</label>
+                        <mat-form-field appearance="outline">
+                            <mat-select tabindex="6" formControlName="provinceOrState" (selectionChange)="loadCourts($event)">
+                                <mat-option *ngFor="let province of countryProvinces" [value]="province.code">
+                                    {{province.name}}
+                                </mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                    </div>
+                    <div class="col-12 col-md-3">
+                        <label>What is your birth place?</label>
+                        <mat-form-field appearance="outline">
+                            <input tabindex="7" matInput formControlName="placeOfBirth">
+                        </mat-form-field>
+                    </div>
+                    <div class="col-12 col-md-2">
+                        <label>Your gender?</label>
+                        <mat-form-field appearance="outline">
+                            <mat-select tabindex="8" formControlName="gender" >
+                                <mat-option *ngFor="let gender of genderList" [value]="gender">{{ gender }}</mat-option>                                
+                            </mat-select>
+                        </mat-form-field>
+                    </div>
+                </div>
+                <div class="row mx-0">
+                    <div class="col-12 col-md-4 ">
+                        <label>What is your preferred Court name?</label>
+                        <mat-form-field appearance="outline">
+                            <mat-select tabindex="9" formControlName="courtId" (selectionChange)="loadCourtAddress($event)" [disabled]="this.generalInformationForm.value.provinceOrState == undefined" >
+                                <mat-option *ngFor="let court of courts" [value]="court.id">
+                                    {{court.name}}
+                                </mat-option>
+                            </mat-select>
+                        </mat-form-field>
+
+                            <input formControlName="courtName" type="hidden">
+           
+
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <label>What is the Court address?</label>
+                        <mat-form-field appearance="outline">
+                            <input tabindex="10" matInput formControlName="courtAddress" readonly>
+                        </mat-form-field>
+                    </div>
+                     <div class="col-12 col-md-4"> <!--[hidden]="!showMarriedField" -->
+                        <label>Are you married?</label>
+                        <mat-form-field appearance="outline">
+                            <mat-select tabindex="11" formControlName="isMarried">
+                                <mat-option [value]="true">{{ "Yes" | localize }}</mat-option>
+                                <mat-option [value]="false">{{ "No" | localize }}</mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                    </div>                    
+                </div>
+                <div class="row mx-0">
+                    <div class="col-12 col-md-4 ">
+                        <label>What is the Legal Process?</label>
+                        <mat-form-field appearance="outline">
+                            <mat-select tabindex="12" formControlName="legalProcess" (selectionChange)="onLegalProcessChange($event.value)">
+                                <mat-option *ngFor="let process of legalProcess" [value]="process.id">
+                                    {{process.name}}
+                                </mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                    </div>
+                    <div class="col-12 col-md-4"> <!--[hidden]="!showCourtinfo">-->
+                        <label>Why do you need to go to court?</label>
+                        <mat-form-field appearance="outline">
+                            <mat-select tabindex="13" multiple [formControl]="problems" [disabled]="mode == 'readonly'"><!-- [disabled]="!isFirstTime" -->
+                                <mat-option value="child">{{ "Child support" | localize }}</mat-option>
+                                <mat-option value="custody">{{ "Custody access issues" | localize }}</mat-option>
+                                <mat-option value="property">{{ "Property issue" | localize }}</mat-option>
+                                <mat-option value="spousal">{{ "Spousal support/Alimony" | localize }}</mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <label>You appear in court as</label>
+                        <mat-form-field appearance="outline">
+                            <mat-select tabindex="14" formControlName="appearAsCourt">
+                                <mat-option value="Applicant">{{ "Applicant" | localize }}</mat-option>
+                                <mat-option value="Respondent">{{ "Respondent" | localize }}</mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </mat-card-content>
+    <!--        <hr>-->
+    <!--        <div class="d-flex align-items-center justify-content-between">-->
+    <!--            <div>-->
+    <!--                <button mat-button color="accent" class="mr-1">Previous</button>-->
+    <!--            </div>-->
+    <!--            <div>-->
+    <!--                <button mat-button color="accent" class="mr-1">Save & Exit</button>-->
+    <!--                <button mat-flat-button color="primary">Next</button>-->
+    <!--            </div>-->
+    <!--        </div>-->
+</mat-card>
+<ng-container *ngIf="mode == 'edit'">
+    <app-question-footer [btnPreviousVisible]="false" [isFirstTime]="isFirstTime" (action)="captureAction($event)"></app-question-footer>
+</ng-container>

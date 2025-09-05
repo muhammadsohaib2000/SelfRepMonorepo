@@ -1,0 +1,20 @@
+<mat-stepper #formStepper labelPosition="bottom" orientation="horizontal" class="bg-transparent">
+    <mat-step #GeneralStep [stepControl]="generalStepControl">
+        <ng-template matStepLabel>Income Information</ng-template>
+        <app-income-information [mode]="editMode" (action)="captureSubFormAction($event)">
+        </app-income-information>
+    </mat-step>
+    <mat-step #GeneralStep [stepControl]="generalStepControl">
+        <ng-template matStepLabel>Proof of Income</ng-template>
+        <app-proof-of-income [mode]="editMode" (action)="captureSubFormAction($event)">
+        </app-proof-of-income>
+    </mat-step>
+    <mat-step #GeneralStep [stepControl]="generalStepControl">
+        <ng-template matStepLabel>Required Documents</ng-template>
+        <app-required-documents [mode]="editMode" (action)="captureSubFormAction($event)">
+        </app-required-documents>
+    </mat-step>
+
+</mat-stepper>
+<div>
+</div>

@@ -1,0 +1,272 @@
+<div class="h5 mb-0">
+    Respondent information
+</div>
+<hr>
+<mat-card class="mb-3 shadow">
+    <mat-card-content>
+        <form [formGroup]="fsForm" *ngIf="fsForm">
+            <!-- <div class="row mx-0 align-items-center justify-content-between">
+                <div class="col-12 col-md-auto">                    
+                    Is the person on the other side of this proceeding your current spouse?
+                </div>
+                <div class="col-12 col-md-auto">
+                    <mat-button-toggle-group class="mt-1" formControlName="isCurrentSpouse"
+                                             (change)="toggleMarriedToSpouse()">
+                        <mat-button-toggle [value]="false" aria-label="No">
+                            No
+                        </mat-button-toggle>
+                        <mat-button-toggle [value]="true" aria-label="Yes">
+                            Yes
+                        </mat-button-toggle>
+                    </mat-button-toggle-group>
+                </div>
+            </div> -->
+            <ng-container > <!--*ngIf="isCurrentSpouse != undefined"-->
+                <!-- Married -->
+                <ng-container >  <!--*ngIf="isCurrentSpouse == true"-->
+                    <form [formGroup]="fsFormYes">
+                        <hr>
+                        <!-- ROW 1  -->
+                        <div class="row mx-0 justify-content-center">
+                            <!-- Spouse's full name  -->
+                            <div class="col-12 col-md-4 mb-3">
+                                <label>What is your former spouse full name?</label>
+                                <mat-form-field appearance="outline">
+                                    <!--                                        <mat-label>Full name</mat-label>-->
+                                    <input tabindex="1" matInput formControlName="fsFullName">
+                                </mat-form-field>
+                            </div>
+                            <!-- Spouse's date of birth  -->
+                            <div class="col-12 col-md-3 mb-3">
+                                <label>What is their date of birth?</label>
+                                <mat-form-field appearance="outline" (click)="birthDatePicker.open()">
+                                    <input tabindex="2" matInput 
+                                           [matDatepicker]="birthDatePicker"
+                                           [min]="minBirthDate" [max]="maxBirthDate"
+                                           formControlName="fsDateOfBirth" readonly>
+                                    <mat-hint>YYYY/MM/DD</mat-hint>
+                                    <mat-datepicker-toggle matSuffix [for]="birthDatePicker"></mat-datepicker-toggle>
+                                    <mat-datepicker #birthDatePicker startView="multi-year"></mat-datepicker>
+                                </mat-form-field>
+                            </div>                            
+                            <!-- Spouse's birth place  -->
+                            <div class="col-12 col-md-3 mb-3">
+                                <label>Where were they born?</label>
+                                <mat-form-field appearance="outline">
+                                    <!--                                        <mat-label>Birth place</mat-label>-->
+                                    <input tabindex="3" matInput formControlName="fsBirthPlace">
+                                </mat-form-field>
+                            </div>
+
+                            <div class="col-12 col-md-2">
+                                <label>Gender?</label>
+                                <mat-form-field appearance="outline">
+                                    <mat-select tabindex="8" formControlName="gender" >
+                                        <mat-option *ngFor="let gender of genderList" [value]="gender">{{ gender }}</mat-option>                                
+                                    </mat-select>
+                                </mat-form-field>
+                            </div>
+                        </div>
+
+                        <!-- ROW 2 -->
+                        <div class="row mx-0">
+                            <!-- Spouse's current address -->
+                            <div class="col-12 col-md-6 mb-2">
+                                <label>What is their current address?</label>
+                                <mat-form-field appearance="outline">
+                                    <!--                                        <mat-label>Address</mat-label>-->
+                                    <input tabindex="4" matInput formControlName="fsCurrentAddress">
+                                </mat-form-field>
+                            </div>                            
+                            <!-- Spouse's time resided in current address -->
+                            <div class="col-12 col-md-6 mb-2">
+                                <label>How long have they resided in that address?</label>
+                                <mat-form-field appearance="outline">
+                                    <!--                                        <mat-label>Time</mat-label>-->
+                                    <input tabindex="5" placeholder="* In months" matInput #timeInMonths type="number"
+                                           onkeydown="javascript: return ['Backspace','Tab','Delete','ArrowLeft','ArrowRight'].includes(event.code) ? true : !isNaN(Number(event.key)) && event.code!=='Space'"
+                                           formControlName="fsTimeLivingInAddress">
+                                    <!-- <mat-hint align="end">
+                                        {{'* In months'}}
+                                    </mat-hint> -->
+                                </mat-form-field>
+                            </div>
+                        </div>
+
+                        <div class="row mx-0">
+                            <div class="col-12 col-md-6">
+                                <label>Country of residence?</label>
+                                <mat-form-field appearance="outline">
+                                    <mat-select tabindex="5" formControlName="fsCountry" (selectionChange)="loadProvinces($event)">
+                                        <mat-option *ngFor="let country of supportedCountries" [value]="country.code">
+                                            {{country.name}}
+                                        </mat-option>
+                                    </mat-select>
+                                </mat-form-field>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <label>Province or State of residence?</label>
+                                <mat-form-field appearance="outline">
+                                    <mat-select tabindex="6" formControlName="fsProvinceOrState">
+                                        <mat-option *ngFor="let province of countryProvinces" [value]="province.code">
+                                            {{province.name}}
+                                        </mat-option>
+                                    </mat-select>
+                                </mat-form-field>
+                            </div>
+                        </div>
+
+                        <!-- ROW 3 -->
+                        <div class="row mx-0">
+                            <!-- Spouse's phone number -->
+                            <div class="col-12 col-md-4 mb-3">
+                                <label>What's their phone number?</label>
+                                <mat-form-field appearance="outline">
+                                    <!--                                        <mat-label>Phone number</mat-label>-->
+                                    <input tabindex="6" matInput type="tel" #RespPhoneNumber maxlength="10" placeholder="2505550199"
+                                           onkeydown="javascript: return ['Backspace','Tab','Delete','ArrowLeft','ArrowRight'].includes(event.code) ? true : !isNaN(Number(event.key)) && event.code!=='Space'"
+                                           min="0" step="1" formControlName="fsPhoneNumber">
+                                    <mat-hint>{{RespPhoneNumber.value.length}}/10</mat-hint>
+                                </mat-form-field>
+                            </div>
+                            <!-- Spouse's cell phone number -->
+                            <div class="col-12 col-md-4 mb-3">
+                                <label>What's their cell phone number?</label>
+                                <mat-form-field appearance="outline">
+                                    <!--                                        <mat-label>Phone number</mat-label>-->
+                                    <input tabindex="7" matInput type="tel" #RespCellPhoneNumber maxlength="10" placeholder="2505550199"
+                                           onkeydown="javascript: return ['Backspace','Tab','Delete','ArrowLeft','ArrowRight'].includes(event.code) ? true : !isNaN(Number(event.key)) && event.code!=='Space'"
+                                           min="0" step="1" formControlName="fsCellPhoneNumber">
+                                    <mat-hint>{{RespCellPhoneNumber.value.length}}/10</mat-hint>
+                                </mat-form-field>
+                            </div>
+                            <!-- Spouse's email address -->
+                            <div class="col-12 col-md-4 mb-3">
+                                <label>What's their email address?</label>
+                                <mat-form-field appearance="outline">
+                                    <!--                                        <mat-label>Phone number</mat-label>-->
+                                    <input tabindex="8" type="email" matInput formControlName="fsEmailAddress">
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        <hr class="mt-0">
+                        <!--                             ROW 4 -->
+                        <div class="row mx-0">
+                            <!-- Were they previously married? -->
+                            <div class="col-12 col-md-6 mb-3">
+                                <div>
+                                    <label>Were they previously married?</label>
+                                    <div>
+                                        <mat-button-toggle-group class="mt-1" formControlName="theyMarried"
+                                                                 (change)="toggleTheyMarried()">
+                                            <mat-button-toggle [value]="false" aria-label="No">
+                                                No
+                                            </mat-button-toggle>
+                                            <mat-button-toggle [value]="true" aria-label="Yes">
+                                                Yes
+                                            </mat-button-toggle>
+                                        </mat-button-toggle-group>
+                                    </div>
+                                </div>
+                                <ng-container *ngIf="theyMarried != undefined">
+                                    <ng-container *ngIf="theyMarried == true">
+                                        <form [formGroup]="fsFormThey">
+                                            <div class="mt-3">
+                                                <label>Are they divorced?</label>
+                                                <div>
+                                                    <mat-button-toggle-group class="mt-1"
+                                                                             formControlName="ftDivorced">
+                                                        <mat-button-toggle [value]="false" aria-label="No">
+                                                            No
+                                                        </mat-button-toggle>
+                                                        <mat-button-toggle [value]="true" aria-label="Yes">
+                                                            Yes
+                                                        </mat-button-toggle>
+                                                    </mat-button-toggle-group>
+                                                </div>
+                                            </div>
+                                            <div class="mt-3">
+                                                <label>What town or city granted the divorce order?</label>
+                                                <mat-form-field appearance="outline">
+                                                    <input tabindex="9" matInput formControlName="ftCityOfDivorceOrder">
+                                                </mat-form-field>
+                                            </div>
+                                        </form>
+                                    </ng-container>
+                                </ng-container>
+                            </div>
+                            <!-- Were you married to this person? -->
+                            <div class="col-12 col-md-6 mb-3">
+                                <label>Were you previously married?</label>
+                                <div>
+                                    <mat-button-toggle-group class="mt-1" formControlName="youMarried"
+                                                             (change)="toggleYouMarried()">
+                                        <mat-button-toggle [value]="false" aria-label="No">
+                                            No
+                                        </mat-button-toggle>
+                                        <mat-button-toggle [value]="true" aria-label="Yes">
+                                            Yes
+                                        </mat-button-toggle>
+                                    </mat-button-toggle-group>
+                                </div>
+                                <ng-container *ngIf="youMarried != undefined">
+                                    <ng-container *ngIf="youMarried == true">
+                                        <form [formGroup]="fsFormYou">
+                                            <div class="mt-3">
+                                                <label>Have you been divorced?</label>
+                                                <div>
+                                                    <mat-button-toggle-group class="mt-1"
+                                                                             formControlName="fyDivorced"
+                                                                             (change)="toggleYouDivorced()">
+                                                        <mat-button-toggle [value]="false" aria-label="No">
+                                                            No
+                                                        </mat-button-toggle>
+                                                        <mat-button-toggle [value]="true" aria-label="Yes">
+                                                            Yes
+                                                        </mat-button-toggle>
+                                                    </mat-button-toggle-group>
+                                                </div>
+                                            </div>
+                                            <div *ngIf="fsFormYou?.get('fyDivorced')?.value === true">
+                                                <div class="mt-3">
+                                                    <label>What town or city granted the divorce order?</label>
+                                                    <mat-form-field appearance="outline">
+                                                        <input tabindex="10" matInput formControlName="fyCityOfDivorceOrder">
+                                                    </mat-form-field>
+                                                </div>
+                                                <div class="mt-3">
+                                                    <label> Divorce Date</label>
+                                                    <mat-form-field appearance="outline" (click)="divorceDate.open()">
+                                                        <input tabindex="2" matInput [matDatepicker]="divorceDate" readonly [max]="todayDate"
+                                                               formControlName="fyDateOfDivorce">
+                                                        <mat-hint>YYYY/MM/DD</mat-hint>
+                                                        <mat-datepicker-toggle matSuffix [for]="divorceDate"></mat-datepicker-toggle>
+                                                        <mat-datepicker #divorceDate startView="multi-year"></mat-datepicker>
+                                                    </mat-form-field>
+                                                </div>
+                                            </div>                                            
+                                        </form>
+                                    </ng-container>
+                                </ng-container>
+                            </div>
+                        </div>
+                    </form>
+                </ng-container>
+            </ng-container>
+        </form>
+    </mat-card-content>
+    <!--        <hr>-->
+    <!--        <div class="d-flex align-items-center justify-content-between">-->
+    <!--            <div>-->
+    <!--                <button mat-button color="accent" class="mr-1">Previous</button>-->
+    <!--            </div>-->
+    <!--            <div>-->
+    <!--                <button mat-button color="accent" class="mr-1">Save & Exit</button>-->
+    <!--                <button mat-flat-button color="primary">Next</button>-->
+    <!--            </div>-->
+    <!--        </div>-->
+</mat-card>
+<ng-container *ngIf="mode == 'edit'">
+    <app-question-footer [btnSaveAndExitVisible]="false" [isFirstTime]="isFirstTime" [isVisible]="visibleFlag"
+        (action)="captureAction($event)"></app-question-footer>
+</ng-container>

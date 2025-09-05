@@ -1,0 +1,68 @@
+<div class="h5 mb-0">
+    Address information
+</div>
+<hr>
+<mat-card class="mb-3" [busy]="!addressInformationForm" [class.shadow]="mode == 'edit'">
+    <mat-card-content>
+        <div [ngStyle]="{'min-height: 300px !important' : !addressInformationForm}" class="d-block">
+            <form [formGroup]="addressInformationForm" *ngIf="addressInformationForm">
+                <div class="row mx-0">
+                    <div class="col-12 col-md-8 mb-2">
+                        <label>What is your current address?</label>
+                        <mat-form-field appearance="outline">
+                            <input tabindex="1" matInput formControlName="currentAddress">
+                        </mat-form-field>
+                    </div>
+                    <div class="col-12 col-md-4 mb-2">
+                        <label>How long have you lived here?</label>
+                        <mat-form-field appearance="outline">
+                            <input tabindex="2" placeholder="* In months" matInput #timeInMonths type="number" (change)="setTime(timeInMonths.value)" formControlName="timeLivingInAddress">
+                            <!-- <mat-hint align="end">
+                                {{'* In months'}}
+                            </mat-hint> -->
+                        </mat-form-field>
+                    </div>
+                </div>
+                <div class="row mx-0">
+                    <div class="col-12 col-md-12 mb-2" *ngIf="requirePreviousAddressInformation">
+                        <label>What is your previous address?</label>
+                        <mat-form-field appearance="outline">
+                            <input tabindex="3" matInput formControlName="previousAddress">
+                        </mat-form-field>
+                    </div>
+                </div>
+                <div class="row mx-0">
+                    <div class="col-12 col-md-4 mb-2">
+                        <label>What is your phone number?</label>
+                        <mat-form-field appearance="outline">
+                            <input tabindex="4" matInput type="tel" #AddressPhoneNumber maxlength="10" placeholder="2505550199"
+                            onkeydown="javascript: return ['Backspace','Tab','Delete','ArrowLeft','ArrowRight'].includes(event.code) ? true : !isNaN(Number(event.key)) && event.code!=='Space'"
+                            min="0" step="1" formControlName="phoneNumber">
+                            <mat-hint>{{AddressPhoneNumber.value.length}}/10</mat-hint>
+                        </mat-form-field>
+                    </div>
+                    <div class="col-12 col-md-4 mb-2">
+                        <label>What is your cell phone number?</label>
+                        <mat-form-field appearance="outline">
+                            <input tabindex="5" matInput type="tel" #AddressCellPhoneNumber maxlength="10" placeholder="2505550199"
+                            onkeydown="javascript: return ['Backspace','Tab','Delete','ArrowLeft','ArrowRight'].includes(event.code) ? true : !isNaN(Number(event.key)) && event.code!=='Space'"
+                            min="0" step="1" formControlName="cellPhoneNumber">
+                            <mat-hint>{{AddressCellPhoneNumber.value.length}}/10</mat-hint>
+                        </mat-form-field>
+                    </div>
+                    <div class="col-12 col-md-4 mb-2">
+                        <label>What is your email address?</label>
+                        <mat-form-field appearance="outline">
+                            <input tabindex="6" matInput formControlName="emailAddress" type="email">
+                        </mat-form-field>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </mat-card-content>
+</mat-card>
+<ng-container *ngIf="mode == 'edit'">
+    <app-question-footer [btnPreviousVisible]="true" [isFirstTime]="isFirstTime" (action)="captureAction($event)"></app-question-footer>
+</ng-container>
+
+

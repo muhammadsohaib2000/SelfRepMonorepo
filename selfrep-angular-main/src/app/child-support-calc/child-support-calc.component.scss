@@ -1,0 +1,17 @@
+.h5 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 10px;
+}
+.nopadding {
+    p {
+        padding-bottom: 0;
+        margin-bottom: 0;
+    }
+    padding-bottom: 0;
+    margin-bottom: 0 !important;
+}
+.header-info{
+    margin-top: 5px !important;
+}

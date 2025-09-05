@@ -1,0 +1,24 @@
+<form autocomplete="off" #addVideoModal="ngForm" (ngSubmit)="save()">
+    <h1 mat-dialog-title>{{ "AddNewVideo" | localize }}</h1>
+    <div mat-dialog-content class="custom-mat-dialog-content" cdkDrag cdkDragRootElement=".cdk-overlay-pane">
+        <ng-container *ngFor="let column of formDefinition">
+            <div [ngClass]="column.class">
+                <ng-container *ngFor="let info of column.controls">
+                    <ng-container *ngIf="addControlByMode(info)">
+                        <app-form-control [formGroup]="formGroup" [controlInfo]="info"></app-form-control>
+                    </ng-container>
+                </ng-container>
+            </div>
+        </ng-container>
+    </div>
+    <div mat-dialog-actions align="end" class="buttons-padding">
+        <button mat-button type="button" [disabled]="saving" (click)="close(false)">
+            {{ "Cancel" | localize }}
+        </button>
+        <button mat-flat-button type="submit" flex="15" color="primary"
+            [disabled]="formGroup.invalid || saving">
+            {{ "Save" | localize }}
+            <i class="fa fa-spin fa-spinner" *ngIf="saving"></i>
+        </button>
+    </div>
+</form>

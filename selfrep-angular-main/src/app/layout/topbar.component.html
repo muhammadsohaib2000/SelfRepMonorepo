@@ -1,0 +1,124 @@
+<mat-toolbar fxLayout class="navbar navbar-expand-sm d-flex align-items-center">
+    <mat-toolbar-row>
+        <!-- TOGGLE SIDEBAR :: MOBILE ONLY -->
+        <button mat-button class="mr-3" *ngIf="sidenav && sidenav.mode === 'over'" (click)="sidenav.toggle()">
+            <mat-icon *ngIf="!sidenav.opened">menu</mat-icon>
+            <mat-icon *ngIf="sidenav.opened">arrow_back</mat-icon>
+        </button>
+
+        <!-- LOGO IMAGE WITH LINK -->
+        <img class="logo p-2 d-none d-md-block" src="assets/img/logo-white.svg" alt="" routerLink="/app/home"/>
+
+        <!-- THE LANDS BETWEEN -->
+        <span class="toolbar-spacer"></span>
+
+        <!-- THEME SWITCH -->
+<!--        <app-header-theme-slide-toggle fxShow fxHide.lt-md></app-header-theme-slide-toggle>-->
+
+        <!-- LANGUAGE SWITCH -->
+<!--        <topbar-languageswitch fxShow fxHide.lt-md></topbar-languageswitch>-->
+
+        <!-- USER MENU :: DESKTOP VIEW -->
+       <!--  <div style="margin-right:15px; cursor: pointer;" [routerLink]="['chat']" *ngIf="isUserSubscribed">                
+            <mat-icon matBadge="{{notifyNumber}}" matBadgeColor="warn" (click)="resetChatNotifications()">mail</mat-icon>
+        </div> -->
+
+        <div mat-ripple class="user-menu" [matMenuTriggerFor]="mdUserMenu" fxShow fxHide.lt-md>            
+
+            <div class="mr-3">
+                <img src="{{userImage}}" alt="User" class="rounded-circle user-image"/>
+            </div>
+            <div class="user-email">
+                <div>
+                    <span class="username">{{shownLoginName | loginUserName}}</span>
+                </div>
+                <div>
+                    <span class="usermail">{{appSession.user.emailAddress}}</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- THE ACTUAL MENU FOR DESKTOP -->
+        <mat-menu #mdUserMenu="matMenu">
+            <button mat-menu-item routerLink="/app/update-password">
+                <mat-icon class="mat-icon-stroke">lock</mat-icon>
+                <span>{{ "UpdatePassword" | localize }}</span>
+            </button>
+            <button mat-menu-item routerLink="/app/update-image">
+                <mat-icon class="mat-icon-stroke">photo</mat-icon>
+                <span>{{ "UpdateUserImage" | localize }}</span>
+            </button>
+            <button *ngIf="rolesLoaded && !isAdmin" mat-menu-item routerLink="/app/payment-subscription">
+                <mat-icon class="mat-icon-stroke">payment</mat-icon>
+                <span>{{ "PaymentSubscription" | localize }}</span>
+            </button>
+            <button mat-menu-item routerLink="/app/payment-subscription-logs">
+                <mat-icon class="mat-icon-stroke">reports</mat-icon>
+                <span>{{ "PaymentSubscriptionLogs" | localize }}</span>
+            </button>
+            <button mat-menu-item (click)="logout()">
+                <mat-icon class="mat-icon-stroke">input</mat-icon>
+                <span>{{ "Logout" | localize }}</span>
+            </button>
+        </mat-menu>
+
+        <!-- USER MENU :: MOBILE VIEW -->
+        <div class="rounded-circle" fxHide fxShow.lt-md mat-ripple [matMenuTriggerFor]="smUserMenu" (click)="closeSidebar()">
+            <img class="rounded-circle user-image" src="{{userImage}}" alt="User"/>
+        </div>
+
+        <!-- THE ACTUAL MENU FOR MOBILE -->
+        <mat-menu #smUserMenu="matMenu">
+            <div class="px-3 pb-3 pt-2 d-flex align-items-center">
+                <div class="mr-3">
+                    <img src="{{userImage}}" alt="User" class="rounded-circle user-image"/>
+                </div>
+                <div>
+                    <div>
+                        <span><strong>{{shownLoginName | loginUserName}}</strong></span>
+                    </div>
+                    <div>
+                        <span class="small">{{appSession.user.emailAddress}}</span>
+                    </div>
+                </div>
+            </div>
+            <mat-divider></mat-divider>
+            <!-- <button mat-menu-item [matMenuTriggerFor]="smLanguageMenu">
+                <mat-icon>
+                    <i style="margin-left: 4px; margin-bottom: 7px;" class="{{currentLanguage.icon}}"
+                       title="{{currentLanguage.displayName}}"></i>
+                </mat-icon>
+                <span>{{currentLanguage.displayName | localize}}</span>
+            </button>            
+            <mat-menu #smLanguageMenu="matMenu">                            
+                <ng-container *ngFor="let language of languages">
+                    <button mat-menu-item *ngIf="language.name != currentLanguage.name"
+                            (click)="changeLanguage(language.name)">
+                        <i class="{{language.icon}}" title="{{language.displayName}}"></i>
+                        <span>{{language.displayName}}</span>
+                    </button>
+                </ng-container>
+            </mat-menu> -->
+            <button mat-menu-item routerLink="/app/update-password">
+                <mat-icon class="mat-icon-stroke">lock</mat-icon>
+                <span>{{ "UpdatePassword" | localize }}</span>
+            </button>
+            <button mat-menu-item routerLink="/app/update-image">
+                <mat-icon class="mat-icon-stroke">photo</mat-icon>
+                <span>{{ "UpdateUserImage" | localize }}</span>
+            </button>
+            <button *ngIf="!isAdmin" mat-menu-item routerLink="/app/payment-subscription">
+                <mat-icon class="mat-icon-stroke">payment</mat-icon>
+                <span>{{ "PaymentSubscription" | localize }}</span>
+            </button>
+            <button mat-menu-item routerLink="/app/payment-subscription-logs">
+                <mat-icon class="mat-icon-stroke">reports</mat-icon>
+                <span>{{ "PaymentSubscriptionLogs" | localize }}</span>
+            </button>
+            <button mat-menu-item (click)="logout()">
+                <mat-icon class="mat-icon-stroke">input</mat-icon>
+                <span>{{ "Logout" | localize }}</span>
+            </button>
+        </mat-menu>
+    </mat-toolbar-row>
+</mat-toolbar>

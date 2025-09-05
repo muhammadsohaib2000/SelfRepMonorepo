@@ -1,0 +1,77 @@
+<mat-card>
+    <div class="row">
+        <div class="col-12 col-lg-6">
+            <div class="row mb-1">
+                <div class="col-12 col-md-6 font-weight-bold">
+                    Full name:
+                </div>
+                <div class="col-12 col-md-6 text-right">
+                    {{data.fullName}}
+                </div>
+            </div>
+            <div class="row mb-1">
+                <div class="col-12 col-md-6 font-weight-bold">
+                    Birth date:
+                </div>
+                <div class="col-12 col-md-6 text-right">
+                    {{data.dateOfBirth.format('MMMM DD, YYYY')}}
+                </div>
+            </div>
+            <div class="row mb-1">
+                <div class="col-12 col-md-6 font-weight-bold">
+                    Age:
+                </div>
+                <div class="col-12 col-md-6 text-right">
+                    {{data.age}}
+                </div>
+            </div>
+            <div class="row mb-1">
+                <div class="col-12 col-md-6 font-weight-bold">
+                    Residence:
+                </div>
+                <div class="col-12 col-md-6 text-right">
+                    {{data.residence}}
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-lg-6">
+            <div class="row mb-1">
+                <div class="col-12 col-md-6 font-weight-bold">
+                    School:
+                </div>
+                <div class="col-12 col-md-6 text-right">
+                    {{data.school}}
+                </div>
+            </div>
+            <div class="row mb-1 justify-content-md-between">
+                <div class="col-12 col-md-auto font-weight-bold">
+                    Grade:
+                </div>
+                <div class="col-12 col-md-auto text-right">
+                    {{data.grade}}
+                </div>
+            </div>
+            <ng-container *ngIf="data.isEmployed != undefined">
+                <div class="row mb-1">
+                    <div class="col-12 col-md-6 font-weight-bold">
+                        Is employed:
+                    </div>
+                    <div class="col-12 col-md-6 text-right">
+                        {{data.isEmployed ? 'Yes' : 'No'}}
+                    </div>
+                </div>
+                <ng-container *ngIf="data.isEmployed">
+                    <div class="row mb-1">
+                        <div class="col-12 col-md-6 font-weight-bold">
+                            Yearly income:
+                        </div>
+                        <div class="col-12 col-md-6 text-right">
+                            {{data.income}}
+                        </div>
+                    </div>
+                </ng-container>
+            </ng-container>
+
+        </div>
+    </div>
+</mat-card>

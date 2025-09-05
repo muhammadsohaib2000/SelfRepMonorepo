@@ -1,0 +1,32 @@
+<div class="card shadow-lg">
+    <div class="card-body">
+        <h4 class="text-center">{{ "Recover" | localize }}</h4>
+        <mat-divider class="mt-3 mb-4"></mat-divider>
+        <form novalidate
+              autocomplete="off"
+              #recoverForm="ngForm"
+              (ngSubmit)="recover()">
+            <mat-form-field appearance="outline">
+                <mat-label>{{'Email address' | localize}}</mat-label>
+                <input matInput
+                       name="emailAddress"
+                       [(ngModel)]="recoverModel.emailAddress"
+                       autocomplete="off"
+                       required
+                       maxlength="255"
+                       pattern="^\w+([\+\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{1,})+$"/>
+                <mat-icon matSuffix>person</mat-icon>
+            </mat-form-field>
+            <ng-container>
+                <button mat-flat-button class="w-100" type="submit" color="primary"
+                        [disabled]="!recoverForm.form.valid || isLoading">
+                    {{ "Recover" | localize }}
+                    <i class="fa fa-spin fa-spinner" *ngIf="isLoading"></i>
+                </button>
+                <button mat-flat-button class="w-100 mt-2" (click)="goToLogin()">
+                    {{ "Cancel" | localize }}
+                </button>
+            </ng-container>
+        </form>
+    </div>
+</div>

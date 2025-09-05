@@ -1,0 +1,20 @@
+<div class="login-box">
+    <div class="logo">
+        <a href="javascript:void(0);">
+            <img src="../assets/img/logo-black.png" style="height: 100px; object-fit: contain" alt="ISU Core" />
+        </a>
+    </div>
+
+<!--    <div *ngIf="showTenantChange()" class="tenant-change-box">-->
+<!--        <tenant-change></tenant-change>-->
+<!--    </div>-->
+    <router-outlet></router-outlet>
+    <!-- <account-languages></account-languages> -->
+
+    <div class="row mt-5">
+        <div class="col-12 text-center">
+            <small class="version-info-color">&copy; {{currentYear}} ISU Corp. </small> <br /><small class="version-info-color"><b>Version </b> {{versionText}}</small>
+        </div>
+    </div>
+
+</div>

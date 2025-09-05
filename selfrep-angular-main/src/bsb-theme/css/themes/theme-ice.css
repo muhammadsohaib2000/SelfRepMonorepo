@@ -1,0 +1,59 @@
+.theme-ice .navbar {
+    background-color: #005759; }
+  
+  .theme-ice .navbar-brand {
+    color: #fff; }
+    .theme-ice .navbar-brand:hover {
+      color: #fff; }
+    .theme-ice .navbar-brand:active {
+      color: #fff; }
+    .theme-ice .navbar-brand:focus {
+      color: #fff; }
+  
+  .theme-ice .nav > li > a {
+    color: #fff; }
+    .theme-ice .nav > li > a:hover {
+      background-color: transparent; }
+    .theme-ice .nav > li > a:focus {
+      background-color: transparent; }
+  
+  .theme-ice .nav .open > a {
+    background-color: transparent; }
+    .theme-ice .nav .open > a:hover {
+      background-color: transparent; }
+    .theme-ice .nav .open > a:focus {
+      background-color: transparent; }
+  
+  .theme-ice .bars {
+    color: #fff; }
+  
+  .theme-ice .sidebar .menu .list li.active {
+    background-color: transparent; }
+    .theme-ice .sidebar .menu .list li.active > :first-child i, .theme-ice .sidebar .menu .list li.active > :first-child span {
+      color: #005759; }
+  
+  .theme-ice .sidebar .menu .list .toggled {
+    background-color: transparent; }
+  
+  .theme-ice .sidebar .menu .list .ml-menu {
+    background-color: transparent; }
+
+  .theme-ice .sidebar .legal {
+    color: white;
+    background-color: #00454A; }
+    .theme-ice .sidebar .legal .copyright a {
+      color: #108D84 !important; }
+  
+.theme-ice .sidebar {
+    background-color: #00454A;
+}
+
+.theme-ice .user-info {
+    background-color: #00454A;
+    border-bottom: none;
+}
+    
+.theme-ice .home-back {
+    background-image: url('../../../assets/images/backgrounds/ice2.jpg');
+}
+          

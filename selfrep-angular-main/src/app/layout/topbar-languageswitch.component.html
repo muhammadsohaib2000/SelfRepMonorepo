@@ -1,0 +1,13 @@
+<button class="menu-trigger pr-2 mr-3" mat-button [matMenuTriggerFor]="languageMenu" >
+    <i class="{{currentLanguage.icon}}" title="{{currentLanguage.displayName}}"></i>
+    <span>{{currentLanguage.displayName}}</span>
+    <mat-icon >expand_more</mat-icon>
+</button>
+<mat-menu #languageMenu="matMenu">
+    <ng-container *ngFor="let language of languages">
+        <button mat-menu-item *ngIf="language.name != currentLanguage.name" (click)="changeLanguage(language.name)">
+            <i class="{{language.icon}}" title="{{language.displayName}}"></i>
+            <span>{{language.displayName}}</span>
+        </button>
+    </ng-container>
+</mat-menu>

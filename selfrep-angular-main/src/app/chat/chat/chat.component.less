@@ -1,0 +1,150 @@
+.float {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 2.5em;
+  height: 2.5em;
+}
+.matList {
+  height: 555px;
+  overflow: auto;
+  /* background-color: beige;*/
+  padding: 0;
+  margin: 0;
+}
+.listItem {
+  margin-bottom: 20px;
+  padding-top: 15px;
+}
+
+.setRight {
+  text-align: right;
+  width: 100%;
+}
+
+.setLeft {
+  text-align: left;
+  width: 100%;
+}
+
+.chat-container {
+  border-radius: 40px;
+  border: 2px solid #e7e7e7;
+  margin: 20px;
+  max-height: 800px;
+  background: #ffffff;
+}
+
+.userMessage {
+  background: #f2f2f2;
+  border-top-left-radius: 20px;
+  padding: 8px;
+  border-top-right-radius: 20px;
+  border-bottom-right-radius: 20px;
+  margin-bottom: 7px;
+  border: 1px solid #d9cfcf;
+  font-size: 13px;
+}
+
+.adminMessage {
+  background: #d7f0f8;
+  border-top-left-radius: 20px;
+  padding: 7px;
+  border-top-right-radius: 20px;
+  border-bottom-left-radius: 20px;
+  border-bottom-right-radius: 0px;
+  margin-bottom: 7px;
+  border: 1px solid #cae8f1;
+  font-size: 13px;
+  min-width: 80px;
+  position: absolute;
+  right: 10px;
+}
+
+.message {
+  border-bottom: 2px solid #e7e7e7;
+  border-bottom-style: dashed;
+  padding-bottom: 15px;
+}
+
+.contact-list-item {
+  background-color: #e7e7e7;
+  border-radius: 20px;
+  margin: 5px 0px;
+}
+
+.button-container {
+  border: 1px solid #e7e7e7;
+  display: flex;
+  background-color: #ecebeb;
+  border-radius: 15px;
+  padding: 5px;
+  width: 100%;
+  justify-content: space-evenly;
+  align-items: center;
+  margin: 8px;
+
+  input {
+    border: none;
+    outline: none;
+    height: 100%;
+    background-color: #ecebeb;
+  }
+  *:focus {
+    outline: none;
+  }
+  input:focus {
+    outline: none;
+    border-color: inherit;
+    -webkit-box-shadow: none;
+    box-shadow: none;
+  }
+
+  button {
+    border: none;
+    border-radius: 50px;
+    width: 115px;
+    cursor: pointer;
+    background-color: #0c0c0c;
+    color: #ffffff;
+  }
+  .icon {
+    font-size: 12px;
+    float: left;
+    margin-top: 12px;
+    margin-right: -2px;
+  }
+}
+.error {
+  position: absolute;
+  left: 10px;
+  top: -11px;
+}
+.newMessageBadge {
+  border-radius: 50%;
+  background-color: #dc3545;
+  color: #ffffff;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  margin-left: 2px;
+}
+
+.mat-list-option[aria-selected="true"] {
+  background: #067BC5 !important;
+  color: #ffffff !important;
+}
+
+.message-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.focusUser{
+  font-weight: 500 !important;
+  color:#0c0c0c;
+}

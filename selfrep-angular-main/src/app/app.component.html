@@ -1,0 +1,17 @@
+<top-bar [sidenav]="leftsidebar"></top-bar>
+
+<mat-sidenav-container (window:resize)="onResize($event)" class="custom-sidenav-container">
+
+    <mat-sidenav #leftsidebar [fixedInViewport]="true" class="sidebar no-print">
+        <!-- <sidebar-user-area></sidebar-user-area> -->
+        <sidebar-nav></sidebar-nav>
+        <sidebar-footer></sidebar-footer>
+    </mat-sidenav>
+
+    <mat-sidenav-content id="content" class="content background-margin">
+        <div class="container-fluid no-padding">
+            <router-outlet></router-outlet>
+        </div>
+    </mat-sidenav-content>
+
+</mat-sidenav-container>

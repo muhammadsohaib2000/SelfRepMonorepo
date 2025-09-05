@@ -1,0 +1,66 @@
+@golden-color: #A39885;
+
+.text-golden {
+  color: @golden-color;
+}
+
+.include-wrapper {
+  max-width: 350px;
+  max-height: 350px;
+  height: 100%;
+  width: 100%;
+  min-width: 190px;
+  min-height: 190px;
+  background-size: cover;
+  border-radius: .25rem;
+}
+
+.include-bg-1 {
+  background-image: url("~assets/img/images/img-includes-1.png");
+}
+
+.include-bg-2 {
+  background-image: url("~assets/img/images/img-includes-2.png");
+}
+
+.include-bg-3 {
+  background-image: url("~assets/img/images/img-includes-3.png");
+}
+
+.include-bg-4 {
+  background-image: url("~assets/img/images/img-includes-4.png");
+}
+
+.include-text-wrapper {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 50%);
+  border-radius: .25rem;
+}
+
+.include-text-wrapper p {
+  margin: 0;
+  padding: 2.5rem;
+  text-align: center;
+  color: white;
+}
+
+.no-gutters {
+  margin-right: 3px;
+  margin-left: 3px;
+
+  > .col,
+  > [class*="col-"] {
+    padding-right: 3px;
+    padding-left: 3px;
+  }
+}
+
+@media (max-width: 768px) {
+  .include-wrapper {
+     max-width: 100%;
+ }
+}

@@ -1,0 +1,106 @@
+<div class="row clearfix">
+    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 page-padding">
+        <div class="card main-content">
+            <div class="header">
+                <h2>{{ "Support video" | localize }}</h2>
+                <ul class="header-dropdown m-r--5">
+                    <li>
+                        <button mat-icon-button [matMenuTriggerFor]="headerMenu"
+                            class="header-dropdown-mat-icon-button">
+                            <mat-icon>more_vert</mat-icon>
+                        </button>
+                        <mat-menu #headerMenu="matMenu">
+                            <button mat-menu-item (click)="refresh()">
+                                <mat-icon>refresh</mat-icon>
+                                <span>{{ "Refresh" | localize }}</span>
+                            </button>
+                        </mat-menu>
+                    </li>
+                </ul>
+            </div>
+            <div class="body table-responsive">
+                <!--query start-->
+                <div class="row align-items-center">
+                    <div class="col-12 col-md-2 p-l-30">
+                        <button mat-raised-button color="primary" (click)="add()">+ {{ 'AddVideo' | localize }}</button>
+                    </div>
+                    <div class="col-1 col-md-3 col-lg-4"></div>
+                    <form class="row col-12 col-md-7 col-lg-6 justify-content-end align-items-center">
+                        <div class="col-12 col-md-4 mb-0">
+                            <mat-form-field>
+                                <input matInput [placeholder]="l('SearchVideo')" [(ngModel)]="keyword" name="keyword"
+                                    (keyDown)="refresh()">
+                            </mat-form-field>
+                        </div>
+                        <div class="col-12 col-md-2 text-right p-r-25">
+                            <button mat-raised-button color="primary" (click)="getDataPage(1)">{{ 'Search' | localize
+                                }}</button>
+                        </div>
+                    </form>
+                </div>
+                <!--query end-->
+                <div class="horizontal-scroll">
+                    <table class="table table-hover table-striped" [busy]="isTableLoading">
+                        <thead>
+                            <tr>
+                                <th class="mat-column-name">
+                                    <column-title name="Name" [sortField]="sortField"
+                                        (clicking)="sort($event)"></column-title>
+                                </th>
+                                <th class="mat-column-description">
+                                    <column-title name="Description" (clicking)="sort($event)"></column-title>
+                                </th>
+                                <th class="mat-column-uploaded-date">
+                                    <column-title name="UploadedDate" [sortField]="sortField"
+                                        (clicking)="sort($event)"></column-title>
+                                </th>
+                                <th class="mat-column-url">
+                                    <column-title name="Url" [sortField]="sortField"
+                                        (clicking)="sort($event)"></column-title>
+                                </th>
+                                <th class="mat-column-landingPageVideo">
+                                    <column-title name="IsLandingPageVideoShort" [sortField]="sortField"
+                                        (clicking)="sort($event)"></column-title>
+                                </th>
+                                <th class="mat-column-actions">{{ "Actions" | localize }}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let video of (videos | paginate : {
+                                id: 'server',
+                                itemsPerPage: pageSize,
+                                currentPage: pageNumber,
+                                totalItems: totalItems
+                                })">
+                                <td>{{ video.name }} </td>
+                                <td>{{ video.description }} </td>
+                                <td>{{ video.uploadedDate | date}}</td>
+                                <td>{{ video.url }}</td>
+                                <td>{{ video.landingPageVideo ? "Yes" : "No" }}</td>
+                                <td>
+                                    <button class="action-button" mat-icon-button [matMenuTriggerFor]="actionsMenu">
+                                        <mat-icon>menu</mat-icon>
+                                    </button>
+                                    <mat-menu #actionsMenu="matMenu">
+                                        <button mat-menu-item (click)="edit(video)">
+                                            <mat-icon>edit</mat-icon>
+                                            <span>{{ "Edit" | localize }}</span>
+                                        </button>
+                                        <button mat-menu-item (click)="delete(video)">
+                                            <mat-icon>delete</mat-icon>
+                                            <span>{{ "Delete" | localize }}</span>
+                                        </button>
+                                    </mat-menu>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="abp-pagination-controls-wrapper" *ngIf="totalItems > pageSize">
+                    <abp-pagination-controls (pageChange)="getDataPage($event)" id="server">
+                    </abp-pagination-controls>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

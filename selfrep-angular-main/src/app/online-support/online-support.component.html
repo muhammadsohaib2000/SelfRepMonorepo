@@ -1,0 +1,166 @@
+<div class="p-0 p-md-3">
+    <div class="row mx-0">
+        <div class="col-12">
+            <div class="header">
+                <h2 class="mb-0">Commonly asked questions</h2>
+                <hr class="mt-1">
+            </div>
+
+            <mat-accordion>
+                <mat-expansion-panel>
+                    <mat-expansion-panel-header>
+                        <mat-panel-title>
+                            How do I start in the application?
+                        </mat-panel-title>
+                        <!-- <mat-panel-description>
+                    </mat-panel-description> -->
+                    </mat-expansion-panel-header>
+                        <p>To start using MySelfRep, once you are a user of the application, you will need to pay a one-time subscription fee, and a monthly subscription fee based on what you need at the time.  Many people will only need the one time package, while if your file continues for  more than the initial documents phase, you will need the subscription access to obtain your own customized forms based on exactly what you need in your court process.</p>
+                        <p>Once you obtain the subscription model this will modify your access levels in the application.  This will allow you to specify the necessary information that in the future will make up the document packages to be submitted to the court.</p>
+                        <p>When you are a subscribed user, you will have to make monthly payments, The documents can be downloaded from MySelfRep and stored in a directory selected by you.  All of your information and answers will be stored by us and will be accessible to you while you are a subscription user.</p>
+                        <p>Each month that you subscribe you get access to 5 custom forms that you need for different court processes, whether it is for settlement conference briefs, affidavits, or motions, you will be able to create these in the future. </p>
+                        <p>We hope this answers your question! Please contact support@myselfrep.com if you need more information.</p>
+                </mat-expansion-panel>
+
+                <mat-expansion-panel>
+                    <mat-expansion-panel-header>
+                        <mat-panel-title>
+                            How do I reset my password?
+                        </mat-panel-title>
+                        <!-- <mat-panel-description>
+                    </mat-panel-description> -->
+                    </mat-expansion-panel-header>
+                    <p>To reset your password, go to the login page and click on the “Forgot Password” link.
+                        You’ll be asked to enter your email address associated with your account, and we’ll send you an
+                        email with instructions on how to reset your password.</p>
+                </mat-expansion-panel>
+
+                <mat-expansion-panel>
+                    <mat-expansion-panel-header>
+                        <mat-panel-title>
+                            Why am I unable to login to my account?
+                        </mat-panel-title>
+                        <!-- <mat-panel-description>
+                    </mat-panel-description> -->
+                    </mat-expansion-panel-header>
+                    <p>There could be several reasons why you’re unable to login to your account. One
+                        common issue is entering the wrong email address or password. Make sure you’re entering the
+                        correct login credentials. If you’re still having trouble, please contact our support team for assistance.</p>
+                </mat-expansion-panel>
+
+                <mat-expansion-panel>
+                    <mat-expansion-panel-header>
+                        <mat-panel-title>
+                            How do I update my account information?
+                        </mat-panel-title>
+                    </mat-expansion-panel-header>
+                    <p>To update your account information,first login and go to the Account section. You can update your email address, password, and other personal information
+                        from there.</p>
+                </mat-expansion-panel>
+
+                <mat-expansion-panel>
+                    <mat-expansion-panel-header>
+                        <mat-panel-title>
+                            What are the system requirements for using this service?
+                        </mat-panel-title>
+                    </mat-expansion-panel-header>
+                    <p>Our service is designed to work on most modern browsers and operating systems. We
+                        recommend using the latest version of Google Chrome, Mozilla Firefox, or Safari. If you’re
+                        experiencing issues with our service, please make sure your browser is up-to-date.</p>
+                </mat-expansion-panel>
+
+                <mat-expansion-panel>
+                    <mat-expansion-panel-header>
+                        <mat-panel-title>
+                            How do I cancel my subscription?
+                        </mat-panel-title>
+                    </mat-expansion-panel-header>
+                    <p>To cancel your subscription, login to your account and go to your subscription settings.
+                        From there, you can cancel your subscription and manage your billing information.</p>
+                </mat-expansion-panel>
+
+                <mat-expansion-panel>
+                    <mat-expansion-panel-header>
+                        <mat-panel-title>
+                            Why am I not receiving email notifications?
+                        </mat-panel-title>
+                    </mat-expansion-panel-header>
+                    <p>There could be several reasons why you’re not receiving email notifications. Make sure
+                        your email address is correct and check your spam folder. If you’re still not receiving notifications,
+                        please contact our support team for assistance.</p>
+                </mat-expansion-panel>
+
+                <mat-expansion-panel>
+                    <mat-expansion-panel-header>
+                        <mat-panel-title>
+                            How do I contact customer support?
+                        </mat-panel-title>
+                    </mat-expansion-panel-header>
+                    <p>You can contact customer support by submitting a request through our contact form or by
+                        emailing us at <a href="mailto:support@myselfrep.com">support@myselfrep.com</a>. We’ll get back to you as soon as possible.</p>
+                </mat-expansion-panel>
+
+                <mat-expansion-panel>
+                    <mat-expansion-panel-header>
+                        <mat-panel-title>
+                            How do I update my payment information?
+                        </mat-panel-title>
+                    </mat-expansion-panel-header>
+                    <p>To update your payment information, login to your account and go to your payment
+                        settings. From there, you can update your credit card information and billing address.</p>
+                </mat-expansion-panel>
+
+                <mat-expansion-panel>
+                    <mat-expansion-panel-header>
+                        <mat-panel-title>
+                            How do I unsubscribe from email newsletters?
+                        </mat-panel-title>
+                    </mat-expansion-panel-header>
+                    <p>To unsubscribe from emails, click on the “Unsubscribe” link at the bottom of the email.
+                        Follow the instructions on the screen to unsubscribe.</p>
+                </mat-expansion-panel>             
+
+            </mat-accordion>
+
+        </div>
+    </div>
+
+
+    <div class="row mt-4 mx-0">
+        <div class="col-12">
+            <div class="header">
+                <h2 class="mb-0">Send Email to Support</h2>
+                <hr class="mt-1">
+            </div>
+            <form autocomplete="off" #editUserModal="ngForm" (ngSubmit)="save()">
+                <div mat-dialog-content class="custom-mat-dialog-content">
+                    <br />
+                    <div class="row m-0">
+                        <div class="col-md-12">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Subject</mat-label>
+                                <input matInput name="emailSubject" [(ngModel)]="emailSubject" required minlength="2" maxlength="32" tabindex="1">
+                              </mat-form-field>
+                        </div>
+                        <div class="col-md-12">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Content</mat-label>
+                                <textarea matInput name="emailContent" [(ngModel)]="emailContent" required minlength="2" tabindex="2"></textarea>
+                              </mat-form-field>
+                        </div>
+                    </div>
+                </div>
+                <hr>
+
+                <div class="d-flex align-items-center justify-content-center">
+                    <button mat-flat-button type="submit" color="primary" class="w-100"
+                        [disabled]="!editUserModal.form.valid">
+                        Send
+                    </button>
+                </div>
+            </form>
+        </div>
+
+    </div>
+
+</div>

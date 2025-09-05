@@ -1,0 +1,35 @@
+{
+    "compileOnSave": false,
+    "compilerOptions": {
+        "declaration": false,
+        "downlevelIteration": true,
+        "experimentalDecorators": true,
+        "importHelpers": true,
+        "lib": [ "es6", "dom" ],
+        "mapRoot": "./",
+        "module": "es2020",
+        "skipLibCheck": true,
+        "moduleResolution": "node",
+        "outDir": "../dist/out-tsc",
+        "sourceMap": true,
+        "target": "es2020",
+        "baseUrl": "./",
+        "typeRoots": [
+            "../node_modules/@types"
+        ],
+        "paths": {
+            "@abp/*": [ "../node_modules/abp-ng2-module/lib/*" ],
+            "@app/*": [ "./app/*" ],
+            "@shared/*": [ "./shared/*" ],
+            "@node_modules/*": [ "../node_modules/*" ]
+        }
+    },
+    "files": [
+        "main.ts",
+        "polyfills.ts"
+    ],
+    "include": [
+        "src/**/*.d.ts",
+        "typings.d.ts"
+    ]
+}

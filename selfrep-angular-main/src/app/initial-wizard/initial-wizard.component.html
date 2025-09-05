@@ -1,0 +1,112 @@
+<mat-horizontal-stepper #stepper>
+    <mat-step [stepControl]="firstFormGroup">
+        <form>
+            <ng-template matStepLabel>Select our service</ng-template>
+            <mat-radio-group name="ServiceOption" [(ngModel)]="ServiceOption" (change)="SetService()">
+                <br>
+                <mat-radio-button value="Court">Court Applications</mat-radio-button>
+                <br>
+                <mat-radio-button value="Divorce">Divorce</mat-radio-button>
+                <br>
+            </mat-radio-group>
+            <div>
+                <button mat-button matStepperNext color="primary">Next</button>
+            </div>
+        </form>
+    </mat-step>
+
+    <mat-step [stepControl]="secondFormGroup">
+        <form>
+            <ng-template matStepLabel>Select your option</ng-template>
+            <div *ngIf="courtOption">
+                <mat-selection-list #courtItems [multiple]="false">
+                    <mat-list-option *ngFor="let courtItem of CourtAppList" (click)="SetCourtApplication(courtItems)" [selected]="courtItem.selected" [value]="courtItem.name">
+                        {{courtItem.name | localize}}
+                    </mat-list-option>
+                </mat-selection-list>
+            </div>
+
+            <div *ngIf="divorceOption">
+                <mat-radio-group name="CountrySelection" [(ngModel)]="CountrySelection">
+                    <h2>Your Country</h2>
+                    <mat-radio-button value="Canada">Canada Federal</mat-radio-button>
+                    <br>
+                    <mat-radio-button value="USA">USA State</mat-radio-button>
+                    <br>
+                </mat-radio-group>
+            </div>
+
+            <div>
+                <button mat-button matStepperPrevious color="warn">Back</button>
+                <button mat-button matStepperNext color="primary">Next</button>
+            </div>
+        </form>
+    </mat-step>
+
+    <mat-step>
+        <ng-template matStepLabel>Add your info</ng-template>
+        <form autocomplete="off" #createProfileModal="ngForm">
+            <h2>Application Form</h2>
+            <div mat-dialog-content class="custom-mat-dialog-content" cdkDrag cdkDragRootElement=".cdk-overlay-pane">
+                <mat-tab-group>
+                    <mat-tab>
+                        <br />
+                        <div class="row m-0">
+                            <div class="col-md-6">
+                                <mat-form-field>
+                                    <input matInput name="firstname" [placeholder]="'Firstname' | localize" required minlength="2" maxlength="32" tabindex="1" />
+
+                                </mat-form-field>
+                            </div>
+                            <div class="col-md-6">
+                                <mat-form-field>
+                                    <input matInput name="lastname" [placeholder]="'Lastname' | localize" required minlength="2" maxlength="32" tabindex="1" />
+
+                                </mat-form-field>
+                            </div>
+                            <div class="col-md-12">
+                                <mat-form-field>
+                                    <input matInput name="address" [placeholder]="'Address' | localize" required minlength="2" maxlength="50" tabindex="1" />
+
+                                </mat-form-field>
+                            </div>
+                            <div class="col-md-6">
+                                <mat-form-field>
+                                    <input matInput name="phone" [placeholder]="'Phone Number' | localize" required maxlength="12" tabindex="1" />
+
+                                </mat-form-field>
+                            </div>
+                            <div class="col-md-6">
+                                <mat-form-field>
+                                    <input matInput name="mobile" [placeholder]="'Mobile' | localize" required maxlength="12" tabindex="1" />
+
+                                </mat-form-field>
+                            </div>
+                            <div class="col-md-12">
+                                <mat-form-field>
+                                    <input matInput name="email" [placeholder]="'Email' | localize" required minlength="10" maxlength="50" tabindex="1" />
+
+                                </mat-form-field>
+                            </div>
+                        </div>
+                    </mat-tab>
+                </mat-tab-group>
+                <button mat-flat-button color="primary" *ngIf="ChildrenOption">
+                    {{ "ChildrenInfo" | localize }}
+                </button>
+            </div>
+            <div mat-dialog-actions align="end" class="buttons-padding">
+                <button mat-button type="button">
+                    {{ "Cancel" | localize }}
+                </button>
+                <button mat-flat-button type="submit" flex="15" color="primary">
+                    {{ "Save" | localize }}                   
+                </button>
+            </div>
+        </form>
+        <div>
+            <button mat-button matStepperPrevious color="warn">Back</button>
+            <button mat-button (click)="stepper.reset()" color="primary">Reset</button>
+        </div>
+    </mat-step>
+</mat-horizontal-stepper>

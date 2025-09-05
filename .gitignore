@@ -1,0 +1,4 @@
+*.env
+appsettings.Production.json
+appsettings.Staging.json
+appsettings.Uat.json

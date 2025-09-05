@@ -1,0 +1,30 @@
+<div class="file-input-field">
+    <mat-list>
+        <mat-list-item>
+            <p>
+                {{label}} <span *ngIf="required">*</span>
+                <button mat-icon-button [color]="color" aria-label="Upload Files" (click)="fileInput.click()">
+                    <mat-icon>attach_file</mat-icon>
+                </button>
+            </p>
+        </mat-list-item>
+        <mat-list-item *ngIf="file_info">
+            <div class="file-item">
+                <mat-icon>description</mat-icon>
+                <p>{{file_info.name}} <span *ngIf="file_info.size">({{file_info.size}})</span></p>
+                <button type="button" *ngIf="uploadProgress" slot="end" mat-icon-button [color]="color" aria-label="Cancel" (click)="cancelUpload()">
+                    <mat-icon>cancel</mat-icon>
+                </button>
+                <button type="button" *ngIf="file_info && !uploadProgress" slot="end" mat-icon-button [color]="color" aria-label="Delete" (click)="delete()">
+                    <mat-icon>delete</mat-icon>
+                </button>
+            </div>
+        </mat-list-item>
+    </mat-list>
+    <input hidden (change)="onFileSelected($event)" #fileInput type="file" id="file"
+        [formControl]="fileFC" name="files" [required]="required" [accept]="accept">
+    <mat-progress-bar *ngIf="uploadProgress" mode="determinate" [value]="uploadProgress"></mat-progress-bar>
+    <mat-error *ngIf="fileFC.hasError('required') && !fileFC.pristine">
+        {{ "FileRequired" | localize }}
+    </mat-error>
+</div>

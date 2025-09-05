@@ -1,0 +1,66 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <VersionPrefix>1.0.0.0</VersionPrefix>
+        <TargetFramework>net7.0</TargetFramework>
+        <AssetTargetFallback>$(AssetTargetFallback);portable-net45+win8+wp8+wpa81;</AssetTargetFallback>
+        <AssemblyName>SelfRep.Core</AssemblyName>
+        <PackageId>SelfRep.Core</PackageId>
+        <UserSecretsId>ISUCorp-SelfRep-56C2EF2F-ABD6-4EFC-AAF2-2E81C34E8FB1</UserSecretsId>
+        <RootNamespace>SelfRep</RootNamespace>
+        <Deterministic>false</Deterministic>
+        <GenerateAssemblyCompanyAttribute>false</GenerateAssemblyCompanyAttribute>
+        <GenerateAssemblyConfigurationAttribute>false</GenerateAssemblyConfigurationAttribute>
+        <GenerateAssemblyFileVersionAttribute>false</GenerateAssemblyFileVersionAttribute>
+        <GenerateAssemblyInformationalVersionAttribute>false</GenerateAssemblyInformationalVersionAttribute>
+        <GenerateAssemblyProductAttribute>false</GenerateAssemblyProductAttribute>
+        <AssemblyVersion>8.0.*</AssemblyVersion>    
+    </PropertyGroup>
+    <ItemGroup>
+        <EmbeddedResource Include="Localization\SourceFiles\*.xml" Exclude="bin\**;obj\**;**\*.xproj;packages\**;@(EmbeddedResource)" />
+    </ItemGroup>
+    <ItemGroup>
+      <Compile Remove="Authorization\QuickBook\**" />
+      <Compile Remove="Configuration\BusinessAI\**" />
+      <Compile Remove="Models\BusinessAI\**" />
+      <Compile Remove="Models\Clients\**" />
+      <Compile Remove="Models\Databases\**" />
+      <Compile Remove="Models\Employees\**" />
+      <Compile Remove="Models\Information\**" />
+      <Compile Remove="Models\Language\**" />
+      <Compile Remove="Models\LicencingComponents\**" />
+      <Compile Remove="Models\Projects\**" />
+      <Compile Remove="Models\Rrhh\**" />
+      <Compile Remove="Models\Skills\**" />
+      <EmbeddedResource Remove="Authorization\QuickBook\**" />
+      <EmbeddedResource Remove="Configuration\BusinessAI\**" />
+      <EmbeddedResource Remove="Models\BusinessAI\**" />
+      <EmbeddedResource Remove="Models\Clients\**" />
+      <EmbeddedResource Remove="Models\Databases\**" />
+      <EmbeddedResource Remove="Models\Employees\**" />
+      <EmbeddedResource Remove="Models\Information\**" />
+      <EmbeddedResource Remove="Models\Language\**" />
+      <EmbeddedResource Remove="Models\LicencingComponents\**" />
+      <EmbeddedResource Remove="Models\Projects\**" />
+      <EmbeddedResource Remove="Models\Rrhh\**" />
+      <EmbeddedResource Remove="Models\Skills\**" />
+      <None Remove="Authorization\QuickBook\**" />
+      <None Remove="Configuration\BusinessAI\**" />
+      <None Remove="Models\BusinessAI\**" />
+      <None Remove="Models\Clients\**" />
+      <None Remove="Models\Databases\**" />
+      <None Remove="Models\Employees\**" />
+      <None Remove="Models\Information\**" />
+      <None Remove="Models\Language\**" />
+      <None Remove="Models\LicencingComponents\**" />
+      <None Remove="Models\Projects\**" />
+      <None Remove="Models\Rrhh\**" />
+      <None Remove="Models\Skills\**" />
+    </ItemGroup>
+    <ItemGroup>
+        <PackageReference Include="Abp.AutoMapper" Version="8.0.0" />
+        <PackageReference Include="Abp.ZeroCore.EntityFrameworkCore" Version="8.0.0" />
+        <PackageReference Include="Castle.Windsor.MsDependencyInjection" Version="3.4.0" />
+        <PackageReference Include="EntityFrameworkCore.EncryptColumn" Version="6.0.8" />
+    </ItemGroup>
+</Project>
+

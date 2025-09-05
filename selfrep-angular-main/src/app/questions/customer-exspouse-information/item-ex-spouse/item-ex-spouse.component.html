@@ -1,0 +1,17 @@
+<div class="d-flex align-items-center justify-content-between mb-3 border-bottom"
+    [ngStyle]="{'background-color': (selected==true) ? 'lightgrey' : '#ffffff'}">
+    <div matRipple class="clickable-item" (click)="doSelect()">
+        <div class="font-weight-bold">
+            {{data.birthName}}
+        </div>
+        <div class="small text-muted">
+            Divorced on: {{data.separationDate.format("MM/YYYY")}}
+        </div>
+    </div>
+    <div class="d-flex align-items-center">
+        <mat-icon class="text-success mr-1" *ngIf="data.haveChild">child_care</mat-icon>
+        <button mat-button *ngIf="mode == 'edit' && isFirstTime" color="warn" class="px-1" style="min-width: 0" (click)="doDelete()">
+            <mat-icon>close</mat-icon>
+        </button>
+    </div>
+</div>

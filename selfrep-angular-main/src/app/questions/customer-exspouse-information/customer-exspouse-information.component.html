@@ -1,0 +1,219 @@
+<div class="h5 mb-0">
+    Other Party Information
+</div>
+<hr>
+<div class="row mx-0 mb-3 no-gutters">
+    <div *ngIf="mode == 'edit'" class="col-12">
+        <div class="information-box px-3 py-2 d-flex align-items-center">
+            <i class="fa fa-info-circle mr-2 text-primary"></i>
+            <div>
+                If you have been married before, we will need information about the other party. If not, do not add
+                any information and click <b>Next</b>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-md-4">
+        <mat-card class="mr-0 mr-md-3 shadow">
+            <mat-card-content>
+                <div>
+                    <div class="font-weight-bold">
+                        Other Party list
+                    </div>
+                    <hr>
+                </div>
+                <ng-container *ngIf="exSpouseList.length > 0 && exSpouseList[0].birthName != '_'; else emptyTpl">
+                    <div *ngFor="let exSpouse of exSpouseList; let i = index">
+                        <app-item-ex-spouse [data]="exSpouse" [mode]="mode" [isFirstTime]="isFirstTime"
+                                            (action)="captureItemAction($event)" [selected]="elementSelected == i"></app-item-ex-spouse>
+                    </div>
+                </ng-container>
+                <ng-template #emptyTpl>
+                    <div>
+                        Nothing to show
+                    </div>
+                </ng-template>
+
+            </mat-card-content>
+        </mat-card>
+    </div>
+    <div class="col-12 col-md-8">
+        <mat-card class="shadow" [busy]="!form">
+            <mat-card-content>
+                <div [ngStyle]="{'min-height: 300px !important' : !form}" class="d-block">
+                    <form [formGroup]="form" *ngIf="form">
+                        <div class="row mx-0 align-items-center justify-content-between">
+                            <div class="col-12 col-md-auto">
+                                Were you married to the other party?
+                            </div>
+                            <div class="col-12 col-md-auto">
+                                <mat-button-toggle-group class="mt-1" formControlName="marriedToExSpouse"
+                                                         (change)="toggleMarriedToExSpouse()">
+                                    <mat-button-toggle [value]="false" aria-label="No">
+                                        No
+                                    </mat-button-toggle>
+                                    <mat-button-toggle [value]="true" aria-label="Yes">
+                                        Yes
+                                    </mat-button-toggle>
+                                </mat-button-toggle-group>
+                            </div>
+                        </div>
+                        <hr>
+                        <ng-container *ngIf="marriedToExSpouse != undefined">
+                            <!-- Married -->
+                            <ng-container *ngIf="marriedToExSpouse; else NotMarried">
+                                <form [formGroup]="formYes">
+                                    <div class="row mx-0 justify-content-center">
+                                        <div class="col-12 col-md-4 mb-3">
+                                            <label>What was the date of marriage?</label>
+                                            <mat-form-field appearance="outline" (click)="marriageDate.open()">
+                                                <input tabindex="1" matInput [matDatepicker]="marriageDate" readonly
+                                                       [max]="todayDate"
+                                                       formControlName="yesMarriageDate">
+                                                <mat-hint>YYYY/MM/DD</mat-hint>
+                                                <mat-datepicker-toggle matSuffix
+                                                                       [for]="marriageDate"></mat-datepicker-toggle>
+                                                <mat-datepicker #marriageDate startView="multi-year"></mat-datepicker>
+                                            </mat-form-field>
+                                        </div>
+                                        <div class="col-12 col-md-4 mb-3">
+                                            <label>What city or town did they get married
+                                                in?</label>
+                                            <mat-form-field appearance="outline">
+                                                <input tabindex="2" matInput formControlName="yesMarriageCity">
+                                            </mat-form-field>
+                                        </div>
+                                        <div class="col-12 col-md-4 mb-3">
+                                            <label>Separation date?</label>
+                                            <mat-form-field appearance="outline" (click)="separationDate.open()">
+                                                <input tabindex="3" matInput [matDatepicker]="separationDate" readonly
+                                                       [max]="todayDate"
+                                                       formControlName="yesSeparationDate">
+                                                <mat-hint>YYYY/MM/DD</mat-hint>
+                                                <mat-datepicker-toggle matSuffix
+                                                                       [for]="separationDate"></mat-datepicker-toggle>
+                                                <mat-datepicker #separationDate startView="multi-year"></mat-datepicker>
+                                            </mat-form-field>
+                                        </div>
+                                    </div>
+                                </form>
+                            </ng-container>
+                            <!-- Not married -->
+                            <ng-template #NotMarried>
+                                <form [formGroup]="formNo">
+                                    <div class="row mx-0 justify-content-center">
+                                        <div class="col-12 col-md-6 mb-3">
+                                            <label>When did you started living together?</label>
+                                            <mat-form-field appearance="outline" (click)="livingTogether.open()">
+                                                <input tabindex="4" matInput [matDatepicker]="livingTogether" readonly
+                                                       [max]="todayDate"
+                                                       formControlName="noLivingTogether">
+                                                <mat-hint>YYYY/MM/DD</mat-hint>
+                                                <mat-datepicker-toggle matSuffix
+                                                                       [for]="livingTogether"></mat-datepicker-toggle>
+                                                <mat-datepicker #livingTogether startView="multi-year"></mat-datepicker>
+                                            </mat-form-field>
+                                        </div>
+                                        <div class="col-12 col-md-6 mb-3">
+                                            <label>Separation date?</label>
+                                            <mat-form-field appearance="outline" (click)="separationDateNo.open()">
+                                                <input tabindex="5" matInput [matDatepicker]="separationDateNo" readonly
+                                                       [max]="todayDate"
+                                                       formControlName="noSeparationDate">
+                                                <mat-hint>YYYY/MM/DD</mat-hint>
+                                                <mat-datepicker-toggle matSuffix
+                                                                       [for]="separationDateNo"></mat-datepicker-toggle>
+                                                <mat-datepicker #separationDateNo
+                                                                startView="multi-year"></mat-datepicker>
+                                            </mat-form-field>
+                                        </div>
+                                        <div class="col-12 col-md-6">
+                                            <div>
+                                                <label>Never Lived Together?</label>
+                                            </div>
+                                            <mat-button-toggle-group class="mt-1" formControlName="noNeverLivedTogether">
+                                                <mat-button-toggle [value]="false" aria-label="No">
+                                                    No
+                                                </mat-button-toggle>
+                                                <mat-button-toggle [value]="true" aria-label="Yes">
+                                                    Yes
+                                                </mat-button-toggle>
+                                            </mat-button-toggle-group>
+                                        </div>
+                                        <div class="col-12 col-md-6">
+                                            <div>
+                                                <label>Still Living Together?</label>
+                                            </div>
+                                            <mat-button-toggle-group class="mt-1" formControlName="noStillLiveTogether">
+                                                <mat-button-toggle [value]="false" aria-label="No">
+                                                    No
+                                                </mat-button-toggle>
+                                                <mat-button-toggle [value]="true" aria-label="Yes">
+                                                    Yes
+                                                </mat-button-toggle>
+                                            </mat-button-toggle-group>
+                                        </div>
+                                    </div>
+                                </form>
+                            </ng-template>
+                            <hr>
+                        </ng-container>
+                        <div class="row mx-0">
+                            <div class="col-12 col-md-6">
+                                <label>What's the other party's birth name?</label>
+                                <mat-form-field appearance="outline">
+                                    <input tabindex="6" matInput formControlName="birthName">
+                                </mat-form-field>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <label>What's the other party's prior marriage name?</label>
+                                <mat-form-field appearance="outline">
+                                    <input tabindex="7" matInput formControlName="priorName">
+                                </mat-form-field>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <div>
+                                    <label>Is the person a parent of your child?</label>
+                                </div>
+                                <mat-button-toggle-group class="mt-1" formControlName="haveChild"
+                                                         (change)="toggleHasChild($event.value)">
+                                    <mat-button-toggle [value]="false" aria-label="No">
+                                        No
+                                    </mat-button-toggle>
+                                    <mat-button-toggle [value]="true" aria-label="Yes">
+                                        Yes
+                                    </mat-button-toggle>
+                                </mat-button-toggle-group>
+                            </div>
+                            <div class="col-12 col-md-6" *ngIf="hasChild">
+                                <div>
+                                    <label>Address</label>
+                                </div>
+                                <mat-form-field appearance="outline">
+                                    <input tabindex="8" matInput formControlName="address">
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        <hr *ngIf="mode == 'edit' && isFirstTime">
+                        <div *ngIf="mode == 'edit' && isFirstTime">
+                            <button mat-flat-button color="primary" (click)="addExSpouse()">Add other party</button>
+                        </div>
+                    </form>
+                </div>
+            </mat-card-content>
+            <!--        <hr>-->
+            <!--        <div class="d-flex align-items-center justify-content-between">-->
+            <!--            <div>-->
+            <!--                <button mat-button color="accent" class="mr-1">Previous</button>-->
+            <!--            </div>-->
+            <!--            <div>-->
+            <!--                <button mat-button color="accent" class="mr-1">Save & Exit</button>-->
+            <!--                <button mat-flat-button color="primary">Next</button>-->
+            <!--            </div>-->
+            <!--        </div>-->
+        </mat-card>
+    </div>
+</div>
+<ng-container *ngIf="mode == 'edit'">
+    <app-question-footer [btnPreviousVisible]="true" [isFirstTime]="isFirstTime"
+                         (action)="captureAction($event)"></app-question-footer>
+</ng-container>

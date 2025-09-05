@@ -1,0 +1,31 @@
+
+.menu-button-action {
+    margin-left: auto !important;
+}
+
+.menu-button-icon {
+    transition: 250ms linear;
+    transform: rotate(0deg);
+}
+
+.menu-button-icon.rotated {
+    transform: rotate(180deg);
+}
+
+.submenu {
+    transition: 250ms linear;
+    transform-origin: top;
+    transform: scaleY(0);
+}
+
+.submenu.expanded {
+    transform: scaleY(1);
+}
+
+.level_1 {
+    /*background-color: #E8E8E8 !important;*/
+
+    .mat-list-item {
+        margin-left: 15px !important;
+    }
+}

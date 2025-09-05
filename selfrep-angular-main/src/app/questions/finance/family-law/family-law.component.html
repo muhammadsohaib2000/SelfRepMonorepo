@@ -1,0 +1,76 @@
+<div class="row mx-0 mb-3 no-gutters">
+    <div class="col-12">
+        <mat-card class="shadow" [busy]="!form">
+            <mat-card-content>
+                <div>
+                    <form [formGroup]="form" *ngIf="form">
+                        <div class="row">
+                            <div class="col-12 d-flex align-items-center">
+                                <mat-checkbox class="custom-checkbox w-100" formControlName="agreeWithList" tabindex="1">
+                                    <span class="checkbox-text">
+                                        I agree with the following order(s) asked for by the other party
+                                    </span>
+                                </mat-checkbox>
+                            </div>
+                            <div class="col-12 col-md-12">
+                                <mat-form-field appearance="outline" class="w-100">
+                                    <textarea tabindex="2" matInput formControlName="agreeList" rows="3"></textarea>
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-12 d-flex align-items-center">
+                                <mat-checkbox class="custom-checkbox w-100" formControlName="disagreeWithList" tabindex="3">
+                                    <span class="checkbox-text">
+                                        I disagree with the following order(s) asked for by the other party
+                                    </span>
+                                </mat-checkbox>
+                            </div>
+                            <div class="col-12 col-md-12">
+                                <mat-form-field appearance="outline" class="w-100">
+                                    <textarea tabindex="4" matInput formControlName="disagreeList" rows="3"></textarea>
+                                </mat-form-field>
+                            </div>                            
+                        </div>
+                        <div class="row">
+                            <div class="col-12 col-md-12">
+                                <label>Basis for this response:</label>
+                                <mat-form-field appearance="outline" class="w-100">
+                                    <textarea tabindex="5" matInput formControlName="summarizeAgreeOrDisagree" rows="3"></textarea>
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-12 col-md-12">
+                                <label>Evidence in support of this response:</label>
+                                <mat-form-field appearance="outline" class="w-100">
+                                    <textarea tabindex="6" matInput formControlName="evidencesReponse" rows="3"></textarea>
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-12 col-md-12">
+                                <label>Basis for wanting an additional order:</label>
+                                <mat-form-field appearance="outline" class="w-100">
+                                    <textarea tabindex="7" matInput formControlName="summarizeAsking" rows="3"></textarea>
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-12 col-md-12">
+                                <label>Evidence in support of this additional order:</label>
+                                <mat-form-field appearance="outline" class="w-100">
+                                    <textarea tabindex="8" matInput formControlName="additionalEvidences" rows="3"></textarea>
+                                </mat-form-field>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </mat-card-content>
+        </mat-card>
+    </div>
+</div>
+<ng-container *ngIf="mode == 'edit'">
+    <app-question-footer [btnPreviousVisible]="false" [isFirstTime]="isFirstTime" [lastStep]="true"
+        (action)="captureAction($event)"></app-question-footer>
+</ng-container>

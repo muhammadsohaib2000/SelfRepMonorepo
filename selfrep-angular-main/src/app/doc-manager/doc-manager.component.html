@@ -1,0 +1,127 @@
+<div class="row clearfix">
+    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 page-padding">
+        <div class="card main-content">
+            <div class="header">
+                <h2>{{ "Documents" | localize }}</h2>
+                <ul class="header-dropdown m-r--5">
+                    <li>
+                        <button mat-icon-button [matMenuTriggerFor]="headerMenu" class="header-dropdown-mat-icon-button">
+                            <mat-icon>more_vert</mat-icon>
+                        </button>
+                        <mat-menu #headerMenu="matMenu">
+                            <button mat-menu-item (click)="refresh()">
+                                <mat-icon>refresh</mat-icon>
+                                <span>{{ "Refresh" | localize }}</span>
+                            </button>
+                        </mat-menu>
+                    </li>
+                </ul>
+            </div>
+            <div class="body table-responsive">
+                <!--query start-->
+                <div class="col-12 d-flex flex-column flex-xl-row align-items-xl-center justify-content-xl-between">
+                    <div class="mr-xl-2">
+                         <button mat-raised-button color="primary" (click)="addDocument()">+ {{ 'AddDocument' | localize }}</button>
+                    </div> 
+                    <div class="mt-3 mt-md-0 d-flex align-items-baseline flex-column flex-sm-row flex-wrap flex-xl-nowrap gap-6">
+                        <mat-form-field class="mat-form-field-filter">
+                            <input matInput [placeholder]="l('DocumentCode')" [(ngModel)]="documentCode" name="documentCode" (keyDown)="refresh()" (keydown.enter)="getDataPage(1)">
+                            <button *ngIf="documentCode" matSuffix mat-icon-button aria-label="Clear" (click)="clearFilters()">
+                                <mat-icon svgIcon="close" style="height: 18px;"></mat-icon>
+                            </button>
+                        </mat-form-field>
+                        <mat-form-field class="mat-form-field-filter">
+                            <input matInput [placeholder]="l('SearchDocument')" [(ngModel)]="keyword" name="keyword" (keyDown)="refresh()" (keydown.enter)="getDataPage(1)">
+                            <button *ngIf="keyword" matSuffix mat-icon-button aria-label="Clear" (click)="clearFilters()">
+                                <mat-icon svgIcon="close" style="height: 18px;"></mat-icon>
+                            </button>
+                        </mat-form-field>                        
+                        <mat-form-field>
+                            <mat-select [placeholder]="l('Country')" [(ngModel)]="country" name="country" (selectionChange)="updateRegions()">
+                                <mat-option value="">{{ 'All' | localize }}</mat-option>
+                                <mat-option *ngFor="let countrySupported of supportedCountries" [value]="countrySupported.code">
+                                    {{ countrySupported.name | localize }}
+                                </mat-option>                                
+                            </mat-select>
+                        </mat-form-field>
+                        <mat-form-field>
+                            <mat-select [placeholder]="l('Region')" [(ngModel)]="region" name="region">
+                                <mat-option value="">{{ 'All' | localize }}</mat-option>
+                                <mat-option *ngFor="let regionFromCountry of allRegions" [value]="regionFromCountry.code">
+                                    {{ regionFromCountry.name| localize }}
+                                </mat-option>    
+                            </mat-select>
+                        </mat-form-field>
+                        <div>
+                            <button mat-raised-button color="primary" (click)="getDataPage(1)">{{ 'Search' | localize }}</button>
+                        </div>
+                    </div>
+                </div>
+                <!--query end-->
+                <div class="horizontal-scroll">
+                    <table class="table table-hover table-striped" [busy]="isTableLoading">
+                        <thead>
+                            <tr>
+                                <th>
+                                    <column-title name="Document Code" [sortField]="sortField" (clicking)="sort($event)"></column-title>
+                                </th>
+                                <th>
+                                    <column-title name="Name" [sortField]="sortField" (clicking)="sort($event)"></column-title>
+                                </th>
+                                <th>
+                                    <column-title name="Released" [sortField]="sortField" (clicking)="sort($event)"></column-title>
+                                </th>                               
+                                <th>
+                                    <column-title name="Country" [sortField]="sortField" (clicking)="sort($event)"></column-title>
+                                </th>
+                                <th>
+                                    <column-title name="Region" [sortField]="sortField" (clicking)="sort($event)"></column-title>
+                                </th>
+
+                                <th>{{ "Actions" | localize }}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let document of (documents | paginate : {
+                                id: 'server',
+                                itemsPerPage: pageSize,
+                                currentPage: pageNumber,
+                                totalItems: totalItems
+                      })
+              ">
+                                <td>{{ document.documentCode }}</td>
+                                <td>{{ document.name }} </td>
+                                <td>{{ document.released | date}}</td>
+                                <td>{{ document.country }}</td>
+                                <td>{{ document.region }}</td>
+                                <td>
+                                    <button class="action-button" mat-icon-button [matMenuTriggerFor]="actionsMenu">
+                                    <mat-icon>menu</mat-icon>
+                                </button>
+                                    <mat-menu #actionsMenu="matMenu">
+                                        <button mat-menu-item (click)="openDocument(document)">
+                                            <mat-icon>folder</mat-icon>
+                                            <span>{{ "Open" | localize }}</span>
+                                        </button>
+                                        <button mat-menu-item (click)="editDocument(document)">
+                                        <mat-icon>edit</mat-icon>
+                                        <span>{{ "Edit" | localize }}</span>
+                                        </button>
+                                        <button mat-menu-item (click)="delete(document)">
+                                        <mat-icon>delete</mat-icon>
+                                        <span>{{ "Delete" | localize }}</span>
+                                    </button>
+                                    </mat-menu>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="abp-pagination-controls-wrapper" *ngIf="totalItems > pageSize">
+                    <abp-pagination-controls (pageChange)="getDataPage($event)" id="server">
+                    </abp-pagination-controls>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

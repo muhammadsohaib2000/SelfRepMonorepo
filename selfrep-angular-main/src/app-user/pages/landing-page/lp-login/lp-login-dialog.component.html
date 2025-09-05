@@ -1,0 +1,66 @@
+<div mat-dialog-title style="text-align: center;">
+  <h4>{{ "LOGIN FORM" }}</h4>
+</div>
+<div mat-dialog-content class="custom-mat-dialog-content">
+    <p class="small text-center" style="margin-bottom: 30px;">{{ "Use your credentials to access." }}</p>
+    <form novalidate
+              autocomplete="off"
+              #loginForm="ngForm"
+              (ngSubmit)="login()">
+        <mat-form-field appearance="outline">
+                <mat-label>{{'UserNameOrEmail' | localize}}</mat-label>
+                <input matInput
+                       name="userNameOrEmailAddress"
+                       [(ngModel)]="loginService.authenticateModel.userNameOrEmailAddress"
+                       autocomplete="new_username"
+                       required
+                       maxlength="255"/>
+                <mat-icon matSuffix style="color: #928676;">account_circle</mat-icon>
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+                <mat-label>{{'Password' | localize}}</mat-label>
+                <input matInput
+                       [type]="showPassword ? 'text' : 'password'"
+                       name="password"
+                       [(ngModel)]="loginService.authenticateModel.password"
+                       autocomplete="new_password"
+                       required
+                       maxlength="32"/>
+                <mat-icon matSuffix style="color: #928676;" class="clickable-item" (click)="showPassword = !showPassword">{{showPassword ? 'visibility' : 'visibility_off'}}</mat-icon>
+            </mat-form-field>
+            <ng-container>
+                <div>
+                    <mat-checkbox name="rememberMe" [(ngModel)]="loginService.rememberMe">
+                        {{ "RememberMe" | localize }}
+                    </mat-checkbox>
+                </div>
+                <div>
+                    <button mat-flat-button type="submit" class="w-100 custom-color-login"
+                            [disabled]="!loginForm.form.valid || submitting">
+                        <span *ngIf="!submitting">{{ "USERS LOGIN" }}</span>
+                        <i class="fa fa-spin fa-spinner" *ngIf="submitting"></i>
+                    </button>
+                </div>
+                <div class="text-center mt-2 theme-links">
+                    <a mat-button class="w-100 rounded"
+                       (click)="redirectAccountRecover()"><span class="small login-text-color">{{ 'ForgotPassword' | localize }}</span></a>
+                </div>
+            </ng-container>
+
+    </form>
+
+
+    <ng-container *ngIf="isSelfRegistrationAllowed">
+        <div class="card shadow-lg">
+            <div class="card-body">
+                <div class="w-100 text-center">
+                    <span class="small">{{ "Don't have an account yet? " | localize }}</span>
+                </div>
+                <div class="text-center mt-2 w-100">
+                    <button type="button" mat-flat-button class="w-100 rounded custom-color-register"
+                            (click)="openRegisterDialog()"> {{ 'CREATE YOUR ACCOUNT' }}</button>
+                </div>
+            </div>
+        </div>
+    </ng-container>
+</div>

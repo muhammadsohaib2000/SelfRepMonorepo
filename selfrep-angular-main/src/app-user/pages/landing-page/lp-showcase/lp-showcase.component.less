@@ -1,0 +1,51 @@
+@container-height: 400px;
+@golden-color: #A39885;
+
+.showcase-container {
+  //position: relative;
+  //width: 100%;
+  min-height: @container-height;
+
+  background: url('https://selfrep-demo.isucore.com/assets/img/showcase-back.png') no-repeat bottom center;
+  background-color: #999;
+  background-blend-mode: multiply;
+  background-size: cover;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: @container-height; /*50vh;  Minimum height to display a portion of the background */  
+}
+
+/* .showcase-image {
+  width: 100%;
+  object-fit: cover;
+  height: @container-height;
+  z-index: 0;
+  position: absolute;
+  object-position: 50% 100%;
+  filter: brightness(50%);
+  -webkit-filter: brightness(50%);
+} */
+
+.showcase-content {
+  position: absolute;
+  z-index: 1;
+}
+
+.showcase-logo {
+  height: 150px;
+
+}
+
+.icon-48px {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+.icon-wrapper {
+  color: @golden-color;
+  text-align: center;
+  font-size: small;
+}

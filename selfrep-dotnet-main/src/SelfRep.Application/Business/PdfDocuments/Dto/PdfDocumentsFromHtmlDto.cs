@@ -1,0 +1,14 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace SelfRep.Business.PdfDocuments.Dto
+{
+    public class PdfDocumentsFromHtmlDto
+    {
+        public string FileName { get; set; }
+        public string HtmlContent { get; set; }
+    }
+}

@@ -1,0 +1,62 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+    <PropertyGroup>
+        <TargetFramework>net7.0</TargetFramework>
+        <AssetTargetFallback>$(AssetTargetFallback);portable-net45+win8+wp8+wpa81;</AssetTargetFallback>
+        <PreserveCompilationContext>true</PreserveCompilationContext>
+        <AssemblyName>SelfRep.Web.Host</AssemblyName>
+        <OutputType>Exe</OutputType>
+        <PackageId>SelfRep.Web.Host</PackageId>
+        <UserSecretsId>ISUCorp-SelfRep-56C2EF2F-ABD6-4EFC-AAF2-2E81C34E8FB1</UserSecretsId>
+        <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+        <GenerateBindingRedirectsOutputType>true</GenerateBindingRedirectsOutputType>
+        <LangVersion>7.2</LangVersion>
+    </PropertyGroup>
+    <ItemGroup>
+        <Content Remove="appsettings.json" />
+        <Content Remove="wwwroot\swagger\ui\index.html" />
+    </ItemGroup>
+    <ItemGroup>
+        <None Include="app.config" />
+        <None Include="appsettings.json" />
+        <None Include="Views\Message\EmailGeneral.cshtml" />
+        <None Include="Views\TokenAuth\EmailConfirmation.cshtml" />
+        <None Include="Views\TokenAuth\RecoveryPasswordEmail.cshtml" />
+        <None Include="Views\TokenAuth\TwoFactorMailView.cshtml" />
+        <None Update="log4net.config">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+            <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+        </None>
+        <None Update="wwwroot\**\*">
+            <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+        </None>
+    </ItemGroup>
+    <ItemGroup>
+        <ProjectReference Include="..\ISUCore.Redis\SelfRep.Redis.csproj" />
+        <ProjectReference Include="..\SelfRep.ChatModule\SelfRep.ChatModule.csproj" />
+        <ProjectReference Include="..\SelfRep.Web.Core\SelfRep.Web.Core.csproj" />
+    </ItemGroup>
+    <ItemGroup>
+        <PackageReference Include="Abp.Castle.Log4Net" Version="8.0.0" />
+        <PackageReference Include="Abp.HangFire.AspNetCore" Version="8.0.0" />
+        <PackageReference Include="DocumentFormat.OpenXml" Version="2.19.0" />
+        <PackageReference Include="Hangfire.PostgreSql" Version="1.9.9" />
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="7.0.1">
+            <PrivateAssets>all</PrivateAssets>
+            <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        </PackageReference>
+    </ItemGroup>
+    <ItemGroup>
+        <EmbeddedResource Include="wwwroot\swagger\ui\index.html">
+            <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </EmbeddedResource>
+    </ItemGroup>
+    <ItemGroup>
+      <Reference Include="DocumentFormat.OpenXml">
+        <HintPath>DocumentFormat.OpenXml.dll</HintPath>
+      </Reference>
+    </ItemGroup>
+    <ItemGroup>
+      <Folder Include="wwwroot\temp\" />
+    </ItemGroup>
+</Project>
+

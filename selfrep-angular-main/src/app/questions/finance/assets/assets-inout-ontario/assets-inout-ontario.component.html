@@ -1,0 +1,60 @@
+<div class="h5 mb-0">
+    Assets in and out of Ontario
+</div>
+<hr>
+<mat-card class="mb-3" [busy]="!assetsInOutOntarioForm" [class.shadow]="mode == 'edit'">
+    <mat-card-content>
+        <div [ngStyle]="{'min-height: 300px !important' : !assetsInOutOntarioForm}" class="d-block">
+            <form [formGroup]="assetsInOutOntarioForm" *ngIf="assetsInOutOntarioForm">
+                <div class="row mx-0">
+                    <div class="col-12 col-md-4">
+                        <label>When did get married?</label>
+                        <mat-form-field appearance="outline" (click)="marriageDate.open()">
+                            <input tabindex="1" matInput [matDatepicker]="marriageDate" readonly [max]="todayDate"
+                                   formControlName="marriageDate">
+                            <mat-hint>YYYY/MM/DD</mat-hint>
+                            <mat-datepicker-toggle matSuffix
+                                                   [for]="marriageDate"></mat-datepicker-toggle>
+                            <mat-datepicker #marriageDate startView="multi-year"></mat-datepicker>
+                        </mat-form-field>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <label>What is your separation date?</label>
+                        <mat-form-field appearance="outline" (click)="separationDate.open()">
+                            <input tabindex="2" matInput [matDatepicker]="separationDate" readonly [max]="todayDate"
+                                   formControlName="separationDate">
+                            <mat-hint>YYYY/MM/DD</mat-hint>
+                            <mat-datepicker-toggle matSuffix
+                                                   [for]="separationDate"></mat-datepicker-toggle>
+                            <mat-datepicker #separationDate startView="multi-year"></mat-datepicker>
+                        </mat-form-field>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <label>What is the date of commencement of cohabitation?</label>
+                        <mat-form-field appearance="outline" (click)="cohabitationDate.open()">
+                            <input tabindex="3" matInput [matDatepicker]="cohabitationDate" readonly [max]="todayDate"
+                                   formControlName="cohabitationDate">
+                            <mat-hint>YYYY/MM/DD</mat-hint>
+                            <mat-datepicker-toggle matSuffix
+                                                   [for]="cohabitationDate"></mat-datepicker-toggle>
+                            <mat-datepicker #cohabitationDate startView="multi-year"></mat-datepicker>
+                        </mat-form-field>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </mat-card-content>
+    <!--        <hr>-->
+    <!--        <div class="d-flex align-items-center justify-content-between">-->
+    <!--            <div>-->
+    <!--                <button mat-button color="accent" class="mr-1">Previous</button>-->
+    <!--            </div>-->
+    <!--            <div>-->
+    <!--                <button mat-button color="accent" class="mr-1">Save & Exit</button>-->
+    <!--                <button mat-flat-button color="primary">Next</button>-->
+    <!--            </div>-->
+    <!--        </div>-->
+</mat-card>
+<ng-container *ngIf="mode == 'edit'">
+    <app-question-footer [btnPreviousVisible]="false" [isFirstTime]="isFirstTime" (action)="captureAction($event)"></app-question-footer>
+</ng-container>
